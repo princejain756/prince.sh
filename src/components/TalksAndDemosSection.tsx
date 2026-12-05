@@ -9,6 +9,7 @@ import {
   type PresentationItem,
   type PressItem,
 } from "../data/siteData";
+import { BrandMark } from "./BrandMark";
 import { Reveal, SpotlightCard } from "./MotionPrimitives";
 import { YouTubeFacade } from "./YouTubeFacade";
 
@@ -51,7 +52,7 @@ export function TalksAndDemosSection() {
             </p>
             <h2
               id="talks-heading"
-              className="mt-1.5 text-[22px] font-semibold leading-[28px] tracking-[-0.02em] text-ink md:text-[28px] md:leading-[34px]"
+              className="font-display mt-1.5 text-[34px] leading-[38px] text-ink md:text-[44px] md:leading-[46px]"
             >
               Presentations, talks &amp; video demos
             </h2>
@@ -61,10 +62,11 @@ export function TalksAndDemosSection() {
             href={SITE_META.youtubeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="numeral inline-flex min-h-[36px] items-center gap-1 font-mono text-[13px] text-muted underline decoration-line underline-offset-4 hover:text-ink"
+            className="numeral inline-flex min-h-[38px] items-center gap-2 rounded-md border border-control/70 bg-surface px-3.5 py-1.5 font-mono text-[13px] text-ink transition-colors duration-150 hover:border-accent hover:bg-row-hover"
           >
-            <span>@princejain756 (47 videos · 6,926 views)</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <BrandMark id="youtube" size={18} branded />
+            <span>@princejain756 · {SITE_META.youtubeSummary}</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
           </a>
         </div>
 
@@ -97,7 +99,10 @@ export function TalksAndDemosSection() {
               activeTab === "demos" ? "text-ink" : "text-muted hover:text-ink"
             }`}
           >
-            <span>Engineering Demos (YouTube)</span>
+            <span className="inline-flex items-center gap-1.5">
+              <BrandMark id="youtube" size={15} branded />
+              <span>Engineering Demos (YouTube)</span>
+            </span>
             {activeTab === "demos" && (
               <span aria-hidden="true" className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-accent" />
             )}
@@ -109,9 +114,8 @@ export function TalksAndDemosSection() {
         <div className="mt-7 space-y-10">
           {PRESENTATION_VIDEOS.length > 0 && (
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              {/* Featured lead presentation */}
               <Reveal className="lg:col-span-7">
-                <SpotlightCard className="flex h-full flex-col justify-between rounded-[8px] border border-line bg-surface p-4 sm:p-5">
+                <SpotlightCard className="flex h-full flex-col justify-between rounded-[10px] border border-line bg-surface p-4 sm:p-5">
                   <div>
                     <button
                       type="button"
@@ -155,18 +159,17 @@ export function TalksAndDemosSection() {
                       }}
                       className="inline-flex min-h-[40px] items-center gap-2 rounded-md bg-accent px-4 py-2 text-[14px] font-medium text-accent-ink transition-opacity hover:opacity-90"
                     >
-                      <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                      <Play className="h-4 w-4 fill-current" aria-hidden="true" />
                       <span>Play keynote video ({PRESENTATION_VIDEOS[0].duration})</span>
                     </button>
                   </div>
                 </SpotlightCard>
               </Reveal>
 
-              {/* Compact rows for additional presentations */}
               <div className="flex flex-col gap-3.5 lg:col-span-5">
                 {PRESENTATION_VIDEOS.slice(1).map((item, idx) => (
                   <Reveal key={item.id} delayMs={(idx + 1) * 60}>
-                    <SpotlightCard className="flex items-start gap-3.5 rounded-[8px] border border-line bg-surface p-3.5">
+                    <SpotlightCard className="flex items-start gap-3.5 rounded-[10px] border border-line bg-surface p-3.5">
                       <button
                         type="button"
                         onClick={(e) => {
@@ -182,7 +185,9 @@ export function TalksAndDemosSection() {
                           width={320}
                           height={180}
                           decoding="async"
-                          className="h-full w-full object-cover object-[50%_20%] transition-transform duration-300 group-hover:scale-[1.03]"
+                          className={`h-full w-full object-cover ${
+                            item.posterPosition ?? "object-[50%_20%]"
+                          } transition-transform duration-300 group-hover:scale-[1.03]`}
                         />
                       </button>
 
@@ -222,14 +227,17 @@ export function TalksAndDemosSection() {
             <h3 className="text-[16px] font-semibold text-ink">Newspaper &amp; Media Features</h3>
             <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-3">
               {PRESS_FEATURES.map((press, idx) => (
-                <Reveal key={press.id} delayMs={idx * 60}>
-                  <SpotlightCard className="flex h-full flex-col justify-between rounded-[8px] border border-line bg-surface p-4">
+                <Reveal key={press.id} delayMs={idx * 60} className="h-full">
+                  <SpotlightCard className="flex h-full flex-col justify-between rounded-[10px] border border-line bg-surface p-4">
                     <div>
                       <div className="flex items-center justify-between gap-2 text-[12px]">
-                        <span className="font-mono font-medium text-accent">{press.source}</span>
+                        <span className="inline-flex items-center gap-2 font-mono font-medium text-accent">
+                          {press.brandId && <BrandMark id={press.brandId} size={18} framed />}
+                          <span>{press.source}</span>
+                        </span>
                         <span className="text-faint">{press.date}</span>
                       </div>
-                      <h4 className="mt-1.5 text-[15px] font-semibold leading-[21px] text-ink">
+                      <h4 className="mt-2 text-[15px] font-semibold leading-[21px] text-ink">
                         {press.title}
                       </h4>
                       <p className="mt-1.5 text-[13px] leading-[20px] text-muted">
@@ -283,11 +291,14 @@ export function TalksAndDemosSection() {
                 href={vid.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start justify-between gap-2 rounded-[6px] border border-line bg-surface px-3.5 py-3 text-[13px] transition-colors duration-150 hover:bg-row-hover"
+                className="flex items-start justify-between gap-2.5 rounded-[8px] border border-line bg-surface px-3.5 py-3 text-[13px] transition-colors duration-150 hover:bg-row-hover"
               >
-                <div>
-                  <p className="font-medium text-ink">{vid.title}</p>
-                  <p className="mt-0.5 text-[12px] text-muted">{vid.detail}</p>
+                <div className="flex items-start gap-2.5">
+                  <BrandMark id="youtube" size={16} branded className="mt-0.5" />
+                  <div>
+                    <p className="font-medium text-ink">{vid.title}</p>
+                    <p className="mt-0.5 text-[12px] text-muted">{vid.detail}</p>
+                  </div>
                 </div>
                 <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" aria-hidden="true" />
               </a>
@@ -296,7 +307,6 @@ export function TalksAndDemosSection() {
         </div>
       )}
 
-      {/* Presentation Video Modal */}
       {activeVideo && (
         <div
           role="dialog"
@@ -338,7 +348,6 @@ export function TalksAndDemosSection() {
         </div>
       )}
 
-      {/* Newspaper Clipping Lightbox */}
       {activePress && (
         <div
           role="dialog"

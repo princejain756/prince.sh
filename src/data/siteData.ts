@@ -1,3 +1,5 @@
+import type { BrandId } from "../components/BrandMark";
+
 export interface ProofItem {
   number: string;
   label: string;
@@ -19,6 +21,7 @@ export interface VenueTab {
 
 export interface UpstreamPR {
   repo: string;
+  brandId: BrandId;
   number: number;
   title: string;
   stars: string;
@@ -54,11 +57,13 @@ export interface PresentationItem {
   summary: string;
   videoSrc: string;
   poster: string;
+  posterPosition?: string;
 }
 
 export interface PressItem {
   id: string;
   source: string;
+  brandId?: BrandId;
   date: string;
   title: string;
   summary: string;
@@ -68,22 +73,26 @@ export interface PressItem {
 
 export interface ClientShowcaseItem {
   name: string;
+  brandId: BrandId;
   logo: string;
   previewImage?: string;
   sector: string;
+  credit?: string;
   deliverable: string;
   url?: string;
-  logoNeedsInvertInDark?: boolean;
 }
 
 export interface CredentialItem {
   id: string;
+  brandId: BrandId;
   name: string;
   issuer: string;
   date: string;
   code: string;
   image?: string;
+  thumb?: string;
   verifyUrl?: string;
+  verifyLabel?: string;
 }
 
 export interface LinkedInPostItem {
@@ -97,13 +106,14 @@ export interface LinkedInPostItem {
 export interface BookItem {
   title: string;
   subtitle: string;
-  cover?: string;
+  cover: string;
   kindleUrl: string;
   paperbackUrl?: string;
 }
 
 export interface PlatformLinkItem {
   id: string;
+  brandId: BrandId;
   name: string;
   handle: string;
   stat: string;
@@ -114,17 +124,29 @@ export interface PlatformLinkItem {
 export interface ExperienceItem {
   role: string;
   organization: string;
+  brandId: BrandId;
   period: string;
   location?: string;
   summary: string;
 }
 
+export interface AppStoreItem {
+  name: string;
+  version: string;
+  platform: string;
+  icon: string;
+  summary: string;
+  url: string;
+}
+
 export const SITE_META = {
   name: "Prince Jain",
   role: "Full-Stack & AI Systems Engineer",
-  context: "Adelev8, Bengaluru, India",
+  context: "Adelev8 · Bengaluru, India",
   pitch:
-    "I engineer high-concurrency venue operations systems, real-time Kafka telemetry pipelines, open-source developer tools, and enterprise client platforms.",
+    "I build high-concurrency venue ticketing, QR turnstile entry, real-time Kafka telemetry pipelines, and open-source developer tooling.",
+  youtubeSubs: "1.2K subscribers",
+  youtubeSummary: "1.2K subscribers · 47 videos · 6,926 views",
   email: "mail@prince.sh",
   phone: "+91 80056 34678",
   resumePath: "/Prince-Jain-Resume.pdf",
@@ -211,21 +233,8 @@ export const VENUE_TABS: VenueTab[] = [
 
 export const CLIENTS_SHOWCASE: ClientShowcaseItem[] = [
   {
-    name: "Bigg Bounce",
-    logo: "/clients/adelev8.webp",
-    sector: "Entertainment Park",
-    deliverable: "Venue OS ticketing, self-service kiosks, cashier POS & QR anti-passback turnstiles",
-    url: "https://biggbounce.com",
-  },
-  {
-    name: "BMW KUN Exclusive",
-    logo: "/clients/bmw-adelev8.webp",
-    sector: "Automotive",
-    deliverable: "Luxury dealership web showcase & Meta acquisition system in Bengaluru",
-    url: "https://bmw-kunexclusive-bengaluru.in",
-  },
-  {
     name: "Saroj Jain",
+    brandId: "sarojjain",
     logo: "/clients/sarojjain.webp",
     previewImage: "/clients/previews/sarojjain-pc.webp",
     sector: "D2C Ethnic Fashion",
@@ -233,14 +242,8 @@ export const CLIENTS_SHOWCASE: ClientShowcaseItem[] = [
     url: "https://sarojjain.com",
   },
   {
-    name: "Charlotte Tilbury India",
-    logo: "/clients/charlotte-tilbury.webp",
-    previewImage: "/clients/previews/charlotte-tilbury-pc.webp",
-    sector: "Luxury Beauty",
-    deliverable: "Campaign microsite & digital showcase build",
-  },
-  {
     name: "Meghdoot Textiles",
+    brandId: "meghdoot",
     logo: "/clients/meghdoot.webp",
     previewImage: "/clients/previews/meghdoot-pc.webp",
     sector: "Textile ERP",
@@ -248,64 +251,132 @@ export const CLIENTS_SHOWCASE: ClientShowcaseItem[] = [
     url: "https://meghdoottextiles.com",
   },
   {
+    name: "Charlotte Tilbury India",
+    brandId: "charlotte-tilbury",
+    logo: "/clients/charlotte-tilbury.webp",
+    previewImage: "/clients/previews/charlotte-tilbury-pc.webp",
+    sector: "Luxury Beauty",
+    credit: "Via Adelev8",
+    deliverable: "Campaign microsite & luxury beauty showcase build",
+  },
+  {
     name: "SP Life Sciences",
+    brandId: "splifesciences",
     logo: "/clients/splifesciences.webp",
     previewImage: "/clients/previews/splifesciences-pc.webp",
     sector: "Pharmaceuticals",
-    deliverable: "Online pharmacy storefront & batch order pipeline",
+    credit: "Via Maninfini",
+    deliverable: "Online pharmacy storefront & batch order pipeline on dedicated infrastructure",
     url: "https://splifesciences.com",
   },
   {
     name: "Trusser",
+    brandId: "trusser",
     logo: "/clients/trusser.webp",
     previewImage: "/clients/previews/trusser-pc.webp",
     sector: "D2C & Packaging",
+    credit: "Via Maninfini",
     deliverable: "E-commerce storefront & admin order-tracking modules",
     url: "https://trusser.in",
   },
   {
+    name: "Bigg Bounce",
+    brandId: "biggbounce",
+    logo: "/clients/biggbounce.webp",
+    sector: "Entertainment Park",
+    credit: "Via Adelev8",
+    deliverable: "Venue OS ticketing, touch kiosks, cashier POS & QR anti-passback turnstiles",
+    url: "https://biggbounce.com",
+  },
+  {
+    name: "BMW KUN Exclusive",
+    brandId: "bmw",
+    logo: "/clients/bmw-adelev8.webp",
+    sector: "Automotive",
+    credit: "Via Adelev8",
+    deliverable: "Luxury dealership web showcase & Meta acquisition system in Bengaluru",
+    url: "https://bmw-kunexclusive-bengaluru.in",
+  },
+  {
+    name: "MyToyTree",
+    brandId: "mytoytree",
+    logo: "/clients/mytoytree.webp",
+    sector: "Retail ERP",
+    credit: "Via Adelev8",
+    deliverable: "Self-hosted 8-container ERP, exhibition POS & mail stack (1,001 SKUs, 9 warehouses)",
+    url: "https://mytoytree.com",
+  },
+  {
+    name: "Fastrack Karting",
+    brandId: "fastrackkarting",
+    logo: "/clients/fastrackkarting.webp",
+    sector: "Motorsport Venues",
+    credit: "Via Adelev8",
+    deliverable: "Track session scheduling & direct consumer booking platform",
+    url: "https://fastrackkarting.com",
+  },
+  {
+    name: "Livetree",
+    brandId: "livetree",
+    logo: "/clients/livetree.webp",
+    sector: "Live Events",
+    credit: "Via Adelev8",
+    deliverable: "Operations portal with bank integration & facility booking flows",
+    url: "https://livetree.in",
+  },
+  {
     name: "MIT Research Collab",
+    brandId: "mit",
     logo: "/clients/mit.webp",
     sector: "Research & Engineering",
     deliverable: "Collaborative technical systems prototype & web experience",
   },
   {
     name: "Maninfini Automation",
+    brandId: "maninfini",
     logo: "/clients/maninfini.webp",
     sector: "Enterprise SaaS",
     deliverable: "Tesseract OCR invoice pipelines, ERPNext deployments & B2B automations",
   },
   {
     name: "Stones Gallery",
+    brandId: "stonesgallery",
     logo: "/clients/stonesgallery.webp",
     sector: "Retail & Architecture",
-    deliverable: "Luxury stone catalog website & lead pipeline",
+    deliverable: "Architectural stone catalog platform & lead capture pipeline",
+    url: "https://stonesgallery.in",
   },
   {
     name: "DecisionIQ",
+    brandId: "decisioniq",
     logo: "/clients/decisioniq.webp",
     sector: "Analytics SaaS",
-    deliverable: "Decision intelligence frontend & analytics interface",
+    deliverable: "Decision intelligence frontend & analytics workflow",
   },
   {
     name: "Jayraj Fire",
+    brandId: "jayraj",
     logo: "/clients/jayraj.webp",
     sector: "Industrial Safety",
     deliverable: "Industrial fire protection platform & product catalog",
   },
   {
-    name: "MyToyTree",
-    logo: "/clients/adelev8.webp",
-    sector: "Retail ERP",
-    deliverable: "Lekha Retail ERP syncing 1,001 SKUs across 9 warehouses",
-    url: "https://erp.mytoytree.com",
+    name: "Mulveer Jewellers",
+    brandId: "mulveer",
+    logo: "/clients/mulveer.webp",
+    sector: "Jewellery Retail",
+    credit: "Via Maninfini",
+    deliverable: "Custom jewellery storefront & digital catalog",
+    url: "https://mulveerjewellers.com",
   },
   {
-    name: "Fastrack Karting & Livetree",
-    logo: "/clients/quantiti.webp",
-    sector: "Venues & Live Events",
-    deliverable: "Time-slot booking engine & event ticketing web systems",
-    url: "https://fastrackkarting.com",
+    name: "The Wall Records",
+    brandId: "2thewall",
+    logo: "/clients/2thewall.svg",
+    sector: "Music & Events",
+    credit: "Via Adelev8",
+    deliverable: "Brand web presence & integrated payment service",
+    url: "https://2thewall.in",
   },
 ];
 
@@ -349,6 +420,7 @@ export const PRESENTATION_VIDEOS: PresentationItem[] = [
       "Short talk on parasympathetic breathing pacing and evening recovery routines.",
     videoSrc: "/videos/biohacking-478.mp4",
     poster: "/posters/pres-biohacking-478.webp",
+    posterPosition: "object-center",
   },
 ];
 
@@ -374,6 +446,7 @@ export const PRESS_FEATURES: PressItem[] = [
   {
     id: "credence-wire-leaders",
     source: "Credence Wire",
+    brandId: "credence-wire",
     date: "2026",
     title: "India Artificial Intelligence Leaders 2026",
     summary:
@@ -386,37 +459,49 @@ export const PRESS_FEATURES: PressItem[] = [
 export const CREDENTIALS_LIST: CredentialItem[] = [
   {
     id: "mercor-model-mechanics",
+    brandId: "mercor",
     name: "Mastering Model Mechanics",
     issuer: "Mercor",
     date: "Nov 5, 2026",
     code: "MRC-2026-NPWMX9P2",
     image: "/certs/mercor-model-mechanics.webp",
+    thumb: "/certs/thumbs/mercor-model-mechanics.webp",
     verifyUrl: "https://work.mercor.com/learn/verify/MRC-2026-NPWMX9P2",
+    verifyLabel: "Verify on Mercor",
   },
   {
     id: "mercor-agents",
+    brandId: "mercor",
     name: "Introduction to Agents",
     issuer: "Mercor",
     date: "Nov 5, 2026",
     code: "MRC-2026-ALGTGRXR",
     image: "/certs/mercor-agents.webp",
+    thumb: "/certs/thumbs/mercor-agents.webp",
     verifyUrl: "https://work.mercor.com/learn/verify/MRC-2026-ALGTGRXR",
+    verifyLabel: "Verify on Mercor",
   },
   {
     id: "micro1-ai-ops",
+    brandId: "micro1",
     name: "AI & Technology Operations",
     issuer: "micro1",
     date: "May 19, 2026",
     code: "micro1 AI Interview",
     image: "/certs/micro1-ai-ops.webp",
+    thumb: "/certs/thumbs/micro1-ai-ops.webp",
+    verifyUrl: "https://talent.micro1.ai",
+    verifyLabel: "micro1 talent portal",
   },
   {
     id: "ait-thailand",
+    brandId: "ait",
     name: "Education Innovation Camp: New Technologies",
     issuer: "Asian Institute of Technology (AIT), Thailand",
     date: "Feb to Mar 2023",
     code: "AIT Bangkok Exchange",
     image: "/certs/ait-thailand.webp",
+    thumb: "/certs/thumbs/ait-thailand.webp",
   },
 ];
 
@@ -471,18 +556,21 @@ export const KDP_BOOKS: BookItem[] = [
   {
     title: "The Second Wake",
     subtitle: "What Happens to a Mind When It Dies",
+    cover: "/books/the-second-wake.webp",
     kindleUrl: "https://www.amazon.com/dp/B0HQVQT3J5",
     paperbackUrl: "https://www.amazon.com/dp/B0HQVVNTTZ",
   },
   {
     title: "Gods in the Cave",
     subtitle: "Why We Are in a Simulation Controlled Inside It",
+    cover: "/books/gods-in-the-cave.webp",
     kindleUrl: "https://www.amazon.com/dp/B0HQVJ35W6",
     paperbackUrl: "https://www.amazon.com/dp/B0HQVTZQP9",
   },
   {
     title: "The Last Tower",
     subtitle: "Artificial Intelligence, Time Travel, and Playing God",
+    cover: "/books/the-last-tower.webp",
     kindleUrl: "https://www.amazon.com/dp/B0HPY7NCYY",
     paperbackUrl: "https://www.amazon.com/dp/B0HPYX9NX3",
   },
@@ -491,6 +579,7 @@ export const KDP_BOOKS: BookItem[] = [
 export const PLATFORM_LINKS: PlatformLinkItem[] = [
   {
     id: "github",
+    brandId: "github",
     name: "GitHub",
     handle: "@princejain756",
     stat: "2,246 contributions (12m) · 47 merged PRs · 177 repos",
@@ -499,6 +588,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
   },
   {
     id: "linkedin",
+    brandId: "linkedin",
     name: "LinkedIn",
     handle: "in/princejainai",
     stat: "657 followers · 500+ connections",
@@ -507,6 +597,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
   },
   {
     id: "mercor",
+    brandId: "mercor",
     name: "Mercor",
     handle: "AI Eval Certified",
     stat: "Mastering Model Mechanics + Agents · Contract Writer",
@@ -515,22 +606,25 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
   },
   {
     id: "micro1",
+    brandId: "micro1",
     name: "micro1",
-    handle: "AI Certified",
-    stat: "Full-Stack Software Engineer · AI & Ops Head Cert",
+    handle: "AI & Tech Ops",
+    stat: "AI & Technology Operations · Talent Portal",
     url: "https://talent.micro1.ai",
     category: "Credentials",
   },
   {
     id: "youtube",
+    brandId: "youtube",
     name: "YouTube",
     handle: "@princejain756",
-    stat: "47 videos · 6,926 views",
+    stat: "1.2K subscribers · 47 videos · 6,926 views",
     url: "https://www.youtube.com/@princejain756",
     category: "Social",
   },
   {
     id: "instagram",
+    brandId: "instagram",
     name: "Instagram",
     handle: "@princej.sh",
     stat: "13.5K followers · Engineering & Adelev8 updates",
@@ -539,6 +633,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
   },
   {
     id: "npm",
+    brandId: "npm",
     name: "npm Registry",
     handle: "~princejain756",
     stat: "17 published CLIs · 3,812 downloads (30d)",
@@ -547,6 +642,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
   },
   {
     id: "agensi",
+    brandId: "agensi",
     name: "Agensi Storefront",
     handle: "creators/prince-jain",
     stat: "12 agent skill packages live",
@@ -555,6 +651,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
   },
   {
     id: "appstore",
+    brandId: "apple",
     name: "Apple App Store",
     handle: "Prince Jain Developer",
     stat: "6 shipped iOS & macOS releases",
@@ -563,6 +660,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
   },
   {
     id: "upwork",
+    brandId: "upwork",
     name: "Upwork",
     handle: "Freelancer Profile",
     stat: "Verified engineer profile & 3 approved catalogs",
@@ -571,6 +669,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
   },
   {
     id: "x",
+    brandId: "x",
     name: "X (Twitter)",
     handle: "@princejain756",
     stat: "Build logs, AI systems notes & releases",
@@ -579,6 +678,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
   },
   {
     id: "medium",
+    brandId: "medium",
     name: "Medium",
     handle: "@prince.sh",
     stat: "108 published technical & analytical stories",
@@ -587,6 +687,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
   },
   {
     id: "devto",
+    brandId: "devto",
     name: "Dev.to",
     handle: "princejain756",
     stat: "22 articles published",
@@ -595,6 +696,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
   },
   {
     id: "substack",
+    brandId: "substack",
     name: "Substack",
     handle: "princejain756.substack.com",
     stat: "Long-form engineering essays",
@@ -603,6 +705,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
   },
   {
     id: "elevenlabs",
+    brandId: "elevenlabs",
     name: "ElevenLabs Voice Library",
     handle: "2 Licensed Voices",
     stat: "Commercial voice clones on ElevenLabs Marketplace",
@@ -611,6 +714,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
   },
   {
     id: "interactive-os",
+    brandId: "adelev8",
     name: "Interactive OS Portfolio",
     handle: "w.prince.sh/website",
     stat: "Archival interactive OS experience",
@@ -622,6 +726,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
 export const FEATURED_PRS: UpstreamPR[] = [
   {
     repo: "BerriAI/litellm",
+    brandId: "litellm",
     number: 50657,
     title: "fix(aiohttp): reset the upstream connection when a stream closes early, so aborted Bedrock Invoke streams stop",
     stars: "64.5k",
@@ -632,6 +737,7 @@ export const FEATURED_PRS: UpstreamPR[] = [
   },
   {
     repo: "Arize-ai/phoenix",
+    brandId: "arize",
     number: 17746,
     title: "fix(trace): order SpanQuery projections newest-first before applying limit",
     stars: "12.5k",
@@ -642,6 +748,7 @@ export const FEATURED_PRS: UpstreamPR[] = [
   },
   {
     repo: "apache/datafusion",
+    brandId: "apache",
     number: 26551,
     title: "fix(optimizer): preserve correlated columns when removing filter above SubqueryAlias",
     stars: "9.8k",
@@ -656,6 +763,7 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   ...FEATURED_PRS,
   {
     repo: "Arize-ai/phoenix",
+    brandId: "arize",
     number: 18241,
     title: "fix(ui): preserve output config description when saving evaluators",
     stars: "12.5k",
@@ -666,6 +774,7 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   },
   {
     repo: "Arize-ai/phoenix",
+    brandId: "arize",
     number: 18275,
     title: "fix(server): batch eval trace deletion and log cleanup failures",
     stars: "12.5k",
@@ -676,6 +785,7 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   },
   {
     repo: "Arize-ai/phoenix",
+    brandId: "arize",
     number: 18220,
     title: "fix(datasets): stop running experiments when deleting a dataset",
     stars: "12.5k",
@@ -686,6 +796,7 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   },
   {
     repo: "petgraph/petgraph",
+    brandId: "rust",
     number: 1066,
     title: "feat(visit): expose is_reversed and unreversed accessors on MaybeReversedEdgeReference",
     stars: "4.1k",
@@ -696,6 +807,7 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   },
   {
     repo: "tokio-rs/bytes",
+    brandId: "tokio",
     number: 862,
     title: "Assert nbytes <= 8 in sign_extend",
     stars: "2.4k",
@@ -706,6 +818,7 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   },
   {
     repo: "seanmonstar/reqwest",
+    brandId: "rust",
     number: 3118,
     title: "fix(body): start read_timeout timer when polling next frame",
     stars: "12.1k",
@@ -716,6 +829,7 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   },
   {
     repo: "servo/rust-url",
+    brandId: "rust",
     number: 1161,
     title: "Reject backslashes in port state for non-special URLs",
     stars: "1.6k",
@@ -726,6 +840,7 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   },
   {
     repo: "lancedb/lancedb",
+    brandId: "lancedb",
     number: 4584,
     title: "fix(nodejs): reject listNamespaces limit above i32::MAX instead of wrapping",
     stars: "12.0k",
@@ -736,6 +851,7 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   },
   {
     repo: "oxc-project/oxc",
+    brandId: "rust",
     number: 28008,
     title: "fix(linter/eslint/prefer-const): skip fixers if any declarator is reassigned",
     stars: "23.8k",
@@ -746,6 +862,7 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   },
   {
     repo: "apache/arrow-rs",
+    brandId: "apache",
     number: 11845,
     title: "arrow-select: error on empty input and keep row count for column-less batches in interleave_record_batch",
     stars: "3.7k",
@@ -756,6 +873,7 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   },
   {
     repo: "agno-agi/agno",
+    brandId: "agno",
     number: 11526,
     title: "fix: preserve all tool calls in streamed chunks in hf",
     stars: "43.4k",
@@ -766,6 +884,7 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   },
   {
     repo: "sqlalchemy/sqlalchemy",
+    brandId: "sqlalchemy",
     number: 13710,
     title: "Fix Any overloads for inspect() raiseerr handling (merged via Gerrit 7122)",
     stars: "12.3k",
@@ -881,6 +1000,7 @@ export const PRIMARY_EXPERIENCE: ExperienceItem[] = [
   {
     role: "Full-Stack Software Engineer",
     organization: "Adelev8",
+    brandId: "adelev8",
     period: "Jul 2025 to Present",
     location: "Bengaluru, India",
     summary:
@@ -889,6 +1009,7 @@ export const PRIMARY_EXPERIENCE: ExperienceItem[] = [
   {
     role: "Quantitative Software Engineer",
     organization: "Quantiti",
+    brandId: "quantiti",
     period: "May 2024 to Present",
     summary:
       "Built live brokerage order-routing software to Zerodha Kite across MCX, equity, and F&O sleeves with automated kill-switches, reconciliation, per-fill slippage tracking, self-hosted FinBERT ONNX sentiment, and ephemeral GPU Optuna research on Kaggle and Vast.ai.",
@@ -896,6 +1017,7 @@ export const PRIMARY_EXPERIENCE: ExperienceItem[] = [
   {
     role: "Growth Systems Engineer (Consulting)",
     organization: "Saroj Jain",
+    brandId: "sarojjain",
     period: "Jun 2025 to Present",
     summary:
       "Built the D2C commerce stack, shipped the Saroj Jain iOS app on the Apple App Store, and deployed an eight-service self-hosted CRM plus internal diffusion try-on tooling.",
@@ -903,6 +1025,7 @@ export const PRIMARY_EXPERIENCE: ExperienceItem[] = [
   {
     role: "Software Engineer & Platform Consultant",
     organization: "Maninfini Automation",
+    brandId: "maninfini",
     period: "Jul 2025 to Present",
     summary:
       "Delivered Tesseract OCR document pipelines, voice-to-text training tools, and B2B automation workflows for pharma, jewelry, and textile clients; led practical AI sessions for enterprise groups.",
@@ -913,19 +1036,22 @@ export const ADDITIONAL_EXPERIENCE: ExperienceItem[] = [
   {
     role: "Writer (Contract)",
     organization: "Mercor",
+    brandId: "mercor",
     period: "Oct 2026 to Present",
     summary: "Contributed structured writing and evaluation signals for AI model training.",
   },
   {
     role: "Technical Creator & Host",
     organization: "YouTube (@princejain756)",
+    brandId: "youtube",
     period: "Mar 2026 to Present",
     summary:
-      "Published 47 technical walkthroughs (6,926 views) covering distributed systems, QNX safety monitors, Kafka telemetry, and agent reliability.",
+      "Published 47 technical walkthroughs (1.2K subscribers, 6,926 views) covering distributed systems, QNX safety monitors, Kafka telemetry, and agent reliability.",
   },
   {
     role: "AI & Operations Manager",
     organization: "Meghdoot Textiles",
+    brandId: "meghdoot",
     period: "Jul 2025 to Dec 2025",
     summary:
       "Built custom CRM, ERP, and HRMS pipelines, mentored an HR lead, and automated retailer WhatsApp workflows.",
@@ -933,58 +1059,73 @@ export const ADDITIONAL_EXPERIENCE: ExperienceItem[] = [
   {
     role: "Data Scientist / ML Engineer (Intern)",
     organization: "Wipro",
+    brandId: "wipro",
     period: "Dec 2023 to Jan 2024",
     summary: "Trained regression and classification models; named Top Performer in the final month.",
   },
   {
     role: "Consultant (Intern)",
     organization: "Scaler",
+    brandId: "scaler",
     period: "Aug 2023 to Sep 2023",
     summary: "Advised software engineering candidates on career transitions (#2 Best Performer in CSAT).",
   },
   {
     role: "Operations & Data Analyst",
     organization: "HDKK",
+    brandId: "python",
     period: "Aug 2018 to Jan 2023",
     summary: "Built distribution forecasting models (87% accuracy) and MongoDB storage pipelines.",
   },
 ];
 
-export const APP_STORE_APPS = [
+export const APP_STORE_APPS: AppStoreItem[] = [
   {
     name: "Saroj Jain: Indian Ethnic Wear",
     version: "v2.0",
     platform: "iOS",
+    icon: "/apps/saroj-jain.webp",
+    summary: "Native ethnic-wear commerce app synced directly with the Shopify storefront.",
     url: "https://apps.apple.com/us/app/saroj-jain-indian-ethnic-wear/id6762641871",
   },
   {
     name: "File Converter: PDF Image Video",
     version: "v1.1",
     platform: "iOS",
+    icon: "/apps/file-converter.webp",
+    summary: "On-device media, PDF, and image format converter with share-extension workflow.",
     url: "https://apps.apple.com/us/app/file-converter-pdf-image-video/id6764447378",
   },
   {
     name: "Stress Ninja: Slice & Relax",
     version: "v1.1",
     platform: "iOS",
+    icon: "/apps/stress-ninja.webp",
+    summary: "Haptic arcade stress-relief app engineered with smooth 60 fps slicing physics.",
     url: "https://apps.apple.com/us/app/stress-ninja-slice-relax/id6821326075",
   },
   {
     name: "FocusPing",
     version: "v1.0",
     platform: "iOS",
+    icon: "/apps/focusping.webp",
+    summary: "Minimalist focus interval timer and session cadence tracker for iOS.",
     url: "https://apps.apple.com/us/app/focusping/id6780233586",
   },
   {
     name: "Zero-Power Player",
     version: "v1.0",
     platform: "macOS & iOS",
+    icon: "/apps/zero-power-player.webp",
+    summary: "Low-overhead local media player built to minimize battery and CPU wakeups.",
     url: "https://apps.apple.com/us/app/zero-power-player/id6816212859?mt=12",
   },
   {
     name: "DeSpot",
     version: "v0.1.0",
     platform: "macOS",
+    icon: "/apps/despot.webp",
+    summary: "Lightweight macOS utility crafted natively with SwiftUI for daily workflow speed.",
     url: "https://apps.apple.com/us/app/despot/id6822864997?mt=12",
   },
 ];

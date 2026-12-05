@@ -29,7 +29,7 @@ export function applyThemeWithoutFreeze(next: ThemeMode): void {
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", next === "dark" ? "#151815" : "#F7F6F1");
+    meta.setAttribute("content", next === "dark" ? "#111725" : "#EEF2FA");
   }
 
   try {

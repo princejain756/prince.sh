@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 import { ALL_VERIFIED_PRS, NPM_PACKAGES, SITE_META, VIDEO_DEMOS } from "../data/siteData";
+import { BrandMark } from "../components/BrandMark";
 import { VenueEvidenceSwitcher } from "../components/VenueEvidenceSwitcher";
 import { YouTubeFacade } from "../components/YouTubeFacade";
 
@@ -20,12 +21,12 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
   const reachlineDemo = VIDEO_DEMOS[0];
 
   return (
-    <main className="mx-auto max-w-[1120px] px-5 pb-20 pt-8 md:px-6 md:pt-12">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+    <main className="mx-auto max-w-[1216px] px-5 pb-20 pt-6 md:px-6 md:pt-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-3">
         <a
           href="/#selected-work"
           onClick={(e) => go(e, "/")}
-          className="inline-flex min-h-[40px] items-center gap-2 text-[14px] font-medium text-muted transition-colors duration-150 hover:text-ink"
+          className="inline-flex min-h-[38px] items-center gap-2 text-[14px] font-medium text-muted transition-colors duration-150 hover:text-ink"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to selected work</span>
@@ -40,21 +41,23 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
       </div>
 
       {slug === "venue-os" && (
-        <article className="space-y-12">
-          <header className="grid grid-cols-1 gap-8 border-b border-line pb-8 lg:grid-cols-12 lg:items-end">
+        <article className="space-y-9">
+          <header className="grid grid-cols-1 gap-6 border-b border-line pb-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="text-[13px] font-medium text-accent">
-                Production systems, Adelev8
-              </p>
-              <h1 className="mt-1.5 text-[34px] font-semibold leading-[38px] tracking-[-0.04em] text-ink md:text-[44px] md:leading-[48px]">
+              <div className="flex items-center gap-2 text-[13px] font-medium text-accent">
+                <BrandMark id="adelev8" size={20} framed />
+                <BrandMark id="biggbounce" size={20} framed />
+                <span>Production systems · Adelev8</span>
+              </div>
+              <h1 className="font-display mt-2 text-[42px] leading-[44px] text-ink md:text-[56px] md:leading-[56px]">
                 Adelev8 Venue OS
               </h1>
-              <p className="prose-measure mt-3.5 text-[17px] leading-[27px] text-muted">
+              <p className="prose-measure mt-3 text-[16px] leading-[25px] text-muted md:text-[17px] md:leading-[26px]">
                 Full-Stack Software Engineer at Adelev8. End-to-end admission, kiosk, point-of-sale, payment reconciliation, and turnstile hardware platform powering Bigg Bounce, a 30,000 sq ft entertainment venue in Bengaluru.
               </p>
             </div>
 
-            <dl className="grid grid-cols-2 gap-4 rounded-[8px] border border-line bg-surface p-4 lg:col-span-5">
+            <dl className="grid grid-cols-2 gap-4 rounded-[10px] border border-line bg-surface p-4 lg:col-span-5">
               <div>
                 <dt className="text-[13px] text-faint">QR check (token + DB lock)</dt>
                 <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">&lt; 180 ms</dd>
@@ -75,15 +78,42 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
           </header>
 
           <section aria-labelledby="venue-evidence-heading">
-            <h2 id="venue-evidence-heading" className="mb-4 text-[20px] font-semibold text-ink">
+            <h2 id="venue-evidence-heading" className="mb-3 text-[19px] font-semibold text-ink">
               Venue views
             </h2>
-            <div className="max-w-[780px]">
-              <VenueEvidenceSwitcher />
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+              <div className="lg:col-span-8">
+                <VenueEvidenceSwitcher />
+              </div>
+              <aside className="rounded-[10px] border border-line bg-surface p-5 lg:col-span-4">
+                <p className="font-mono text-[12px] font-medium uppercase tracking-wider text-accent">
+                  Gate Verification Mechanics
+                </p>
+                <dl className="mt-4 space-y-4 text-[14px]">
+                  <div className="border-b border-line pb-3">
+                    <dt className="font-semibold text-ink">First scan (ENTRY_GRANTED)</dt>
+                    <dd className="mt-1 text-muted">
+                      Validates SHA-256 QR token signature and admits 4 guests on Pass BB-948201 in one atomic PostgreSQL transaction.
+                    </dd>
+                  </div>
+                  <div className="border-b border-line pb-3">
+                    <dt className="font-semibold text-ink">Repeat scan (ENTRY_DENIED)</dt>
+                    <dd className="mt-1 text-muted">
+                      Anti-passback state lock rejects repeat use of an already redeemed pass in under 180 ms.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-ink">Captured terminal controls</dt>
+                    <dd className="mt-1 text-muted">
+                      Scan Again and Print Pass shown inside the preview image are captured operator console controls. Switch views using the three tabs above.
+                    </dd>
+                  </div>
+                </dl>
+              </aside>
             </div>
           </section>
 
-          <section aria-labelledby="gate-boundary-heading" className="rounded-[8px] border border-line bg-surface p-5">
+          <section aria-labelledby="gate-boundary-heading" className="rounded-[10px] border border-line bg-surface p-5">
             <h2 id="gate-boundary-heading" className="text-[16px] font-semibold text-ink">
               Gate scan path and timing boundary (&lt; 180 ms)
             </h2>
@@ -108,14 +138,14 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
 
           <section className="prose-measure space-y-6 border-t border-line pt-8">
             <div>
-              <h2 className="text-[20px] font-semibold text-ink">What I owned</h2>
+              <h2 className="font-display text-[30px] leading-[34px] text-ink">What I owned</h2>
               <p className="mt-2 text-[16px] leading-[26px] text-muted">
                 Designed and built the direct web booking funnel, self-service lobby kiosks, cashier and F&amp;B POS terminals, ESC/POS thermal receipt printing, turnstile QR verification integration, dynamic Razorpay UPI reconciliation, digital safety waivers, and rain-day ticket transfers across 46 iterative PostgreSQL schema migrations.
               </p>
             </div>
 
             <div>
-              <h2 className="text-[20px] font-semibold text-ink">Key engineering decisions</h2>
+              <h2 className="font-display text-[30px] leading-[34px] text-ink">Key engineering decisions</h2>
               <ul className="mt-3 space-y-3 text-[16px] leading-[26px] text-muted">
                 <li>
                   <strong className="font-medium text-ink">Atomic slot holds in Redis:</strong> Pending Razorpay UPI checkouts reserve session capacity atomically with bounded expiry so weekend rushes cannot double-book sessions while payments settle asynchronously.
@@ -154,13 +184,15 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
       )}
 
       {slug === "reachline" && (
-        <article className="space-y-12">
+        <article className="space-y-10">
           <header className="grid grid-cols-1 gap-8 border-b border-line pb-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="text-[13px] font-medium text-accent">
-                Configure 2026 featured project, Zeliot Condense x Bosch MPS
-              </p>
-              <h1 className="mt-1.5 text-[34px] font-semibold leading-[38px] tracking-[-0.04em] text-ink md:text-[44px] md:leading-[48px]">
+              <div className="flex items-center gap-2 text-[13px] font-medium text-accent">
+                <BrandMark id="condense" size={20} framed />
+                <BrandMark id="bosch" size={18} />
+                <span>Configure 2026 featured project · Zeliot Condense x Bosch MPS</span>
+              </div>
+              <h1 className="font-display mt-2 text-[42px] leading-[44px] text-ink md:text-[56px] md:leading-[56px]">
                 REACHLINE
               </h1>
               <p className="prose-measure mt-3.5 text-[17px] leading-[27px] text-muted">
@@ -168,7 +200,7 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
               </p>
             </div>
 
-            <dl className="grid grid-cols-2 gap-4 rounded-[8px] border border-line bg-surface p-4 lg:col-span-5">
+            <dl className="grid grid-cols-2 gap-4 rounded-[10px] border border-line bg-surface p-4 lg:col-span-5">
               <div>
                 <dt className="text-[13px] text-faint">Sim (C1) to Reach (C3)</dt>
                 <dd className="numeral mt-0.5 font-mono text-[15px] font-semibold text-ink">11 ms p50 / 18 ms p95</dd>
@@ -207,14 +239,14 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
 
           <section className="prose-measure space-y-6 border-t border-line pt-8">
             <div>
-              <h2 className="text-[20px] font-semibold text-ink">Architecture &amp; measured checks</h2>
+              <h2 className="font-display text-[30px] leading-[34px] text-ink">Architecture &amp; measured checks</h2>
               <p className="mt-2 text-[16px] leading-[26px] text-muted">
                 Five Dockerized Condense Core pipeline units (reachline-sim C1, reachline-gate C2, reachline-reach C3, reachline-ledger C4, and reachline-edge-api C5) process simulated CAN telemetry and fault triggers across six Kafka topics (three partitions each, replication factor 2). In the 2026-11-29 rolling benchmark (n = 300 window), all 411 CSU Kenworth T660 CAN windows matched with zero drift, and a live Kubernetes RollingUpdate restart on the C4 ledger pod produced zero duplicate work orders.
               </p>
             </div>
 
             <div>
-              <h2 className="text-[20px] font-semibold text-ink">Watch the pitch walkthrough</h2>
+              <h2 className="font-display text-[30px] leading-[34px] text-ink">Watch the pitch walkthrough</h2>
               <div className="mt-4">
                 <YouTubeFacade demo={reachlineDemo} />
               </div>
@@ -245,13 +277,15 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
       )}
 
       {slug === "open-source" && (
-        <article className="space-y-12">
+        <article className="space-y-10">
           <header className="grid grid-cols-1 gap-8 border-b border-line pb-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="text-[13px] font-medium text-accent">
-                Upstream open source and npm tooling
-              </p>
-              <h1 className="mt-1.5 text-[34px] font-semibold leading-[38px] tracking-[-0.04em] text-ink md:text-[44px] md:leading-[48px]">
+              <div className="flex items-center gap-2 text-[13px] font-medium text-accent">
+                <BrandMark id="github" size={18} />
+                <BrandMark id="npm" size={20} />
+                <span>Upstream open source and npm tooling</span>
+              </div>
+              <h1 className="font-display mt-2 text-[42px] leading-[44px] text-ink md:text-[56px] md:leading-[56px]">
                 Open Source &amp; Developer CLIs
               </h1>
               <p className="prose-measure mt-3.5 text-[17px] leading-[27px] text-muted">
@@ -259,7 +293,7 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
               </p>
             </div>
 
-            <dl className="grid grid-cols-2 gap-4 rounded-[8px] border border-line bg-surface p-4 lg:col-span-5">
+            <dl className="grid grid-cols-2 gap-4 rounded-[10px] border border-line bg-surface p-4 lg:col-span-5">
               <div>
                 <dt className="text-[13px] text-faint">Merged PRs</dt>
                 <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">47 (21 repos)</dd>
@@ -280,7 +314,7 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
           </header>
 
           <section aria-labelledby="prs-heading">
-            <h2 id="prs-heading" className="text-[20px] font-semibold text-ink">
+            <h2 id="prs-heading" className="font-display text-[30px] leading-[34px] text-ink">
               Verified upstream merges
             </h2>
             <p className="mt-1 text-[14px] text-muted">
@@ -294,16 +328,17 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
                   href={pr.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group grid grid-cols-1 gap-2 border-b border-line px-1 py-4 transition-colors duration-150 hover:bg-row-hover md:-mx-3 md:grid-cols-12 md:items-baseline md:gap-4 md:rounded-[6px] md:px-3"
+                  className="group grid grid-cols-1 gap-2 border-b border-line px-1 py-4 transition-colors duration-150 hover:bg-row-hover md:-mx-3 md:grid-cols-12 md:items-center md:gap-4 md:rounded-[6px] md:px-3"
                 >
                   <div className="md:col-span-4">
-                    <div className="flex items-center gap-2 font-mono text-[13px] font-medium text-ink group-hover:text-accent">
-                      <span>
+                    <div className="flex items-center gap-2.5 font-mono text-[13px] font-medium text-ink group-hover:text-accent">
+                      <BrandMark id={pr.brandId} size={22} framed />
+                      <span className="truncate">
                         {pr.repo}#{pr.number}
                       </span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-faint group-hover:text-accent" aria-hidden="true" />
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-faint group-hover:text-accent" aria-hidden="true" />
                     </div>
-                    <p className="numeral mt-0.5 font-mono text-[12px] text-faint">
+                    <p className="numeral mt-1 pl-[32px] font-mono text-[12px] text-faint">
                       {pr.stars} stars · {pr.mergedUtc}
                     </p>
                   </div>
@@ -320,8 +355,9 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
 
           <section aria-labelledby="npm-heading">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="npm-heading" className="text-[20px] font-semibold text-ink">
-                Published npm CLI suite (17 packages)
+              <h2 id="npm-heading" className="font-display inline-flex items-center gap-2.5 text-[30px] leading-[34px] text-ink">
+                <BrandMark id="npm" size={24} />
+                <span>Published npm CLI suite (17 packages)</span>
               </h2>
               <a
                 href={SITE_META.npmUrl}
@@ -337,7 +373,7 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
               Measured download window: 2026-11-05 through 2026-12-04 (3,812 total downloads).
             </p>
 
-            <div className="mt-4 overflow-x-auto rounded-[8px] border border-line bg-surface p-4">
+            <div className="mt-4 overflow-x-auto rounded-[10px] border border-line bg-surface p-4">
               <table className="w-full border-collapse text-left text-[13px]">
                 <thead>
                   <tr className="border-b border-line font-mono text-[12px] text-faint">

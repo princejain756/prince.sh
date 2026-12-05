@@ -2,7 +2,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-canvas: var(--bg-canvas);
@@ -21,42 +22,42 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #F7F6F1;
+  --bg-canvas: #EEF2FA;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #EFEEE8;
-  --row-hover: #ECEFE7;
-  --media-bg: #EFEEE8;
+  --bg-subtle: #E4EBF7;
+  --row-hover: #E5ECF8;
+  --media-bg: #E4EBF7;
 
-  --text-ink: #191C19;
-  --text-muted: #525852;
-  --text-faint: #4B524B;
+  --text-ink: #141B2D;
+  --text-muted: #46546C;
+  --text-faint: #5B6B85;
 
-  --border-line: #D9DCD3;
-  --border-control: #788277;
+  --border-line: #C8D2E6;
+  --border-control: #71819D;
 
-  --accent-main: #2E5948;
-  --accent-ink: #F7F6F1;
-  --spot-glow: rgba(46, 89, 72, 0.08);
+  --accent-main: #223FCC;
+  --accent-ink: #FFFFFF;
+  --spot-glow: rgba(34, 63, 204, 0.06);
 }
 
 .dark {
   color-scheme: dark;
-  --bg-canvas: #151815;
-  --bg-surface: #1C211D;
-  --bg-subtle: #222A24;
-  --row-hover: #222A24;
-  --media-bg: #1C211D;
+  --bg-canvas: #111725;
+  --bg-surface: #1A2335;
+  --bg-subtle: #202B40;
+  --row-hover: #202B40;
+  --media-bg: #141C2B;
 
-  --text-ink: #ECEEE8;
-  --text-muted: #B0B9B0;
-  --text-faint: #A7B0A7;
+  --text-ink: #F0F4FF;
+  --text-muted: #AEBBD3;
+  --text-faint: #8C9BB8;
 
-  --border-line: #343D35;
-  --border-control: #717E72;
+  --border-line: #34415A;
+  --border-control: #74839F;
 
-  --accent-main: #A8D5BC;
-  --accent-ink: #151815;
-  --spot-glow: rgba(168, 213, 188, 0.09);
+  --accent-main: #A8B9FF;
+  --accent-ink: #111725;
+  --spot-glow: rgba(168, 185, 255, 0.08);
 }
 
 .theme-switching,
@@ -97,6 +98,12 @@
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
 .prose-measure {
   max-width: 640px;
 }
@@ -113,27 +120,6 @@
   transition:
     opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Continuous dual-track client marquee */
-@keyframes marquee-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 38s linear infinite;
-  will-change: transform;
-}
-
-.marquee-paused {
-  animation-play-state: paused !important;
 }
 
 /* Pointer-aware interactive surface sheen */
@@ -180,10 +166,6 @@
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-  }
-
-  .marquee-track {
-    animation: none !important;
   }
 
   .spotlight-card:hover {

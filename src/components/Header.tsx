@@ -1,7 +1,8 @@
-import { useState } from "react";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
-import type { ThemeMode } from "../lib/theme";
+import { useState } from "react";
 import { SITE_META } from "../data/siteData";
+import type { ThemeMode } from "../lib/theme";
+import { BrandMark } from "./BrandMark";
 import { ScrollProgressBar } from "./MotionPrimitives";
 
 interface HeaderProps {
@@ -11,100 +12,78 @@ interface HeaderProps {
   onNavigate: (path: string) => void;
 }
 
+const NAV_ITEMS = [
+  { href: "/#selected-work", id: "#selected-work", label: "Work" },
+  { href: "/#clients", id: "#clients", label: "Clients" },
+  { href: "/#apps", id: "#apps", label: "Apps" },
+  { href: "/#talks", id: "#talks", label: "Talks" },
+  { href: "/#credentials", id: "#credentials", label: "Credentials" },
+  { href: "/#profiles", id: "#profiles", label: "Profiles" },
+] as const;
+
 export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps) {
-  const isDark = theme === "dark";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, target: string) => {
+  const handleHome = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     setMobileMenuOpen(false);
-    onNavigate(target);
+    onNavigate("/");
   };
 
-  const handleSection = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
+  const handleSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     setMobileMenuOpen(false);
     if (route !== "/") {
-      onNavigate(`/${hash}`);
+      onNavigate(`/${id}`);
       return;
     }
-    const id = hash.replace(/^#/, "");
-    const el = document.getElementById(id);
-    if (el) {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-      window.history.replaceState(null, "", hash);
-    }
+    const target = document.querySelector(id);
+    if (target) target.scrollIntoView({ behavior: "smooth" });
   };
+
+  const isDark = theme === "dark";
 
   return (
     <>
       <ScrollProgressBar />
-      <header className="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-2 px-4 sm:gap-4 md:px-6">
-          <div className="flex min-w-0 items-center gap-6">
-            <a
-              href="/"
-              onClick={(e) => handleNav(e, "/")}
-              aria-label="Prince Jain Home"
-              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap py-1 text-ink transition-opacity duration-150 hover:opacity-80"
-            >
-              <img
-                src={isDark ? "/media/prince-wordmark-light.webp" : "/media/prince-wordmark-dark.webp"}
-                alt="Prince Jain"
-                width={118}
-                height={30}
-                className="h-6 w-auto object-contain sm:h-7"
-              />
-            </a>
+      <header className="sticky top-0 z-40 border-b border-line bg-canvas/92 backdrop-blur-md">
+        <div className="mx-auto flex h-[72px] max-w-[1216px] items-center justify-between gap-4 px-5 md:px-6">
+          <a
+            href="/"
+            onClick={handleHome}
+            className="inline-flex h-10 shrink-0 items-center transition-opacity duration-150 hover:opacity-80"
+            aria-label="Prince Jain Home"
+          >
+            <img
+              src={isDark ? "/media/prince-wordmark-light.webp" : "/media/prince-wordmark-dark.webp"}
+              alt="Prince Jain"
+              width={136}
+              height={32}
+              className="h-7 w-auto object-contain sm:h-8"
+            />
+          </a>
 
-            <nav aria-label="Primary sections" className="hidden items-center gap-5 md:flex">
+          <nav aria-label="Primary sections" className="hidden items-center gap-6 md:flex">
+            {NAV_ITEMS.map((item) => (
               <a
-                href="/#selected-work"
-                onClick={(e) => handleSection(e, "#selected-work")}
-                className="text-[14px] text-muted transition-colors duration-150 hover:text-ink"
+                key={item.id}
+                href={item.href}
+                onClick={(e) => handleSection(e, item.id)}
+                className="text-[14px] font-medium text-muted transition-colors duration-150 hover:text-ink"
               >
-                Work
+                {item.label}
               </a>
-              <a
-                href="/#clients"
-                onClick={(e) => handleSection(e, "#clients")}
-                className="text-[14px] text-muted transition-colors duration-150 hover:text-ink"
-              >
-                Clients
-              </a>
-              <a
-                href="/#talks"
-                onClick={(e) => handleSection(e, "#talks")}
-                className="text-[14px] text-muted transition-colors duration-150 hover:text-ink"
-              >
-                Talks
-              </a>
-              <a
-                href="/#credentials"
-                onClick={(e) => handleSection(e, "#credentials")}
-                className="text-[14px] text-muted transition-colors duration-150 hover:text-ink"
-              >
-                Credentials
-              </a>
-              <a
-                href="/#profiles"
-                onClick={(e) => handleSection(e, "#profiles")}
-                className="text-[14px] text-muted transition-colors duration-150 hover:text-ink"
-              >
-                Profiles
-              </a>
-            </nav>
-          </div>
+            ))}
+          </nav>
 
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <a
               href={SITE_META.resumePath}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-2 py-1.5 text-[13px] font-medium text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:bg-row-hover hover:decoration-accent sm:px-2.5 sm:text-[14px]"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1.5 text-[14px] font-medium text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:bg-row-hover hover:decoration-accent"
             >
               <span>Resume</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
@@ -114,9 +93,10 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
               href={SITE_META.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-md px-2.5 py-1.5 text-[14px] font-medium text-muted transition-colors duration-150 hover:bg-row-hover hover:text-ink sm:inline-flex"
+              className="hidden min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1.5 text-[14px] font-medium text-muted transition-colors duration-150 hover:bg-row-hover hover:text-ink md:inline-flex"
             >
-              GitHub
+              <BrandMark id="github" size={16} />
+              <span>GitHub</span>
             </a>
 
             <button
@@ -124,7 +104,7 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
               onClick={onToggleTheme}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
               aria-pressed={isDark}
-              className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-md border border-line bg-surface text-muted transition-colors duration-150 hover:border-control hover:text-ink"
+              className="hidden min-h-[38px] min-w-[38px] shrink-0 items-center justify-center rounded-md border border-control/60 bg-surface text-ink transition-colors duration-150 hover:border-accent md:inline-flex"
               title={isDark ? "Switch to light mode" : "Switch to dark mode"}
             >
               {isDark ? (
@@ -138,47 +118,52 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-expanded={mobileMenuOpen}
-              aria-label="Section menu"
-              className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-md border border-line bg-surface text-muted transition-colors duration-150 hover:border-control hover:text-ink md:hidden"
+              aria-label="Open menu"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-md border border-control/60 bg-surface px-2.5 py-1.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-accent md:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
               ) : (
                 <Menu className="h-4 w-4" aria-hidden="true" />
               )}
+              <span>Menu</span>
             </button>
           </div>
         </div>
 
         {mobileMenuOpen && (
           <nav
-            aria-label="Mobile sections"
-            className="border-t border-line bg-canvas px-4 py-2.5 md:hidden"
+            aria-label="Mobile navigation"
+            className="border-t border-line bg-surface px-5 py-3 md:hidden"
           >
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-[14px]">
-              <a href="/#selected-work" onClick={(e) => handleSection(e, "#selected-work")} className="py-1 font-medium text-ink">
-                Work
-              </a>
-              <a href="/#clients" onClick={(e) => handleSection(e, "#clients")} className="py-1 text-muted hover:text-ink">
-                Clients
-              </a>
-              <a href="/#talks" onClick={(e) => handleSection(e, "#talks")} className="py-1 text-muted hover:text-ink">
-                Talks &amp; Press
-              </a>
-              <a href="/#credentials" onClick={(e) => handleSection(e, "#credentials")} className="py-1 text-muted hover:text-ink">
-                Credentials
-              </a>
-              <a href="/#profiles" onClick={(e) => handleSection(e, "#profiles")} className="py-1 text-muted hover:text-ink">
-                Profiles
-              </a>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[14px]">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  onClick={(e) => handleSection(e, item.id)}
+                  className="py-1 font-medium text-ink hover:text-accent"
+                >
+                  {item.label}
+                </a>
+              ))}
               <a
                 href={SITE_META.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-1 text-muted hover:text-ink sm:hidden"
+                className="inline-flex items-center gap-1.5 py-1 font-medium text-muted hover:text-ink"
               >
-                GitHub
+                <BrandMark id="github" size={15} />
+                <span>GitHub</span>
               </a>
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                className="inline-flex items-center gap-1.5 rounded-md border border-line bg-canvas px-2.5 py-1 text-[13px] font-medium text-ink"
+              >
+                {isDark ? <Sun className="h-3.5 w-3.5" aria-hidden="true" /> : <Moon className="h-3.5 w-3.5" aria-hidden="true" />}
+                <span>{isDark ? "Light mode" : "Dark mode"}</span>
+              </button>
             </div>
           </nav>
         )}
