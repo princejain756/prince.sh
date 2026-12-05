@@ -31,7 +31,11 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
           <span>Back to selected work</span>
         </a>
         <span className="font-mono text-[13px] text-faint">
-          {SITE_META.metricsDate}
+          {slug === "venue-os"
+            ? "Production venue system · Bengaluru"
+            : slug === "reachline"
+              ? "Condense Core benchmark · 2026-11-29"
+              : SITE_META.metricsDate}
         </span>
       </div>
 
@@ -64,11 +68,20 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
                 <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">937 unique</dd>
               </div>
               <div>
-                <dt className="text-[13px] text-faint">Schema evolution</dt>
-                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">46 Postgres migrations</dd>
+                <dt className="text-[13px] text-faint">Venue footprint</dt>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">30,000 sq ft</dd>
               </div>
             </dl>
           </header>
+
+          <section aria-labelledby="venue-evidence-heading">
+            <h2 id="venue-evidence-heading" className="mb-4 text-[20px] font-semibold text-ink">
+              Venue views
+            </h2>
+            <div className="max-w-[780px]">
+              <VenueEvidenceSwitcher />
+            </div>
+          </section>
 
           <section aria-labelledby="gate-boundary-heading" className="rounded-[8px] border border-line bg-surface p-5">
             <h2 id="gate-boundary-heading" className="text-[16px] font-semibold text-ink">
@@ -91,13 +104,6 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
                 <p className="mt-1 text-[14px] text-muted">Return pass/deny result to Turnstile Gate A-02 controller and audit log.</p>
               </div>
             </div>
-          </section>
-
-          <section aria-labelledby="venue-evidence-heading">
-            <h2 id="venue-evidence-heading" className="mb-4 text-[20px] font-semibold text-ink">
-              Venue views
-            </h2>
-            <VenueEvidenceSwitcher />
           </section>
 
           <section className="prose-measure space-y-6 border-t border-line pt-8">
@@ -260,7 +266,7 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
               </div>
               <div>
                 <dt className="text-[13px] text-faint">12m contributions</dt>
-                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">2,241</dd>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">2,246</dd>
               </div>
               <div>
                 <dt className="text-[13px] text-faint">npm packages</dt>

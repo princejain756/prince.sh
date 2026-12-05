@@ -109,7 +109,7 @@ export function VenueEvidenceSwitcher() {
                     onError={() =>
                       setImgErrorMap((prev) => ({ ...prev, [tab.id]: true }))
                     }
-                    className="h-full w-full object-cover object-top transition-opacity duration-150"
+                    className="h-full w-full object-cover object-top transition-opacity duration-150 dark:brightness-95"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center px-6 text-center text-[14px] text-muted">

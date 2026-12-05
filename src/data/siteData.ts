@@ -1,6 +1,8 @@
 export interface ProofItem {
   number: string;
   label: string;
+  metricTarget?: number;
+  metricSuffix?: string;
   proof: string;
   href: "/work/venue-os" | "/work/reachline" | "/work/open-source";
 }
@@ -44,6 +46,71 @@ export interface VideoDemo {
   liveLabel?: string;
 }
 
+export interface PresentationItem {
+  id: string;
+  title: string;
+  event: string;
+  duration: string;
+  summary: string;
+  videoSrc: string;
+  poster: string;
+}
+
+export interface PressItem {
+  id: string;
+  source: string;
+  date: string;
+  title: string;
+  summary: string;
+  image: string;
+  articleUrl?: string;
+}
+
+export interface ClientShowcaseItem {
+  name: string;
+  logo: string;
+  previewImage?: string;
+  sector: string;
+  deliverable: string;
+  url?: string;
+  logoNeedsInvertInDark?: boolean;
+}
+
+export interface CredentialItem {
+  id: string;
+  name: string;
+  issuer: string;
+  date: string;
+  code: string;
+  image?: string;
+  verifyUrl?: string;
+}
+
+export interface LinkedInPostItem {
+  urn: string;
+  title: string;
+  dateLabel: string;
+  excerpt: string;
+  url: string;
+}
+
+export interface BookItem {
+  title: string;
+  subtitle: string;
+  cover?: string;
+  kindleUrl: string;
+  paperbackUrl?: string;
+}
+
+export interface PlatformLinkItem {
+  id: string;
+  name: string;
+  handle: string;
+  stat: string;
+  url: string;
+  category: "Engineering" | "Social" | "Credentials" | "Publishing";
+}
+
 export interface ExperienceItem {
   role: string;
   organization: string;
@@ -57,41 +124,53 @@ export const SITE_META = {
   role: "Full-Stack & AI Systems Engineer",
   context: "Adelev8, Bengaluru, India",
   pitch:
-    "I build software that runs venues, processes vehicle telemetry, and supports AI developer tools.",
+    "I engineer high-concurrency venue operations systems, real-time Kafka telemetry pipelines, open-source developer tools, and enterprise client platforms.",
   email: "mail@prince.sh",
   phone: "+91 80056 34678",
   resumePath: "/Prince-Jain-Resume.pdf",
   githubUrl: "https://github.com/princejain756",
   linkedinUrl: "https://www.linkedin.com/in/princejainai/",
+  instagramPersonalUrl: "https://www.instagram.com/princej.sh/",
+  instagramCredenceUrl: "https://www.instagram.com/credencewire/",
   xUrl: "https://x.com/princejain756",
   youtubeUrl: "https://www.youtube.com/@princejain756",
   mediumUrl: "https://medium.com/@prince.sh",
   devtoUrl: "https://dev.to/princejain756",
+  substackUrl: "https://princejain756.substack.com/",
   npmUrl: "https://www.npmjs.com/~princejain756",
+  agensiCreatorUrl: "https://www.agensi.io/creators/prince-jain",
+  upworkUrl: "https://www.upwork.com/freelancers/~017dfa63d58447d397",
+  mercorUrl: "https://work.mercor.com/learn/verify/MRC-2026-NPWMX9P2",
   dossierUrl: "https://princejain756.github.io",
   legacyPortfolioUrl: "https://w.prince.sh/website",
   operatingSiteUrl: "https://w.prince.sh",
   appStoreDevUrl: "https://apps.apple.com/us/developer/prince-jain/id1882069954",
+  elevenLabsVoice1Url: "https://elevenlabs.io/app/voice-library?voiceId=nlfCCF4tMv8BmJx9arPO",
+  elevenLabsVoice2Url: "https://elevenlabs.io/app/voice-library?voiceId=AMYtAh0F0P3iH1uImfZh",
   agensiUrl: "https://www.agensi.io",
-  metricsDate: "Verified metrics as of 2026-12-06",
+  metricsDate: "Counts updated 2026-12-06 via GitHub, npm, and App Store APIs",
 } as const;
 
 export const PROOF_INDEX: ProofItem[] = [
   {
     number: "01",
     label: "Adelev8 Venue OS",
+    metricTarget: 180,
+    metricSuffix: " ms",
     proof: "QR gate check < 180 ms (token verify + DB entry lock)",
     href: "/work/venue-os",
   },
   {
     number: "02",
     label: "REACHLINE",
+    metricTarget: 214976,
     proof: "18 ms p95 Kafka pipeline (214,976 simulated msgs)",
     href: "/work/reachline",
   },
   {
     number: "03",
     label: "Upstream Open Source",
+    metricTarget: 47,
     proof: "47 merged PRs across 21 external repositories",
     href: "/work/open-source",
   },
@@ -127,6 +206,416 @@ export const VENUE_TABS: VenueTab[] = [
       "Cashier terminals and self-service touch kiosks print admission bands and GST receipts via ESC/POS drivers.",
     proof: "7,116 POS orders (Counter & Kiosk)",
     provenance: "Sandbox POS console (synthetic shift figures)",
+  },
+];
+
+export const CLIENTS_SHOWCASE: ClientShowcaseItem[] = [
+  {
+    name: "Bigg Bounce",
+    logo: "/clients/adelev8.webp",
+    sector: "Entertainment Park",
+    deliverable: "Venue OS ticketing, self-service kiosks, cashier POS & QR anti-passback turnstiles",
+    url: "https://biggbounce.com",
+  },
+  {
+    name: "BMW KUN Exclusive",
+    logo: "/clients/bmw-adelev8.webp",
+    sector: "Automotive",
+    deliverable: "Luxury dealership web showcase & Meta acquisition system in Bengaluru",
+    url: "https://bmw-kunexclusive-bengaluru.in",
+  },
+  {
+    name: "Saroj Jain",
+    logo: "/clients/sarojjain.webp",
+    previewImage: "/clients/previews/sarojjain-pc.webp",
+    sector: "D2C Ethnic Fashion",
+    deliverable: "Storefront architecture, iOS App Store app (v2.0), internal try-on tooling & CRM",
+    url: "https://sarojjain.com",
+  },
+  {
+    name: "Charlotte Tilbury India",
+    logo: "/clients/charlotte-tilbury.webp",
+    previewImage: "/clients/previews/charlotte-tilbury-pc.webp",
+    sector: "Luxury Beauty",
+    deliverable: "Campaign microsite & digital showcase build",
+  },
+  {
+    name: "Meghdoot Textiles",
+    logo: "/clients/meghdoot.webp",
+    previewImage: "/clients/previews/meghdoot-pc.webp",
+    sector: "Textile ERP",
+    deliverable: "ERPNext multi-city inventory, CRM, HRMS & WhatsApp retailer workflow",
+    url: "https://meghdoottextiles.com",
+  },
+  {
+    name: "SP Life Sciences",
+    logo: "/clients/splifesciences.webp",
+    previewImage: "/clients/previews/splifesciences-pc.webp",
+    sector: "Pharmaceuticals",
+    deliverable: "Online pharmacy storefront & batch order pipeline",
+    url: "https://splifesciences.com",
+  },
+  {
+    name: "Trusser",
+    logo: "/clients/trusser.webp",
+    previewImage: "/clients/previews/trusser-pc.webp",
+    sector: "D2C & Packaging",
+    deliverable: "E-commerce storefront & admin order-tracking modules",
+    url: "https://trusser.in",
+  },
+  {
+    name: "MIT Research Collab",
+    logo: "/clients/mit.webp",
+    sector: "Research & Engineering",
+    deliverable: "Collaborative technical systems prototype & web experience",
+  },
+  {
+    name: "Maninfini Automation",
+    logo: "/clients/maninfini.webp",
+    sector: "Enterprise SaaS",
+    deliverable: "Tesseract OCR invoice pipelines, ERPNext deployments & B2B automations",
+  },
+  {
+    name: "Stones Gallery",
+    logo: "/clients/stonesgallery.webp",
+    sector: "Retail & Architecture",
+    deliverable: "Luxury stone catalog website & lead pipeline",
+  },
+  {
+    name: "DecisionIQ",
+    logo: "/clients/decisioniq.webp",
+    sector: "Analytics SaaS",
+    deliverable: "Decision intelligence frontend & analytics interface",
+  },
+  {
+    name: "Jayraj Fire",
+    logo: "/clients/jayraj.webp",
+    sector: "Industrial Safety",
+    deliverable: "Industrial fire protection platform & product catalog",
+  },
+  {
+    name: "MyToyTree",
+    logo: "/clients/adelev8.webp",
+    sector: "Retail ERP",
+    deliverable: "Lekha Retail ERP syncing 1,001 SKUs across 9 warehouses",
+    url: "https://erp.mytoytree.com",
+  },
+  {
+    name: "Fastrack Karting & Livetree",
+    logo: "/clients/quantiti.webp",
+    sector: "Venues & Live Events",
+    deliverable: "Time-slot booking engine & event ticketing web systems",
+    url: "https://fastrackkarting.com",
+  },
+];
+
+export const PRESENTATION_VIDEOS: PresentationItem[] = [
+  {
+    id: "jito-78-leaders",
+    title: "Keynote to 78 Industry Leaders",
+    event: "JITO Executive Forum",
+    duration: "0:49",
+    summary:
+      "Keynote presentation on practical AI systems and automation architecture delivered to 78 leaders across manufacturing, retail, and services.",
+    videoSrc: "/videos/jito-78-leaders.mp4",
+    poster: "/posters/pres-78-leaders.webp",
+  },
+  {
+    id: "jito-womens-ai",
+    title: "AI Keynote Speech",
+    event: "JITO Women's Wing, Bengaluru",
+    duration: "1:18",
+    summary:
+      "Keynote on everyday AI workflows and workflow automation for business operators.",
+    videoSrc: "/videos/jito-womens-ai.mp4",
+    poster: "/posters/pres-jito-womens.webp",
+  },
+  {
+    id: "health-tradition",
+    title: "Food as Faith: Health & Tradition",
+    event: "JITO Session",
+    duration: "0:23",
+    summary:
+      "Presentation examining traditional nutrition habits alongside modern health research.",
+    videoSrc: "/videos/health-tradition.mp4",
+    poster: "/posters/pres-health-tradition.webp",
+  },
+  {
+    id: "biohacking-478",
+    title: "4-7-8 Breath & Sleep Biohacking",
+    event: "Personal Talk",
+    duration: "1:06",
+    summary:
+      "Short talk on parasympathetic breathing pacing and evening recovery routines.",
+    videoSrc: "/videos/biohacking-478.mp4",
+    poster: "/posters/pres-biohacking-478.webp",
+  },
+];
+
+export const PRESS_FEATURES: PressItem[] = [
+  {
+    id: "patrika-news",
+    source: "Rajasthan Patrika",
+    date: "June 2026",
+    title: "Keynote Speaker at JITO Women's AI Event",
+    summary:
+      "Covered in Rajasthan Patrika for leading the Artificial Intelligence keynote session on practical AI workflows in Bengaluru.",
+    image: "/press/patrika-news.webp",
+  },
+  {
+    id: "maru-rajasthan-news",
+    source: "Maru Rajasthan",
+    date: "June 2026",
+    title: "AI & Innovation Discourse at JITO",
+    summary:
+      "Newspaper feature reporting the Bengaluru JITO session on generative AI productivity and workflow automation.",
+    image: "/press/maru-rajasthan-news.webp",
+  },
+  {
+    id: "credence-wire-leaders",
+    source: "Credence Wire",
+    date: "2026",
+    title: "India Artificial Intelligence Leaders 2026",
+    summary:
+      "Editorial profile highlighting full-stack AI systems, quantitative infrastructure, and open-source developer tools.",
+    image: "/press/credence-wire-logo.webp",
+    articleUrl: "https://credencewire.com/article/india-artificial-intelligence-leaders-2026",
+  },
+];
+
+export const CREDENTIALS_LIST: CredentialItem[] = [
+  {
+    id: "mercor-model-mechanics",
+    name: "Mastering Model Mechanics",
+    issuer: "Mercor",
+    date: "Nov 5, 2026",
+    code: "MRC-2026-NPWMX9P2",
+    image: "/certs/mercor-model-mechanics.webp",
+    verifyUrl: "https://work.mercor.com/learn/verify/MRC-2026-NPWMX9P2",
+  },
+  {
+    id: "mercor-agents",
+    name: "Introduction to Agents",
+    issuer: "Mercor",
+    date: "Nov 5, 2026",
+    code: "MRC-2026-ALGTGRXR",
+    image: "/certs/mercor-agents.webp",
+    verifyUrl: "https://work.mercor.com/learn/verify/MRC-2026-ALGTGRXR",
+  },
+  {
+    id: "micro1-ai-ops",
+    name: "AI & Technology Operations",
+    issuer: "micro1",
+    date: "May 19, 2026",
+    code: "micro1 AI Interview",
+    image: "/certs/micro1-ai-ops.webp",
+  },
+  {
+    id: "ait-thailand",
+    name: "Education Innovation Camp: New Technologies",
+    issuer: "Asian Institute of Technology (AIT), Thailand",
+    date: "Feb to Mar 2023",
+    code: "AIT Bangkok Exchange",
+    image: "/certs/ait-thailand.webp",
+  },
+];
+
+export const LINKEDIN_POSTS: LinkedInPostItem[] = [
+  {
+    urn: "urn:li:activity:7534976662514360320",
+    title: "OpenAI's revenue miss is now Oracle's credit problem",
+    dateLabel: "2026-12-05",
+    excerpt:
+      "OpenAI ended November at roughly $50B annualized revenue while Oracle's 10-Q shows $664B in remaining performance obligations and $288B in 15 to 19 year data center leases. Revenue estimates move in weeks; leases do not.",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7534976662514360320/",
+  },
+  {
+    urn: "urn:li:activity:7534841341500010496",
+    title: "External storage changes memory allocation without breaking your brain",
+    dateLabel: "2026-12-05",
+    excerpt:
+      "When Sparrow, Liu, and Wegner tested recall in Science across 60 participants, subjects expecting a file to persist recalled 22% vs 31% when erased. Understanding transactive memory clarifies how humans and agents index facts.",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7534841341500010496/",
+  },
+];
+
+export const KDP_BOOKS: BookItem[] = [
+  {
+    title: "Everything Is Code",
+    subtitle: "The Code We Are Made Of, the Code We Are In, and the Coder",
+    cover: "/books/everything-is-code.webp",
+    kindleUrl: "https://www.amazon.com/dp/B0HNHL51YB",
+    paperbackUrl: "https://www.amazon.com/dp/B0HNHFVT81",
+  },
+  {
+    title: "Alien Intelligence",
+    subtitle: "Are We Creating the Ancestors We Killed?",
+    cover: "/books/alien-intelligence.webp",
+    kindleUrl: "https://www.amazon.com/dp/B0GXKKFTLB",
+    paperbackUrl: "https://www.amazon.com/dp/B0HNHGJJ56",
+  },
+  {
+    title: "The Busy Vegan's 20-Minute Cookbook",
+    subtitle: "100 Quick Plant-Based Recipes for Everyday Meals",
+    cover: "/books/busy-vegan.webp",
+    kindleUrl: "https://www.amazon.com/dp/B0HMYVWMDB",
+    paperbackUrl: "https://www.amazon.com/dp/B0HN2LSW5M",
+  },
+  {
+    title: "Your Evening, Offline",
+    subtitle: "30 Low-Cost Ways to Put Down Your Phone",
+    cover: "/books/evening-offline.webp",
+    kindleUrl: "https://www.amazon.com/dp/B0HMYNPNW5",
+    paperbackUrl: "https://www.amazon.com/dp/B0HMZ9CN4K",
+  },
+  {
+    title: "The Second Wake",
+    subtitle: "What Happens to a Mind When It Dies",
+    kindleUrl: "https://www.amazon.com/dp/B0HQVQT3J5",
+    paperbackUrl: "https://www.amazon.com/dp/B0HQVVNTTZ",
+  },
+  {
+    title: "Gods in the Cave",
+    subtitle: "Why We Are in a Simulation Controlled Inside It",
+    kindleUrl: "https://www.amazon.com/dp/B0HQVJ35W6",
+    paperbackUrl: "https://www.amazon.com/dp/B0HQVTZQP9",
+  },
+  {
+    title: "The Last Tower",
+    subtitle: "Artificial Intelligence, Time Travel, and Playing God",
+    kindleUrl: "https://www.amazon.com/dp/B0HPY7NCYY",
+    paperbackUrl: "https://www.amazon.com/dp/B0HPYX9NX3",
+  },
+];
+
+export const PLATFORM_LINKS: PlatformLinkItem[] = [
+  {
+    id: "github",
+    name: "GitHub",
+    handle: "@princejain756",
+    stat: "2,246 contributions (12m) · 47 merged PRs · 177 repos",
+    url: "https://github.com/princejain756",
+    category: "Engineering",
+  },
+  {
+    id: "linkedin",
+    name: "LinkedIn",
+    handle: "in/princejainai",
+    stat: "657 followers · 500+ connections",
+    url: "https://www.linkedin.com/in/princejainai/",
+    category: "Social",
+  },
+  {
+    id: "mercor",
+    name: "Mercor",
+    handle: "AI Eval Certified",
+    stat: "Mastering Model Mechanics + Agents · Contract Writer",
+    url: "https://work.mercor.com/learn/verify/MRC-2026-NPWMX9P2",
+    category: "Credentials",
+  },
+  {
+    id: "micro1",
+    name: "micro1",
+    handle: "AI Certified",
+    stat: "Full-Stack Software Engineer · AI & Ops Head Cert",
+    url: "https://talent.micro1.ai",
+    category: "Credentials",
+  },
+  {
+    id: "youtube",
+    name: "YouTube",
+    handle: "@princejain756",
+    stat: "47 videos · 6,926 views",
+    url: "https://www.youtube.com/@princejain756",
+    category: "Social",
+  },
+  {
+    id: "instagram",
+    name: "Instagram",
+    handle: "@princej.sh",
+    stat: "13.5K followers · Engineering & Adelev8 updates",
+    url: "https://www.instagram.com/princej.sh/",
+    category: "Social",
+  },
+  {
+    id: "npm",
+    name: "npm Registry",
+    handle: "~princejain756",
+    stat: "17 published CLIs · 3,812 downloads (30d)",
+    url: "https://www.npmjs.com/~princejain756",
+    category: "Engineering",
+  },
+  {
+    id: "agensi",
+    name: "Agensi Storefront",
+    handle: "creators/prince-jain",
+    stat: "12 agent skill packages live",
+    url: "https://www.agensi.io/creators/prince-jain",
+    category: "Engineering",
+  },
+  {
+    id: "appstore",
+    name: "Apple App Store",
+    handle: "Prince Jain Developer",
+    stat: "6 shipped iOS & macOS releases",
+    url: "https://apps.apple.com/us/developer/prince-jain/id1882069954",
+    category: "Engineering",
+  },
+  {
+    id: "upwork",
+    name: "Upwork",
+    handle: "Freelancer Profile",
+    stat: "Verified engineer profile & 3 approved catalogs",
+    url: "https://www.upwork.com/freelancers/~017dfa63d58447d397",
+    category: "Credentials",
+  },
+  {
+    id: "x",
+    name: "X (Twitter)",
+    handle: "@princejain756",
+    stat: "Build logs, AI systems notes & releases",
+    url: "https://x.com/princejain756",
+    category: "Social",
+  },
+  {
+    id: "medium",
+    name: "Medium",
+    handle: "@prince.sh",
+    stat: "108 published technical & analytical stories",
+    url: "https://medium.com/@prince.sh",
+    category: "Publishing",
+  },
+  {
+    id: "devto",
+    name: "Dev.to",
+    handle: "princejain756",
+    stat: "22 articles published",
+    url: "https://dev.to/princejain756",
+    category: "Publishing",
+  },
+  {
+    id: "substack",
+    name: "Substack",
+    handle: "princejain756.substack.com",
+    stat: "Long-form engineering essays",
+    url: "https://princejain756.substack.com/",
+    category: "Publishing",
+  },
+  {
+    id: "elevenlabs",
+    name: "ElevenLabs Voice Library",
+    handle: "2 Licensed Voices",
+    stat: "Commercial voice clones on ElevenLabs Marketplace",
+    url: "https://elevenlabs.io/app/voice-library?voiceId=nlfCCF4tMv8BmJx9arPO",
+    category: "Publishing",
+  },
+  {
+    id: "interactive-os",
+    name: "Interactive OS Portfolio",
+    handle: "w.prince.sh/website",
+    stat: "Archival interactive OS experience",
+    url: "https://w.prince.sh/website",
+    category: "Engineering",
   },
 ];
 
@@ -167,6 +656,26 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   ...FEATURED_PRS,
   {
     repo: "Arize-ai/phoenix",
+    number: 18241,
+    title: "fix(ui): preserve output config description when saving evaluators",
+    stars: "12.5k",
+    mergedUtc: "2026-12-03",
+    causeAndFix:
+      "Retained existing output config descriptions across evaluator save payloads so edits no longer clear evaluator metadata.",
+    url: "https://github.com/Arize-ai/phoenix/pull/18241",
+  },
+  {
+    repo: "Arize-ai/phoenix",
+    number: 18275,
+    title: "fix(server): batch eval trace deletion and log cleanup failures",
+    stars: "12.5k",
+    mergedUtc: "2026-12-02",
+    causeAndFix:
+      "Batched evaluation trace deletions cleanly and added explicit logging on cleanup failures.",
+    url: "https://github.com/Arize-ai/phoenix/pull/18275",
+  },
+  {
+    repo: "Arize-ai/phoenix",
     number: 18220,
     title: "fix(datasets): stop running experiments when deleting a dataset",
     stars: "12.5k",
@@ -174,6 +683,16 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
     causeAndFix:
       "Stopped active experiments before cascade deletion in the shared dataset cleanup path and caught runs started concurrently during removal.",
     url: "https://github.com/Arize-ai/phoenix/pull/18220",
+  },
+  {
+    repo: "petgraph/petgraph",
+    number: 1066,
+    title: "feat(visit): expose is_reversed and unreversed accessors on MaybeReversedEdgeReference",
+    stars: "4.1k",
+    mergedUtc: "2026-11-29",
+    causeAndFix:
+      "Exposed edge orientation and original-reference accessors on the undirected graph adapter wrapper.",
+    url: "https://github.com/petgraph/petgraph/pull/1066",
   },
   {
     repo: "tokio-rs/bytes",
@@ -224,16 +743,6 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
     causeAndFix:
       "Checked every declarator in a multi-binding statement before offering the prefer-const autofix rather than reading only the final binding.",
     url: "https://github.com/oxc-project/oxc/pull/28008",
-  },
-  {
-    repo: "petgraph/petgraph",
-    number: 1066,
-    title: "feat(visit): expose is_reversed and unreversed accessors on MaybeReversedEdgeReference",
-    stars: "4.1k",
-    mergedUtc: "2026-11-29",
-    causeAndFix:
-      "Exposed edge orientation and original-reference accessors on the undirected graph adapter wrapper.",
-    url: "https://github.com/petgraph/petgraph/pull/1066",
   },
   {
     repo: "apache/arrow-rs",
@@ -291,7 +800,7 @@ export const VIDEO_DEMOS: VideoDemo[] = [
   {
     id: "Goedkk9zhSo",
     title: "REACHLINE: Configure 2026 Pitch Demo",
-    subtitle: "Kafka, Condense, Bosch MPS",
+    subtitle: "Kafka, Condense, Bosch MPS · 4:05",
     summary:
       "Walks through 214,976 Kafka messages, 11 ms p50 pipeline latency, CAN window checks, and zero-duplicate Kubernetes pod restart recovery.",
     poster: "/posters/Goedkk9zhSo.webp",
@@ -302,7 +811,7 @@ export const VIDEO_DEMOS: VideoDemo[] = [
   {
     id: "2YUwGOpZJxM",
     title: "AEGIS-CBF: Kernel-Enforced Surgical Safety on QNX 8.0",
-    subtitle: "QNX 8.0, C, Control Barrier Functions",
+    subtitle: "QNX 8.0, C, Control Barrier Functions · 2:39",
     summary:
       "Demonstrates a research safety monitor enforcing a 25.00 mm/s speed cap, 2.65 mm boundary, and 100 ms hardware watchdog.",
     poster: "/posters/2YUwGOpZJxM.webp",
@@ -313,13 +822,58 @@ export const VIDEO_DEMOS: VideoDemo[] = [
   {
     id: "Y9OdrxT6xio",
     title: "DockPilot: How a 409 Lock Stopped Voice AI from Writing Bad ERP Stock",
-    subtitle: "Vertex AI Gemini Live, ADK, ERPNext",
+    subtitle: "Vertex AI Gemini Live, ADK, ERPNext · 1:48",
     summary:
       "Shows barge-in Hinglish voice receiving paired with Model Armor guardrails and idempotent 409 conflict locks against ERPNext v16.",
     poster: "/posters/Y9OdrxT6xio.webp",
     youtubeUrl: "https://www.youtube.com/watch?v=Y9OdrxT6xio",
     liveUrl: "https://dockpilot.adelev8.com",
     liveLabel: "Open DockPilot",
+  },
+  {
+    id: "BkMcnp7thDA",
+    title: "VeilBrief: Hybrid On-Device AI Contract Redliner",
+    subtitle: "Firebase AI Logic + Chrome Built-in AI · 1:54",
+    summary:
+      "Client-side legal privacy redaction keeping sensitive contract clauses inside Chrome built-in Gemini Nano with diff verification.",
+    poster: "/posters/BkMcnp7thDA.webp",
+    youtubeUrl: "https://www.youtube.com/watch?v=BkMcnp7thDA",
+  },
+  {
+    id: "EmCrSPznn9I",
+    title: "ClauseLock: Zero-Egress SaaS Renewal & Uplift Guard in Jira",
+    subtitle: "Atlassian Forge · Codegeist 2026 · 2:26",
+    summary:
+      "Detects auto-renewal notice deadlines and uncapped SaaS price uplift clauses inside Jira and Confluence without external data egress.",
+    poster: "/posters/EmCrSPznn9I.webp",
+    youtubeUrl: "https://www.youtube.com/watch?v=EmCrSPznn9I",
+  },
+  {
+    id: "-ed2PWCrPT0",
+    title: "RecallDrill: 0.28ms Pharma Lot Traceability & GMP Mass Balance",
+    subtitle: "Atlassian Forge · 40 Lots / 110+ Batches · 2:18",
+    summary:
+      "Sub-millisecond upstream/downstream pharmaceutical recall tracing across raw lots and finished batches inside Jira.",
+    poster: "/posters/-ed2PWCrPT0.webp",
+    youtubeUrl: "https://www.youtube.com/watch?v=-ed2PWCrPT0",
+  },
+];
+
+export const EXTRA_YOUTUBE_LINKS = [
+  {
+    title: "Postmortem Forge CLI walkthrough",
+    detail: "Source-linked UTC timelines, TTD/TTM/TTCD metrics, 33 passing tests",
+    url: "https://youtu.be/_mTNdbG0Tpw",
+  },
+  {
+    title: "How I Ship Production AI & Full-Stack Systems",
+    detail: "Engineering summary covering Venue OS, upstream OSS, and npm CLIs",
+    url: "https://www.youtube.com/watch?v=ZwWjLY7CZv4",
+  },
+  {
+    title: "Adelev8 Systems Showcase Trailer",
+    detail: "0:52 overview of production client deployments",
+    url: "https://www.youtube.com/watch?v=FY5LM3oQYOY",
   },
 ];
 
@@ -367,7 +921,7 @@ export const ADDITIONAL_EXPERIENCE: ExperienceItem[] = [
     organization: "YouTube (@princejain756)",
     period: "Mar 2026 to Present",
     summary:
-      "Published 47 technical walkthroughs (1.2K subscribers, 6,926 views) covering distributed systems, QNX safety monitors, Kafka telemetry, and agent reliability.",
+      "Published 47 technical walkthroughs (6,926 views) covering distributed systems, QNX safety monitors, Kafka telemetry, and agent reliability.",
   },
   {
     role: "AI & Operations Manager",
@@ -464,10 +1018,10 @@ export const CERTIFICATIONS = [
     url: "https://work.mercor.com/learn/verify/MRC-2026-ALGTGRXR",
   },
   {
-    name: "AI & Operations Head Certification",
+    name: "AI & Technology Operations",
     issuer: "micro1",
-    code: "Verified",
-    url: "",
+    code: "May 19, 2026",
+    url: "https://talent.micro1.ai",
   },
   {
     name: "Data Science & ML Certification",

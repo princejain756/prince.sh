@@ -10,10 +10,13 @@ import {
   PRIMARY_EXPERIENCE,
   PROOF_INDEX,
   SITE_META,
-  VIDEO_DEMOS,
 } from "../data/siteData";
+import { ClientsShowcase } from "../components/ClientsShowcase";
+import { CredentialsAndSocialSection } from "../components/CredentialsAndSocialSection";
+import { CountUpNumber, Reveal } from "../components/MotionPrimitives";
+import { PlatformsDirectory } from "../components/PlatformsDirectory";
+import { TalksAndDemosSection } from "../components/TalksAndDemosSection";
 import { VenueEvidenceSwitcher } from "../components/VenueEvidenceSwitcher";
-import { YouTubeFacade } from "../components/YouTubeFacade";
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
@@ -87,9 +90,52 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 )}
               </button>
             </div>
+
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px] text-muted">
+              <a
+                href={SITE_META.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-line underline-offset-4 hover:text-ink hover:decoration-accent"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={SITE_META.mercorUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-line underline-offset-4 hover:text-ink hover:decoration-accent"
+              >
+                Mercor Certified
+              </a>
+              <a
+                href={SITE_META.instagramPersonalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-line underline-offset-4 hover:text-ink hover:decoration-accent"
+              >
+                Instagram (@princej.sh)
+              </a>
+              <a
+                href={SITE_META.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-line underline-offset-4 hover:text-ink hover:decoration-accent"
+              >
+                YouTube
+              </a>
+              <a
+                href="https://www.agensi.io/creators/prince-jain"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-line underline-offset-4 hover:text-ink hover:decoration-accent"
+              >
+                Agensi
+              </a>
+            </div>
           </div>
 
-          <div className="hidden md:col-span-5 md:flex md:flex-col md:justify-end">
+          <div className="hidden md:col-span-5 md:flex md:flex-col md:justify-start md:pt-1">
             <div className="border-t border-line">
               {PROOF_INDEX.map((item) => (
                 <a
@@ -157,15 +203,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
               <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-y border-line py-4">
                 <div>
-                  <dt className="text-[13px] text-faint">QR check (token + DB lock)</dt>
+                  <dt className="text-[13px] text-faint">QR gate check</dt>
                   <dd className="numeral mt-0.5 font-mono text-[15px] font-medium text-ink">
                     &lt; 180 ms
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[13px] text-faint">Peak day tickets issued</dt>
+                  <dt className="text-[13px] text-faint">Peak day tickets</dt>
                   <dd className="numeral mt-0.5 font-mono text-[15px] font-medium text-ink">
-                    994
+                    994 issued
                   </dd>
                 </div>
                 <div>
@@ -175,9 +221,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[13px] text-faint">Venue stack</dt>
+                  <dt className="text-[13px] text-faint">Production stack</dt>
                   <dd className="mt-0.5 text-[14px] font-medium text-ink">
-                    Next.js, Redis holds, Razorpay
+                    Next.js, Redis, Razorpay
                   </dd>
                 </div>
               </dl>
@@ -210,6 +256,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </article>
 
         {/* 02. REACHLINE */}
+        <Reveal>
         <article className="mt-12 border-t border-line pt-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
@@ -304,8 +351,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </div>
         </article>
+        </Reveal>
 
         {/* 03. UPSTREAM OPEN SOURCE & AI AGENT TOOLING */}
+        <Reveal delayMs={60}>
         <article className="mt-12 border-t border-line pt-8">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <div>
@@ -326,7 +375,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="numeral flex flex-wrap gap-x-5 gap-y-1 font-mono text-[13px] text-muted">
               <span>46 GitHub (20 repos) + 1 Gerrit merge (SQLAlchemy)</span>
               <span>17 npm CLIs (3,812 / 30d)</span>
-              <span>2,241 contributions (12m)</span>
+              <span>
+                <CountUpNumber target={2246} /> contributions (12m)
+              </span>
             </div>
           </div>
 
@@ -377,60 +428,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </a>
           </div>
         </article>
+        </Reveal>
       </section>
 
-      {/* 3. ENGINEERING DEMOS */}
-      <section
-        id="demos"
-        aria-labelledby="demos-heading"
-        className="border-b border-line py-14 md:py-[72px]"
-      >
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <h2
-              id="demos-heading"
-              className="text-[20px] font-semibold leading-[26px] tracking-[-0.02em] text-ink md:text-[24px] md:leading-[30px]"
-            >
-              Engineering demos
-            </h2>
-            <p className="mt-1.5 text-[15px] text-muted">
-              Click any frame to load the walkthrough video. Players initialize only on activation.
-            </p>
-          </div>
-          <a
-            href={SITE_META.youtubeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="numeral inline-flex min-h-[36px] items-center gap-1 font-mono text-[13px] text-muted underline decoration-line underline-offset-4 hover:text-ink"
-          >
-            <span>@princejain756 (47 videos)</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </div>
+      {/* 3. CLIENTS & DEPLOYED SYSTEMS */}
+      <ClientsShowcase />
 
-        <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {VIDEO_DEMOS.map((demo) => (
-            <YouTubeFacade key={demo.id} demo={demo} />
-          ))}
-        </div>
+      {/* 4. PRESENTATIONS, TALKS & VIDEO DEMOS */}
+      <TalksAndDemosSection />
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[14px] text-muted">
-          <p>
-            Also on video:{" "}
-            <a
-              href="https://youtu.be/_mTNdbG0Tpw"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent"
-            >
-              Postmortem Forge CLI walkthrough
-            </a>{" "}
-            (source-linked UTC timelines, TTD/TTM/TTCD metrics, 33 passing tests).
-          </p>
-        </div>
-      </section>
+      {/* 5. MERCOR, MICRO1, LINKEDIN EMBEDS & BOOKS */}
+      <CredentialsAndSocialSection />
 
-      {/* 4. EXPERIENCE & PROFILE */}
+      {/* 6. ALL PLATFORMS & PROFILES DIRECTORY */}
+      <PlatformsDirectory />
+
+      {/* 7. EXPERIENCE & PROFILE */}
       <section
         id="experience"
         aria-labelledby="experience-heading"
@@ -954,7 +967,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <div className="grid grid-cols-2 gap-3 self-start md:col-span-5">
                   <figure className="overflow-hidden rounded-[6px] border border-line bg-media">
                     <img
-                      src="/media/patrika-news.webp"
+                      src="/press/patrika-news.webp"
                       alt="Rajasthan Patrika press coverage of Prince Jain's AI keynote session in Bengaluru"
                       width={480}
                       height={360}
@@ -968,7 +981,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </figure>
                   <figure className="overflow-hidden rounded-[6px] border border-line bg-media">
                     <img
-                      src="/media/maru-rajasthan-news.webp"
+                      src="/press/maru-rajasthan-news.webp"
                       alt="Maru Rajasthan coverage of Prince Jain's JITO Bengaluru AI workshop"
                       width={480}
                       height={360}
@@ -1021,23 +1034,38 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-[14px]">
-            <a href={SITE_META.githubUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
-              GitHub
-            </a>
             <a href={SITE_META.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
               LinkedIn
             </a>
-            <a href={SITE_META.xUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
-              X
+            <a href={SITE_META.githubUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
+              GitHub
+            </a>
+            <a href={SITE_META.mercorUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
+              Mercor
+            </a>
+            <a href={SITE_META.instagramPersonalUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
+              Instagram
             </a>
             <a href={SITE_META.youtubeUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
               YouTube
+            </a>
+            <a href={SITE_META.agensiCreatorUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
+              Agensi
+            </a>
+            <a href={SITE_META.upworkUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
+              Upwork
+            </a>
+            <a href={SITE_META.xUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
+              X
             </a>
             <a href={SITE_META.mediumUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
               Medium
             </a>
             <a href={SITE_META.devtoUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
               Dev.to
+            </a>
+            <a href={SITE_META.substackUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-line underline-offset-4 hover:text-ink">
+              Substack
             </a>
           </div>
         </div>

@@ -1,6 +1,8 @@
 council/
+council_v2/
 design_notes/
 superteam_run/
+superteam_v2/
 .git/
 node_modules/
 .env*
