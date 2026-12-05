@@ -1,0 +1,19 @@
+{
+  "rewrites": [
+    { "source": "/work/:path*", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(captures|media|posters)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/Prince-Jain-Resume.pdf",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ]
+}

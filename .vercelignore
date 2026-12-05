@@ -1,0 +1,7 @@
+council/
+design_notes/
+superteam_run/
+.git/
+node_modules/
+.env*
+.vercel/

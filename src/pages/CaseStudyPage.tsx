@@ -1,0 +1,428 @@
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileText } from "lucide-react";
+import { ALL_VERIFIED_PRS, NPM_PACKAGES, SITE_META, VIDEO_DEMOS } from "../data/siteData";
+import { VenueEvidenceSwitcher } from "../components/VenueEvidenceSwitcher";
+import { YouTubeFacade } from "../components/YouTubeFacade";
+
+export type CaseStudySlug = "venue-os" | "reachline" | "open-source";
+
+interface CaseStudyPageProps {
+  slug: CaseStudySlug;
+  onNavigate: (path: string) => void;
+}
+
+export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigate(path);
+  };
+
+  const reachlineDemo = VIDEO_DEMOS[0];
+
+  return (
+    <main className="mx-auto max-w-[1120px] px-5 pb-20 pt-8 md:px-6 md:pt-12">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+        <a
+          href="/#selected-work"
+          onClick={(e) => go(e, "/")}
+          className="inline-flex min-h-[40px] items-center gap-2 text-[14px] font-medium text-muted transition-colors duration-150 hover:text-ink"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Back to selected work</span>
+        </a>
+        <span className="font-mono text-[13px] text-faint">
+          {SITE_META.metricsDate}
+        </span>
+      </div>
+
+      {slug === "venue-os" && (
+        <article className="space-y-12">
+          <header className="grid grid-cols-1 gap-8 border-b border-line pb-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="text-[13px] font-medium text-accent">
+                Production systems, Adelev8
+              </p>
+              <h1 className="mt-1.5 text-[34px] font-semibold leading-[38px] tracking-[-0.04em] text-ink md:text-[44px] md:leading-[48px]">
+                Adelev8 Venue OS
+              </h1>
+              <p className="prose-measure mt-3.5 text-[17px] leading-[27px] text-muted">
+                Full-Stack Software Engineer at Adelev8. End-to-end admission, kiosk, point-of-sale, payment reconciliation, and turnstile hardware platform powering Bigg Bounce, a 30,000 sq ft entertainment venue in Bengaluru.
+              </p>
+            </div>
+
+            <dl className="grid grid-cols-2 gap-4 rounded-[8px] border border-line bg-surface p-4 lg:col-span-5">
+              <div>
+                <dt className="text-[13px] text-faint">QR check (token + DB lock)</dt>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">&lt; 180 ms</dd>
+              </div>
+              <div>
+                <dt className="text-[13px] text-faint">Peak day tickets issued</dt>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">994</dd>
+              </div>
+              <div>
+                <dt className="text-[13px] text-faint">Same-day gate check-ins</dt>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">937 unique</dd>
+              </div>
+              <div>
+                <dt className="text-[13px] text-faint">Schema evolution</dt>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">46 Postgres migrations</dd>
+              </div>
+            </dl>
+          </header>
+
+          <section aria-labelledby="gate-boundary-heading" className="rounded-[8px] border border-line bg-surface p-5">
+            <h2 id="gate-boundary-heading" className="text-[16px] font-semibold text-ink">
+              Gate scan path and timing boundary (&lt; 180 ms)
+            </h2>
+            <p className="mt-1 text-[14px] text-muted">
+              Measured from gate API request receipt through payload signature check and PostgreSQL entry-state lock to turnstile response.
+            </p>
+            <div className="mt-4 grid grid-cols-1 gap-4 border-t border-line pt-4 md:grid-cols-3">
+              <div>
+                <p className="font-mono text-[13px] font-medium text-ink">1. Signed payload check</p>
+                <p className="mt-1 text-[14px] text-muted">Verify SHA-256 QR token signature and active session slot window.</p>
+              </div>
+              <div>
+                <p className="font-mono text-[13px] font-medium text-ink">2. Atomic DB entry lock</p>
+                <p className="mt-1 text-[14px] text-muted">First scan clears entry; repeat presentation hits ENTRY_DENIED anti-passback lock.</p>
+              </div>
+              <div>
+                <p className="font-mono text-[13px] font-medium text-ink">3. Gate relay signal</p>
+                <p className="mt-1 text-[14px] text-muted">Return pass/deny result to Turnstile Gate A-02 controller and audit log.</p>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="venue-evidence-heading">
+            <h2 id="venue-evidence-heading" className="mb-4 text-[20px] font-semibold text-ink">
+              Venue views
+            </h2>
+            <VenueEvidenceSwitcher />
+          </section>
+
+          <section className="prose-measure space-y-6 border-t border-line pt-8">
+            <div>
+              <h2 className="text-[20px] font-semibold text-ink">What I owned</h2>
+              <p className="mt-2 text-[16px] leading-[26px] text-muted">
+                Designed and built the direct web booking funnel, self-service lobby kiosks, cashier and F&amp;B POS terminals, ESC/POS thermal receipt printing, turnstile QR verification integration, dynamic Razorpay UPI reconciliation, digital safety waivers, and rain-day ticket transfers across 46 iterative PostgreSQL schema migrations.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-[20px] font-semibold text-ink">Key engineering decisions</h2>
+              <ul className="mt-3 space-y-3 text-[16px] leading-[26px] text-muted">
+                <li>
+                  <strong className="font-medium text-ink">Atomic slot holds in Redis:</strong> Pending Razorpay UPI checkouts reserve session capacity atomically with bounded expiry so weekend rushes cannot double-book sessions while payments settle asynchronously.
+                </li>
+                <li>
+                  <strong className="font-medium text-ink">Sub-180 ms anti-passback gate checks:</strong> Turnstile gates validate signed SHA-256 QR payloads and transition entry state atomically so a screenshot cannot be scanned twice in sequence.
+                </li>
+                <li>
+                  <strong className="font-medium text-ink">Idempotent webhook &amp; POS ledger:</strong> Separate booking (3,526 online orders) and counter POS (7,116 orders) streams reconcile against Razorpay webhooks without dropping partial payments or thermal print retries.
+                </li>
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap gap-4 pt-2 text-[14px]">
+              <a
+                href="https://panel.adelev8.com/ops/sandbox"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md bg-accent px-4 py-2 font-medium text-accent-ink"
+              >
+                <span>Test live sandbox</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="https://biggbounce.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md border border-control bg-surface px-4 py-2 font-medium text-ink hover:bg-row-hover"
+              >
+                <span>Open Bigg Bounce</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </section>
+        </article>
+      )}
+
+      {slug === "reachline" && (
+        <article className="space-y-12">
+          <header className="grid grid-cols-1 gap-8 border-b border-line pb-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="text-[13px] font-medium text-accent">
+                Configure 2026 featured project, Zeliot Condense x Bosch MPS
+              </p>
+              <h1 className="mt-1.5 text-[34px] font-semibold leading-[38px] tracking-[-0.04em] text-ink md:text-[44px] md:leading-[48px]">
+                REACHLINE
+              </h1>
+              <p className="prose-measure mt-3.5 text-[17px] leading-[27px] text-muted">
+                Real-time heavy-duty thermal reach triage for NH-75 Shiradi Ghat, built by Team Adelev8 Labs (CFG-44CH) for Zeliot Condense and Bosch Mobility Platforms &amp; Solutions.
+              </p>
+            </div>
+
+            <dl className="grid grid-cols-2 gap-4 rounded-[8px] border border-line bg-surface p-4 lg:col-span-5">
+              <div>
+                <dt className="text-[13px] text-faint">Sim (C1) to Reach (C3)</dt>
+                <dd className="numeral mt-0.5 font-mono text-[15px] font-semibold text-ink">11 ms p50 / 18 ms p95</dd>
+              </div>
+              <div>
+                <dt className="text-[13px] text-faint">Sim (C1) to Edge SSE (C5)</dt>
+                <dd className="numeral mt-0.5 font-mono text-[15px] font-semibold text-ink">13 ms p50 / 21 ms p95</dd>
+              </div>
+              <div>
+                <dt className="text-[13px] text-faint">Kafka consumed (sim run)</dt>
+                <dd className="numeral mt-0.5 font-mono text-[15px] font-semibold text-ink">214,976 msgs</dd>
+              </div>
+              <div>
+                <dt className="text-[13px] text-faint">K8s restart (C4 ledger)</dt>
+                <dd className="numeral mt-0.5 font-mono text-[15px] font-semibold text-ink">0 duplicate orders</dd>
+              </div>
+            </dl>
+          </header>
+
+          <section>
+            <div className="overflow-hidden rounded-[8px] border border-line bg-media">
+              <div className="aspect-video w-full">
+                <img
+                  src="/captures/reachline-live.webp"
+                  alt="REACHLINE dispatch dashboard displaying NH-75 terrain, coolant temperature curve, and turnout reach margin"
+                  width={1440}
+                  height={810}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+            <p className="mt-2.5 text-[14px] text-muted">
+              Live dispatch interface mapping vehicle elevation, coolant/oil temperatures, and safest downhill or climb turnout margin before thermal limits trigger.
+            </p>
+          </section>
+
+          <section className="prose-measure space-y-6 border-t border-line pt-8">
+            <div>
+              <h2 className="text-[20px] font-semibold text-ink">Architecture &amp; measured checks</h2>
+              <p className="mt-2 text-[16px] leading-[26px] text-muted">
+                Five Dockerized Condense Core pipeline units (reachline-sim C1, reachline-gate C2, reachline-reach C3, reachline-ledger C4, and reachline-edge-api C5) process simulated CAN telemetry and fault triggers across six Kafka topics (three partitions each, replication factor 2). In the 2026-11-29 rolling benchmark (n = 300 window), all 411 CSU Kenworth T660 CAN windows matched with zero drift, and a live Kubernetes RollingUpdate restart on the C4 ledger pod produced zero duplicate work orders.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-[20px] font-semibold text-ink">Watch the pitch walkthrough</h2>
+              <div className="mt-4">
+                <YouTubeFacade demo={reachlineDemo} />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-4 pt-2 text-[14px]">
+              <a
+                href="https://reachline.prince.sh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md bg-accent px-4 py-2 font-medium text-accent-ink"
+              >
+                <span>Open live REACHLINE</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.condense.io/configure-2026"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md border border-control bg-surface px-4 py-2 font-medium text-ink hover:bg-row-hover"
+              >
+                <span>Official Configure 2026 showcase</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </section>
+        </article>
+      )}
+
+      {slug === "open-source" && (
+        <article className="space-y-12">
+          <header className="grid grid-cols-1 gap-8 border-b border-line pb-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="text-[13px] font-medium text-accent">
+                Upstream open source and npm tooling
+              </p>
+              <h1 className="mt-1.5 text-[34px] font-semibold leading-[38px] tracking-[-0.04em] text-ink md:text-[44px] md:leading-[48px]">
+                Open Source &amp; Developer CLIs
+              </h1>
+              <p className="prose-measure mt-3.5 text-[17px] leading-[27px] text-muted">
+                47 merged upstream changes across 21 external repositories (46 GitHub merges in 20 external repos plus 1 SQLAlchemy merge via Gerrit) alongside 17 published npm CLIs for AI agent evaluation, MCP policy enforcement, and static code hygiene.
+              </p>
+            </div>
+
+            <dl className="grid grid-cols-2 gap-4 rounded-[8px] border border-line bg-surface p-4 lg:col-span-5">
+              <div>
+                <dt className="text-[13px] text-faint">Merged PRs</dt>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">47 (21 repos)</dd>
+              </div>
+              <div>
+                <dt className="text-[13px] text-faint">12m contributions</dt>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">2,241</dd>
+              </div>
+              <div>
+                <dt className="text-[13px] text-faint">npm packages</dt>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">17 CLIs</dd>
+              </div>
+              <div>
+                <dt className="text-[13px] text-faint">npm 30d window</dt>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">3,812 downloads</dd>
+              </div>
+            </dl>
+          </header>
+
+          <section aria-labelledby="prs-heading">
+            <h2 id="prs-heading" className="text-[20px] font-semibold text-ink">
+              Verified upstream merges
+            </h2>
+            <p className="mt-1 text-[14px] text-muted">
+              Snapshot checked 2026-12-06 against GitHub API and SQLAlchemy Gerrit.
+            </p>
+
+            <div className="mt-4 border-t border-line">
+              {ALL_VERIFIED_PRS.map((pr) => (
+                <a
+                  key={`${pr.repo}-${pr.number}`}
+                  href={pr.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group grid grid-cols-1 gap-2 border-b border-line px-1 py-4 transition-colors duration-150 hover:bg-row-hover md:-mx-3 md:grid-cols-12 md:items-baseline md:gap-4 md:rounded-[6px] md:px-3"
+                >
+                  <div className="md:col-span-4">
+                    <div className="flex items-center gap-2 font-mono text-[13px] font-medium text-ink group-hover:text-accent">
+                      <span>
+                        {pr.repo}#{pr.number}
+                      </span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-faint group-hover:text-accent" aria-hidden="true" />
+                    </div>
+                    <p className="numeral mt-0.5 font-mono text-[12px] text-faint">
+                      {pr.stars} stars · {pr.mergedUtc}
+                    </p>
+                  </div>
+                  <div className="md:col-span-8">
+                    <p className="font-mono text-[12px] text-faint">{pr.title}</p>
+                    <p className="mt-1 text-[15px] leading-[22px] text-muted">
+                      {pr.causeAndFix}
+                    </p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+
+          <section aria-labelledby="npm-heading">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="npm-heading" className="text-[20px] font-semibold text-ink">
+                Published npm CLI suite (17 packages)
+              </h2>
+              <a
+                href={SITE_META.npmUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[14px] text-accent underline underline-offset-4"
+              >
+                <span>View on npm</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+            <p className="mt-1 text-[14px] text-muted">
+              Measured download window: 2026-11-05 through 2026-12-04 (3,812 total downloads).
+            </p>
+
+            <div className="mt-4 overflow-x-auto rounded-[8px] border border-line bg-surface p-4">
+              <table className="w-full border-collapse text-left text-[13px]">
+                <thead>
+                  <tr className="border-b border-line font-mono text-[12px] text-faint">
+                    <th className="py-2 pr-4 font-medium">Package</th>
+                    <th className="py-2 pr-4 font-medium">Version</th>
+                    <th className="py-2 pr-4 text-right font-medium">30d downloads</th>
+                    <th className="py-2 font-medium">Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {NPM_PACKAGES.map((pkg) => (
+                    <tr key={pkg.name} className="border-b border-line last:border-b-0">
+                      <td className="py-2.5 pr-4 font-mono font-medium text-ink">
+                        <a
+                          href={pkg.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-line underline-offset-4 hover:decoration-accent"
+                        >
+                          {pkg.name}
+                        </a>
+                      </td>
+                      <td className="numeral py-2.5 pr-4 font-mono text-faint">
+                        {pkg.version}
+                      </td>
+                      <td className="numeral py-2.5 pr-4 text-right font-mono text-ink">
+                        {pkg.downloads30d}
+                      </td>
+                      <td className="py-2.5 text-muted">{pkg.summary}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </article>
+      )}
+
+      {/* Next project & Hiring CTA bar */}
+      <footer className="mt-14 flex flex-col justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={SITE_META.resumePath}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-control bg-surface px-4 py-2 text-[14px] font-medium text-ink hover:bg-row-hover"
+          >
+            <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
+            <span>Resume PDF</span>
+          </a>
+          <a
+            href={`mailto:${SITE_META.email}`}
+            className="inline-flex min-h-[42px] items-center gap-1.5 px-2 text-[14px] font-medium text-accent underline underline-offset-4"
+          >
+            <span>{SITE_META.email}</span>
+          </a>
+        </div>
+
+        <div>
+          {slug === "venue-os" && (
+            <a
+              href="/work/reachline"
+              onClick={(e) => go(e, "/work/reachline")}
+              className="inline-flex min-h-[42px] items-center gap-2 text-[14px] font-medium text-ink underline decoration-accent underline-offset-4 hover:text-accent"
+            >
+              <span>Next: REACHLINE telemetry</span>
+              <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
+            </a>
+          )}
+          {slug === "reachline" && (
+            <a
+              href="/work/open-source"
+              onClick={(e) => go(e, "/work/open-source")}
+              className="inline-flex min-h-[42px] items-center gap-2 text-[14px] font-medium text-ink underline decoration-accent underline-offset-4 hover:text-accent"
+            >
+              <span>Next: Upstream Open Source</span>
+              <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
+            </a>
+          )}
+          {slug === "open-source" && (
+            <a
+              href="/work/venue-os"
+              onClick={(e) => go(e, "/work/venue-os")}
+              className="inline-flex min-h-[42px] items-center gap-2 text-[14px] font-medium text-ink underline decoration-accent underline-offset-4 hover:text-accent"
+            >
+              <span>Next: Adelev8 Venue OS</span>
+              <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </footer>
+    </main>
+  );
+}
