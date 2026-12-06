@@ -13,7 +13,7 @@ export function getInitialTheme(): ThemeMode {
   } catch {
     // Ignore storage access failures in private browsing
   }
-  return "light";
+  return "dark";
 }
 
 /**
@@ -29,7 +29,7 @@ export function applyThemeWithoutFreeze(next: ThemeMode): void {
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", next === "dark" ? "#111725" : "#EEF2FA");
+    meta.setAttribute("content", next === "dark" ? "#09090B" : "#FFFFFF");
   }
 
   try {

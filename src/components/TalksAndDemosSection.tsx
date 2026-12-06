@@ -52,7 +52,7 @@ export function TalksAndDemosSection() {
             </p>
             <h2
               id="talks-heading"
-              className="font-display mt-1.5 text-[34px] leading-[38px] text-ink md:text-[44px] md:leading-[46px]"
+              className="mt-1.5 text-[28px] font-semibold leading-[32px] tracking-[-0.03em] text-ink md:text-[36px] md:leading-[40px]"
             >
               Presentations, talks &amp; video demos
             </h2>

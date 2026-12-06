@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark" class="dark">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#EEF2FA" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#09090B" />
 
   <title>Prince Jain | Full-Stack &amp; AI Systems Engineer</title>
   <meta name="description"
@@ -48,13 +48,13 @@
     (function () {
       try {
         var stored = localStorage.getItem("prince-theme");
-        var theme = stored === "dark" || stored === "light" ? stored : "light";
+        var theme = stored === "dark" || stored === "light" ? stored : "dark";
         var root = document.documentElement;
         root.setAttribute("data-theme", theme);
         root.classList.toggle("dark", theme === "dark");
         root.style.colorScheme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#111725" : "#EEF2FA");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#09090B" : "#FFFFFF");
       } catch (e) {}
     })();
   </script>

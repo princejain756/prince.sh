@@ -17,7 +17,7 @@ export function PlatformsDirectory() {
           </p>
           <h2
             id="profiles-heading"
-            className="font-display mt-1.5 text-[34px] leading-[38px] text-ink md:text-[44px] md:leading-[46px]"
+            className="mt-1.5 text-[28px] font-semibold leading-[32px] tracking-[-0.03em] text-ink md:text-[36px] md:leading-[40px]"
           >
             Every profile, storefront &amp; publication
           </h2>
@@ -39,16 +39,32 @@ export function PlatformsDirectory() {
               <SpotlightCard className="group flex h-full flex-col justify-between rounded-[10px] border border-line bg-surface p-4 hover:border-control">
                 <div>
                   <div className="flex items-start justify-between gap-2.5">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <BrandMark id={item.brandId} size={28} framed />
-                      <div className="min-w-0">
-                        <span className="block truncate text-[14px] font-semibold text-ink group-hover:text-accent">
-                          {item.name}
-                        </span>
-                        <span className="block truncate font-mono text-[12px] text-faint">
-                          {item.handle}
-                        </span>
-                      </div>
+                    <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                      {item.brandId === "adelev8" ? (
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <BrandMark id={item.brandId} size={26} framed />
+                          <div>
+                            <span className="block text-[14px] font-semibold leading-[19px] text-ink group-hover:text-accent">
+                              {item.name}
+                            </span>
+                            <span className="block break-all font-mono text-[12px] text-faint">
+                              {item.handle}
+                            </span>
+                          </div>
+                        </div>
+                      ) : (
+                        <>
+                          <BrandMark id={item.brandId} size={28} framed />
+                          <div className="min-w-0 flex-1">
+                            <span className="block text-[14px] font-semibold leading-[19px] text-ink group-hover:text-accent">
+                              {item.name}
+                            </span>
+                            <span className="block truncate font-mono text-[12px] text-faint">
+                              {item.handle}
+                            </span>
+                          </div>
+                        </>
+                      )}
                     </div>
                     <ArrowUpRight
                       className="mt-0.5 h-4 w-4 shrink-0 text-faint transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"

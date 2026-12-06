@@ -2,9 +2,9 @@ import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, Copy, FileText, Mail } from "lucide-react";
 import {
   ADDITIONAL_EXPERIENCE,
+  FEATURED_PRS,
   NPM_PACKAGES,
   PRIMARY_EXPERIENCE,
-  FEATURED_PRS,
   SITE_META,
 } from "../data/siteData";
 import { AppsShowcase } from "../components/AppsShowcase";
@@ -40,83 +40,101 @@ export function HomePage({ onNavigate }: HomePageProps) {
   };
 
   return (
-    <main className="mx-auto max-w-[1216px] px-5 pb-20 pt-4 md:px-6 md:pt-9">
-      {/* 1. EDITORIAL HERO + PORTRAIT + LEAD WORK STRIP */}
-      <section aria-labelledby="hero-heading" className="border-b border-line pb-7 md:pb-10">
-        <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-12 md:gap-10">
-          <div className="md:col-span-7">
-            <div className="inline-flex items-center gap-2 text-[13px] font-medium text-accent">
-              <BrandMark id="adelev8" size={24} framed />
-              <span>{SITE_META.context}</span>
+    <main className="mx-auto max-w-[1240px] px-5 pb-20 pt-5 md:px-6 md:pt-8">
+      {/* 1. ARCHITECTURAL BENTO HERO */}
+      <section aria-labelledby="hero-heading" className="border-b border-line pb-12 md:pb-14">
+        <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12">
+          {/* Identity Panel */}
+          <div className="flex flex-col justify-between rounded-2xl border border-line bg-surface p-5 md:p-8 lg:col-span-8">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3 py-1 text-[12px] font-medium text-muted">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+                  <span className="sm:hidden">Bengaluru · Senior &amp; Staff Engineer</span>
+                  <span className="hidden sm:inline">Bengaluru, India · Open to Senior &amp; Staff Engineering Roles</span>
+                </div>
+                <BrandMark id="adelev8" size={30} framed />
+              </div>
+
+              <h1
+                id="hero-heading"
+                className="mt-4 text-[38px] font-semibold leading-[1.03] tracking-[-0.045em] text-ink sm:mt-5 sm:text-[56px] md:text-[64px]"
+              >
+                {SITE_META.name}
+              </h1>
+
+              <p className="mt-2 text-[17px] font-medium leading-[24px] tracking-[-0.015em] text-muted sm:mt-2.5 md:text-[21px]">
+                {SITE_META.role}
+              </p>
+
+              <p className="mt-2.5 max-w-[590px] text-[14.5px] leading-[22px] text-muted sm:mt-3.5 sm:text-[16px] sm:leading-[25px]">
+                {SITE_META.pitch}
+              </p>
+
+              <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
+                <a
+                  href="#selected-work"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13.5px] font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90 sm:min-h-[42px] sm:px-5 sm:text-[14px]"
+                >
+                  <span>View selected work</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-canvas px-4 py-2 font-mono text-[12.5px] font-medium text-ink transition-colors duration-150 hover:border-control hover:bg-subtle sm:min-h-[42px] sm:text-[13px]"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="h-4 w-4 text-emerald-500" aria-hidden="true" />
+                      <span>Copied {SITE_META.email}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+                      <span>{SITE_META.email}</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
-            <h1
-              id="hero-heading"
-              className="font-display mt-1.5 text-[48px] leading-[46px] tracking-[-0.03em] text-ink md:mt-2 md:text-[84px] md:leading-[80px]"
-            >
-              {SITE_META.name}
-            </h1>
-
-            <p className="mt-1.5 text-[18px] font-semibold leading-[24px] tracking-[-0.015em] text-ink/90 md:mt-2 md:text-[22px] md:leading-[28px]">
-              {SITE_META.role}
-            </p>
-
-            <p className="mt-2.5 max-w-[540px] text-[15px] leading-[23px] text-muted md:mt-3 md:text-[17px] md:leading-[26px]">
-              {SITE_META.pitch}
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center gap-4 md:mt-5">
-              <a
-                href="#selected-work"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-[14px] font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90"
-              >
-                <span>View selected work</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex min-h-[44px] items-center gap-1.5 px-1 text-[14px] font-medium text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="h-4 w-4 text-accent" aria-hidden="true" />
-                    <span>Copied {SITE_META.email}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-4 w-4 text-muted" aria-hidden="true" />
-                    <span>{SITE_META.email}</span>
-                  </>
-                )}
-              </button>
+            {/* Mobile compact profile links so portrait fits cleanly inside initial viewport */}
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-line pt-3 text-[13px] font-medium text-muted sm:hidden">
+              <a href={SITE_META.githubUrl} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-line underline-offset-4">GitHub</a>
+              <span aria-hidden="true">·</span>
+              <a href={SITE_META.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-line underline-offset-4">LinkedIn</a>
+              <span aria-hidden="true">·</span>
+              <a href={SITE_META.mercorUrl} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-line underline-offset-4">Mercor</a>
+              <span aria-hidden="true">·</span>
+              <a href="#profiles" className="text-ink underline decoration-line underline-offset-4">All 16 profiles</a>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[14px] text-ink">
+            <div className="mt-7 hidden flex-wrap items-center gap-2 border-t border-line pt-5 sm:flex">
               <a
                 href={SITE_META.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-medium underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-canvas/70 px-3 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-control hover:bg-subtle"
               >
-                <BrandMark id="github" size={16} />
+                <BrandMark id="github" size={15} />
                 <span>GitHub</span>
               </a>
               <a
                 href={SITE_META.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-medium underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-canvas/70 px-3 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-control hover:bg-subtle"
               >
-                <BrandMark id="linkedin" size={16} />
+                <BrandMark id="linkedin" size={15} />
                 <span>LinkedIn</span>
               </a>
               <a
                 href={SITE_META.mercorUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-medium underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-canvas/70 px-3 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-control hover:bg-subtle"
               >
                 <BrandMark id="mercor" size={16} framed />
                 <span>Mercor</span>
@@ -125,113 +143,248 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 href={SITE_META.instagramPersonalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-medium underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-canvas/70 px-3 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-control hover:bg-subtle"
               >
-                <BrandMark id="instagram" size={16} />
+                <BrandMark id="instagram" size={15} />
                 <span>@princej.sh</span>
               </a>
               <a
                 href={SITE_META.youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-medium underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-canvas/70 px-3 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-control hover:bg-subtle"
               >
-                <BrandMark id="youtube" size={16} branded />
+                <BrandMark id="youtube" size={15} branded />
                 <span>YouTube</span>
+              </a>
+              <a
+                href={SITE_META.agensiCreatorUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-canvas/70 px-3 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-control hover:bg-subtle"
+              >
+                <BrandMark id="agensi" size={16} framed />
+                <span>Agensi</span>
+              </a>
+              <a
+                href={SITE_META.npmUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-canvas/70 px-3 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-control hover:bg-subtle"
+              >
+                <BrandMark id="npm" size={16} />
+                <span>npm</span>
               </a>
             </div>
           </div>
 
-          <div className="md:col-span-5 md:flex md:justify-end">
-            <div className="w-full max-w-[448px] overflow-hidden rounded-[10px] border border-line bg-media">
+          {/* Executive Studio Portrait Bento Panel */}
+          <div className="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface lg:col-span-4">
+            <div className="relative aspect-[5/4] w-full overflow-hidden bg-media sm:aspect-square lg:aspect-auto lg:h-full lg:min-h-[380px]">
               <img
                 src="/media/prince-portrait.webp"
-                alt="Prince Jain, Full-Stack and AI Systems Engineer in Bengaluru"
-                width={800}
-                height={600}
+                alt="Prince Jain studio headshot in charcoal blazer"
+                width={1000}
+                height={1000}
                 loading="eager"
                 decoding="sync"
-                className="h-[164px] w-full object-cover object-[50%_18%] sm:h-[248px] md:h-[312px]"
+                className="h-full w-full object-cover object-[50%_15%] lg:object-top"
               />
+              <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-black/75 px-3.5 py-2.5 text-white backdrop-blur-md">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-300">
+                  <span>VERIFIED SHIPPED WORK</span>
+                  <span>2026-12-06</span>
+                </div>
+                <p className="numeral mt-1 text-[13px] font-medium text-white">
+                  47 Merged PRs · 17 npm CLIs · 6 App Store Apps
+                </p>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Immediate Lead Work Anchor Row */}
-        <div className="mt-5 grid grid-cols-1 items-center gap-5 rounded-[10px] border border-line bg-surface p-4 md:mt-7 lg:grid-cols-12 lg:p-5">
-          <div className="order-2 overflow-hidden rounded-[8px] border border-line bg-media lg:order-1 lg:col-span-6">
-            <a
-              href="/work/venue-os"
-              onClick={(e) => handleRoute(e, "/work/venue-os")}
-              className="block"
-            >
-              <img
-                src="/captures/venue-gate.webp"
-                alt="Adelev8 Venue OS turnstile QR gate verification admitting first pass and blocking duplicate scans"
-                width={960}
-                height={540}
-                loading="eager"
-                decoding="sync"
-                className="aspect-video w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
-              />
-            </a>
-            <div className="grid grid-cols-2 divide-x divide-line border-t border-line bg-canvas/90 px-3 py-2 text-[12px]">
-              <div className="flex items-center gap-1.5 pr-2 font-medium text-ink">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
-                <span>4 guests admitted</span>
+        {/* Hero Row 2: 3-Column Live Proof Strip */}
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {/* Proof 1: Adelev8 Venue OS */}
+          <SpotlightCard className="flex flex-col justify-between rounded-2xl border border-line bg-surface p-4">
+            <div>
+              <div className="overflow-hidden rounded-xl border border-line bg-media">
+                <a
+                  href="/work/venue-os"
+                  onClick={(e) => handleRoute(e, "/work/venue-os")}
+                  className="block"
+                >
+                  <img
+                    src="/captures/venue-gate.webp"
+                    alt="Adelev8 Venue OS QR turnstile verification showing first scan admitted and duplicate scan denied"
+                    width={960}
+                    height={540}
+                    loading="eager"
+                    decoding="sync"
+                    className="aspect-[16/9] w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+                  />
+                </a>
+                <div className="grid grid-cols-2 divide-x divide-line border-t border-line bg-subtle/80 px-3 py-1.5 text-[11.5px] font-medium text-ink">
+                  <div className="flex items-center gap-1.5 pr-2">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+                    <span>4 guests admitted</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 pl-3">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" aria-hidden="true" />
+                    <span className="whitespace-nowrap">Denied (&lt; 180 ms)</span>
+                  </div>
+                </div>
               </div>
-              <div className="flex items-center gap-1.5 pl-3 font-medium text-ink">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-rose-600 dark:bg-rose-400" aria-hidden="true" />
-                <span>Repeat entry denied</span>
-              </div>
-            </div>
-          </div>
 
-          <div className="order-1 lg:order-2 lg:col-span-6">
-            <div className="flex items-center gap-2.5">
-              <BrandMark id="adelev8" size={26} framed />
-              <BrandMark id="biggbounce" size={26} framed />
-              <span className="font-mono text-[12px] font-medium text-accent">
-                Lead Production System
-              </span>
+              <div className="mt-3.5 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <BrandMark id="biggbounce" size={30} framed />
+                  <h2 className="text-[16px] font-semibold text-ink">Adelev8 Venue OS</h2>
+                </div>
+                <span className="numeral font-mono text-[11.5px] text-faint">937 gate check-ins</span>
+              </div>
+              <p className="mt-1 text-[13.5px] leading-[20px] text-muted">
+                Live ticketing, touch kiosks, cashier POS, and QR anti-passback turnstiles (30,000 sq ft, Bengaluru).
+              </p>
             </div>
-            <h2 className="mt-2 text-[20px] font-semibold leading-[26px] text-ink md:text-[22px] md:leading-[28px]">
-              Adelev8 Venue OS
-            </h2>
-            <p className="numeral mt-1 font-mono text-[12px] font-medium text-ink">
-              4 guests admitted · Repeat scan denied{" "}
-              <span className="whitespace-nowrap">(&lt; 180 ms)</span>
-            </p>
-            <p className="mt-2 text-[14px] leading-[21px] text-muted md:text-[15px] md:leading-[23px]">
-              Ticketing, self-service kiosks, cashier POS, and turnstile hardware running live at Bigg Bounce (30,000 sq ft, Bengaluru).
-            </p>
-            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
+
+            <div className="mt-3 pt-1">
               <a
                 href="/work/venue-os"
                 onClick={(e) => handleRoute(e, "/work/venue-os")}
-                className="inline-flex min-h-[38px] items-center gap-1.5 text-[14px] font-semibold text-accent underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
               >
                 <span>Read Venue OS case study</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
-              <span className="numeral font-mono text-[12px] text-faint">994 peak day tickets</span>
             </div>
-          </div>
+          </SpotlightCard>
+
+          {/* Proof 2: REACHLINE Telemetry */}
+          <SpotlightCard className="flex flex-col justify-between rounded-2xl border border-line bg-surface p-4">
+            <div>
+              <div className="overflow-hidden rounded-xl border border-line bg-media">
+                <a
+                  href="/work/reachline"
+                  onClick={(e) => handleRoute(e, "/work/reachline")}
+                  className="block"
+                >
+                  <img
+                    src="/captures/reachline-live.webp"
+                    alt="REACHLINE dispatch console mapping NH-75 Shiradi Ghat elevation and turnout reach margin"
+                    width={960}
+                    height={540}
+                    loading="eager"
+                    decoding="sync"
+                    className="aspect-[16/9] w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+                  />
+                </a>
+                <div className="grid grid-cols-2 divide-x divide-line border-t border-line bg-subtle/80 px-3 py-1.5 text-[11.5px] font-medium text-ink">
+                  <div className="flex items-center gap-1.5 pr-2">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+                    <span className="truncate">NH-75 Shiradi Ghat</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 pl-3">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" aria-hidden="true" />
+                    <span className="whitespace-nowrap">411 CAN windows</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-3.5 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <BrandMark id="condense" size={26} framed />
+                  <BrandMark id="bosch" size={16} />
+                  <h2 className="text-[16px] font-semibold text-ink">REACHLINE</h2>
+                </div>
+                <span className="numeral font-mono text-[11.5px] text-faint">18 ms p95</span>
+              </div>
+              <p className="mt-1 text-[13.5px] leading-[20px] text-muted">
+                Zeliot Condense x Bosch MPS Kafka telemetry across 214,976 msgs and 411 Kenworth CAN windows.
+              </p>
+            </div>
+
+            <div className="mt-3 pt-1">
+              <a
+                href="/work/reachline"
+                onClick={(e) => handleRoute(e, "/work/reachline")}
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+              >
+                <span>Read REACHLINE case study</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </SpotlightCard>
+
+          {/* Proof 3: Open Source & Ecosystem Metrics */}
+          <SpotlightCard className="flex flex-col justify-between rounded-2xl border border-line bg-surface p-4">
+            <div>
+              <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-faint">
+                Open Source &amp; CLIs
+              </p>
+
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <BrandMark id="litellm" size={24} framed />
+                <BrandMark id="arize" size={24} framed />
+                <BrandMark id="lancedb" size={24} framed />
+                <BrandMark id="tokio" size={24} framed />
+                <BrandMark id="agno" size={24} framed />
+              </div>
+
+              <dl className="mt-4 grid grid-cols-2 gap-3 border-y border-line py-3.5">
+                <div>
+                  <dt className="text-[11.5px] text-faint">Merged PRs</dt>
+                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">47</dd>
+                </div>
+                <div>
+                  <dt className="text-[11.5px] text-faint">12m GitHub</dt>
+                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">
+                    <CountUpNumber target={2246} />
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11.5px] text-faint">npm 30d</dt>
+                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">3,812</dd>
+                </div>
+                <div>
+                  <dt className="text-[11.5px] text-faint">Agensi skills</dt>
+                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">12 live</dd>
+                </div>
+              </dl>
+
+              <p className="mt-3 text-[13px] leading-[19px] text-muted">
+                Upstream fixes across 21 repos (including SQLAlchemy Gerrit), 17 npm CLIs, and 12 paid agent skills.
+              </p>
+            </div>
+
+            <div className="mt-3 pt-1">
+              <a
+                href="/work/open-source"
+                onClick={(e) => handleRoute(e, "/work/open-source")}
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+              >
+                <span>Inspect PRs &amp; CLIs</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </SpotlightCard>
         </div>
       </section>
 
-      {/* 2. SELECTED WORK */}
+      {/* 2. SELECTED WORK DEEP DIVES */}
       <section
         id="selected-work"
         aria-labelledby="selected-work-heading"
-        className="border-b border-line pb-14 pt-10 md:pb-[72px] md:pt-14"
+        className="border-b border-line pb-14 pt-12 md:pb-[72px] md:pt-16"
       >
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[13px] font-medium text-accent">Case studies &amp; measured builds</p>
+            <p className="font-mono text-[12px] uppercase tracking-wider text-faint">
+              Case studies &amp; measured builds
+            </p>
             <h2
               id="selected-work-heading"
-              className="font-display mt-1.5 text-[34px] leading-[38px] text-ink md:text-[44px] md:leading-[46px]"
+              className="mt-1.5 text-[28px] font-semibold leading-[32px] tracking-[-0.03em] text-ink md:text-[36px] md:leading-[40px]"
             >
               Selected work
             </h2>
@@ -243,18 +396,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <article className="mt-6 border-t border-line pt-7">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
-              <div className="flex items-center gap-2">
-                <BrandMark id="adelev8" size={22} framed />
-                <BrandMark id="biggbounce" size={22} framed />
-                <span className="text-[13px] font-medium text-accent">
-                  Production systems · Adelev8
+              <div className="flex flex-wrap items-center gap-2.5">
+                <BrandMark id="adelev8" size={28} framed />
+                <BrandMark id="biggbounce" size={28} framed />
+                <span className="text-[13px] font-medium text-muted">
+                  Production systems
                 </span>
               </div>
-              <h3 className="mt-2 text-[24px] font-semibold leading-[30px] tracking-[-0.025em] text-ink md:text-[26px] md:leading-[32px]">
+              <h3 className="mt-3 text-[24px] font-semibold leading-[30px] tracking-[-0.025em] text-ink md:text-[26px] md:leading-[32px]">
                 <a
                   href="/work/venue-os"
                   onClick={(e) => handleRoute(e, "/work/venue-os")}
-                  className="hover:text-accent"
+                  className="hover:underline"
                 >
                   Adelev8 Venue OS
                 </a>
@@ -294,10 +447,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <a
                   href="/work/venue-os"
                   onClick={(e) => handleRoute(e, "/work/venue-os")}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-ink underline decoration-accent underline-offset-4 transition-colors duration-150 hover:text-accent"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-ink underline decoration-control underline-offset-4 transition-colors duration-150 hover:decoration-ink"
                 >
                   <span>Read Venue OS case study</span>
-                  <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href="https://adelev8.com/tech"
@@ -322,18 +475,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <article id="reachline-work" className="mt-12 border-t border-line pt-8">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-6">
-                <div className="flex items-center gap-2">
-                  <BrandMark id="condense" size={22} framed />
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <BrandMark id="condense" size={24} framed />
                   <BrandMark id="bosch" size={18} />
-                  <span className="text-[13px] font-medium text-accent">
-                    Configure 2026 official showcase · Zeliot Condense x Bosch MPS
+                  <span className="text-[13px] font-medium text-muted">
+                    Configure 2026 showcase · Zeliot Condense x Bosch MPS
                   </span>
                 </div>
-                <h3 className="mt-2 text-[24px] font-semibold leading-[30px] tracking-[-0.025em] text-ink md:text-[26px] md:leading-[32px]">
+                <h3 className="mt-3 text-[24px] font-semibold leading-[30px] tracking-[-0.025em] text-ink md:text-[26px] md:leading-[32px]">
                   <a
                     href="/work/reachline"
                     onClick={(e) => handleRoute(e, "/work/reachline")}
-                    className="hover:text-accent"
+                    className="hover:underline"
                   >
                     REACHLINE
                   </a>
@@ -367,16 +520,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <a
                     href="/work/reachline"
                     onClick={(e) => handleRoute(e, "/work/reachline")}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-ink underline decoration-accent underline-offset-4 transition-colors duration-150 hover:text-accent"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-ink underline decoration-control underline-offset-4 transition-colors duration-150 hover:decoration-ink"
                   >
                     <span>Read REACHLINE case study</span>
-                    <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <a
                     href="https://reachline.prince.sh"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1 text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+                    className="inline-flex min-h-[40px] items-center gap-1 text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
                   >
                     <span>Launch live app</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -397,7 +550,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <a
                   href="/work/reachline"
                   onClick={(e) => handleRoute(e, "/work/reachline")}
-                  className="block overflow-hidden rounded-[8px] border border-line bg-media transition-opacity duration-150 hover:opacity-95"
+                  className="block overflow-hidden rounded-2xl border border-line bg-media transition-opacity duration-150 hover:opacity-95"
                 >
                   <div className="aspect-video w-full">
                     <img
@@ -423,11 +576,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <article id="oss-work" className="mt-12 border-t border-line pt-8">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <BrandMark id="github" size={18} />
                   <BrandMark id="npm" size={20} />
-                  <BrandMark id="agensi" size={18} framed />
-                  <span className="text-[13px] font-medium text-accent">
+                  <BrandMark id="agensi" size={20} framed />
+                  <span className="text-[13px] font-medium text-muted">
                     Upstream open source, npm CLI suite &amp; Agensi agent packages
                   </span>
                 </div>
@@ -435,7 +588,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <a
                     href="/work/open-source"
                     onClick={(e) => handleRoute(e, "/work/open-source")}
-                    className="hover:text-accent"
+                    className="hover:underline"
                   >
                     47 merged upstream changes across 21 repositories
                   </a>
@@ -445,9 +598,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="numeral flex flex-wrap gap-x-5 gap-y-1 font-mono text-[13px] text-muted">
                 <span>46 GitHub + 1 Gerrit (SQLAlchemy)</span>
                 <span>17 npm CLIs (3,812 / 30d)</span>
-                <span>
-                  <CountUpNumber target={2246} /> contributions (12m)
-                </span>
+                <span>2,246 contributions (12m)</span>
               </div>
             </div>
 
@@ -458,17 +609,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   href={pr.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group grid grid-cols-1 gap-2 border-b border-line px-1 py-4 transition-colors duration-150 hover:bg-row-hover md:-mx-3 md:grid-cols-12 md:items-center md:gap-4 md:rounded-[6px] md:px-3"
+                  className="group grid grid-cols-1 gap-2 border-b border-line px-1 py-4 transition-colors duration-150 hover:bg-row-hover md:-mx-3 md:grid-cols-12 md:items-center md:gap-4 md:rounded-xl md:px-3"
                 >
                   <div className="md:col-span-4">
-                    <div className="flex items-center gap-2.5 font-mono text-[13px] font-medium text-ink group-hover:text-accent">
-                      <BrandMark id={pr.brandId} size={22} framed />
+                    <div className="flex items-center gap-2.5 font-mono text-[13px] font-medium text-ink">
+                      <BrandMark id={pr.brandId} size={24} framed />
                       <span className="truncate">
                         {pr.repo}#{pr.number}
                       </span>
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-faint group-hover:text-accent" aria-hidden="true" />
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-faint group-hover:text-ink" aria-hidden="true" />
                     </div>
-                    <p className="numeral mt-1 pl-[32px] font-mono text-[12px] text-faint">
+                    <p className="numeral mt-1 pl-[34px] font-mono text-[12px] text-faint">
                       {pr.stars} stars · merged {pr.mergedUtc}
                     </p>
                   </div>
@@ -483,18 +634,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <a
                 href="/work/open-source"
                 onClick={(e) => handleRoute(e, "/work/open-source")}
-                className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-ink underline decoration-accent underline-offset-4 transition-colors duration-150 hover:text-accent"
+                className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-ink underline decoration-control underline-offset-4 hover:decoration-ink"
               >
                 <span>Inspect all upstream PRs and 17 npm CLIs</span>
-                <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href={SITE_META.agensiCreatorUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-1.5 text-muted underline decoration-line underline-offset-4 hover:text-ink"
+                className="inline-flex min-h-[40px] items-center gap-2 text-muted underline decoration-line underline-offset-4 hover:text-ink"
               >
-                <BrandMark id="agensi" size={16} framed />
+                <BrandMark id="agensi" size={20} framed />
                 <span>Agensi creator storefront (12 live skill packages)</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
@@ -502,7 +653,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 href={SITE_META.npmUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-1.5 text-muted underline decoration-line underline-offset-4 hover:text-ink"
+                className="inline-flex min-h-[40px] items-center gap-2 text-muted underline decoration-line underline-offset-4 hover:text-ink"
               >
                 <BrandMark id="npm" size={18} />
                 <span>npm profile</span>
@@ -517,16 +668,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <article id="infra-work" className="mt-12 border-t border-line pt-8">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-7">
-                <div className="flex items-center gap-2">
-                  <BrandMark id="quantiti" size={22} framed />
-                  <BrandMark id="mytoytree" size={22} framed />
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <BrandMark id="quantiti" size={24} framed />
+                  <BrandMark id="mytoytree" size={28} framed />
                   <BrandMark id="docker" size={18} />
-                  <span className="text-[13px] font-medium text-accent">
+                  <span className="text-[13px] font-medium text-muted">
                     Quantitative infrastructure, multi-warehouse ERPs &amp; 5-node Linux fleet
                   </span>
                 </div>
 
-                <h3 className="mt-2 text-[24px] font-semibold leading-[30px] tracking-[-0.025em] text-ink md:text-[26px] md:leading-[32px]">
+                <h3 className="mt-3 text-[24px] font-semibold leading-[30px] tracking-[-0.025em] text-ink md:text-[26px] md:leading-[32px]">
                   Quantiti Execution Engine &amp; Self-Operated Infrastructure
                 </h3>
 
@@ -537,7 +688,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       href="https://quantiti.prince.sh"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+                      className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
                     >
                       quantiti.prince.sh
                     </a>
@@ -549,7 +700,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       href="https://lekha.adelev8.com"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent"
+                      className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
                     >
                       Lekha Retail ERP
                     </a>{" "}
@@ -558,7 +709,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       href="https://erp.mytoytree.com"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent"
+                      className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
                     >
                       erp.mytoytree.com
                     </a>
@@ -589,7 +740,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
 
               <div className="lg:col-span-5">
-                <div className="overflow-hidden rounded-[8px] border border-line bg-media">
+                <div className="overflow-hidden rounded-2xl border border-line bg-media">
                   <div className="aspect-video w-full">
                     <img
                       src="/captures/quantiti-live.webp"
@@ -632,7 +783,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="lg:col-span-8">
             <h2
               id="experience-heading"
-              className="font-display text-[34px] leading-[38px] text-ink md:text-[44px] md:leading-[46px]"
+              className="text-[28px] font-semibold leading-[32px] tracking-[-0.03em] text-ink md:text-[36px] md:leading-[40px]"
             >
               Experience &amp; education
             </h2>
@@ -644,8 +795,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   className="border-b border-line py-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <BrandMark id={item.brandId} size={32} framed />
+                    <div className="flex flex-wrap items-center gap-3">
+                      <BrandMark id={item.brandId} size={30} framed />
                       <h3 className="text-[16px] font-semibold text-ink">
                         {item.role}{" "}
                         <span className="font-normal text-muted">
@@ -657,14 +808,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       {item.period}
                     </span>
                   </div>
-                  <p className="prose-measure mt-2.5 pl-[44px] text-[15px] leading-[24px] text-muted">
+                  <p className="prose-measure mt-2.5 text-[15px] leading-[24px] text-muted">
                     {item.summary}
                   </p>
                 </div>
               ))}
             </div>
 
-            <details className="group mt-4 rounded-[8px] border border-line bg-surface">
+            <details className="group mt-4 rounded-2xl border border-line bg-surface">
               <summary className="flex min-h-[48px] cursor-pointer items-center justify-between px-4 py-3 text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-row-hover">
                 <span>Additional experience and education (Mercor, Wipro, Scaler, Jain University)</span>
                 <ChevronRight
@@ -719,7 +870,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
             </details>
 
-            <details className="group mt-3 rounded-[8px] border border-line bg-surface">
+            <details className="group mt-3 rounded-2xl border border-line bg-surface">
               <summary className="flex min-h-[48px] cursor-pointer items-center justify-between px-4 py-3 text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-row-hover">
                 <span className="inline-flex items-center gap-2">
                   <BrandMark id="npm" size={18} />
@@ -749,7 +900,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                               href={pkg.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="underline decoration-line underline-offset-4 hover:decoration-accent"
+                              className="underline decoration-line underline-offset-4 hover:decoration-ink"
                             >
                               {pkg.name}
                             </a>
@@ -796,12 +947,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           <aside className="lg:col-span-4">
-            <SpotlightCard className="rounded-[10px] border border-line bg-surface p-5">
-              <p className="font-mono text-[12px] font-medium uppercase tracking-wider text-accent">
+            <SpotlightCard className="rounded-2xl border border-line bg-surface p-5">
+              <p className="font-mono text-[12px] font-medium uppercase tracking-wider text-faint">
                 Technical stack
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2.5 border-b border-line pb-4 text-ink">
+              <div className="mt-4 flex flex-wrap items-center gap-3 border-b border-line pb-4 text-ink">
                 <BrandMark id="typescript" size={18} />
                 <BrandMark id="python" size={18} />
                 <BrandMark id="rust" size={18} />
@@ -845,7 +996,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 href={SITE_META.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md bg-accent px-4 py-2 text-[14px] font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90"
+                className="mt-5 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full bg-accent px-4 py-2 text-[14px] font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90"
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 <span>Open Resume PDF</span>
@@ -876,7 +1027,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               height={32}
               className="hidden h-7 w-auto object-contain dark:block"
             />
-            <h2 className="font-display mt-3 text-[34px] leading-[38px] text-ink md:text-[42px] md:leading-[44px]">
+            <h2 className="mt-3 text-[28px] font-semibold leading-[32px] tracking-[-0.03em] text-ink md:text-[34px] md:leading-[38px]">
               Get in touch
             </h2>
             <p className="prose-measure mt-2 text-[15px] leading-[24px] text-muted">
@@ -885,7 +1036,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${SITE_META.email}`}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-[14px] font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-accent px-5 py-2 text-[14px] font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Email Prince</span>
@@ -894,9 +1045,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 href={SITE_META.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-control bg-surface px-4 py-2.5 text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-row-hover"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-line bg-surface px-5 py-2 text-[14px] font-medium text-ink transition-colors duration-150 hover:border-control hover:bg-subtle"
               >
-                <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
+                <FileText className="h-4 w-4 text-muted" aria-hidden="true" />
                 <span>Resume PDF</span>
               </a>
               <span className="numeral font-mono text-[13px] text-muted">

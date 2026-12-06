@@ -2,9 +2,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
@@ -22,42 +21,44 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #EEF2FA;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #E4EBF7;
-  --row-hover: #E5ECF8;
-  --media-bg: #E4EBF7;
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #FAFAFA;
+  --bg-subtle: #F4F4F5;
+  --row-hover: #F0F0F3;
+  --media-bg: #F4F4F5;
 
-  --text-ink: #141B2D;
-  --text-muted: #46546C;
-  --text-faint: #5B6B85;
+  --text-ink: #09090B;
+  --text-muted: #3F3F46;
+  --text-faint: #52525B;
 
-  --border-line: #C8D2E6;
-  --border-control: #71819D;
+  --border-line: #E4E4E7;
+  --border-control: #A1A1AA;
 
-  --accent-main: #223FCC;
+  --accent-main: #09090B;
   --accent-ink: #FFFFFF;
-  --spot-glow: rgba(34, 63, 204, 0.06);
+  --spot-glow: rgba(9, 9, 11, 0.04);
+  --atmo-glow: rgba(9, 9, 11, 0.035);
 }
 
 .dark {
   color-scheme: dark;
-  --bg-canvas: #111725;
-  --bg-surface: #1A2335;
-  --bg-subtle: #202B40;
-  --row-hover: #202B40;
-  --media-bg: #141C2B;
+  --bg-canvas: #09090B;
+  --bg-surface: #111114;
+  --bg-subtle: #18181C;
+  --row-hover: #1C1C22;
+  --media-bg: #141418;
 
-  --text-ink: #F0F4FF;
-  --text-muted: #AEBBD3;
-  --text-faint: #8C9BB8;
+  --text-ink: #FAFAFA;
+  --text-muted: #C4C4CC;
+  --text-faint: #9CA3AF;
 
-  --border-line: #34415A;
-  --border-control: #74839F;
+  --border-line: rgba(255, 255, 255, 0.09);
+  --border-control: rgba(255, 255, 255, 0.22);
 
-  --accent-main: #A8B9FF;
-  --accent-ink: #111725;
-  --spot-glow: rgba(168, 185, 255, 0.08);
+  --accent-main: #FAFAFA;
+  --accent-ink: #09090B;
+  --spot-glow: rgba(255, 255, 255, 0.055);
+  --atmo-glow: rgba(255, 255, 255, 0.06);
 }
 
 .theme-switching,
@@ -94,14 +95,16 @@
   }
 }
 
-.numeral {
-  font-variant-numeric: tabular-nums lining-nums;
+.hero-atmosphere {
+  background-image: radial-gradient(
+    ellipse 72% 42% at 50% -8%,
+    var(--atmo-glow),
+    transparent 70%
+  );
 }
 
-.font-display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.025em;
+.numeral {
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .prose-measure {
@@ -111,15 +114,15 @@
 /* Scroll-triggered GPU reveal primitives */
 .reveal-hidden {
   opacity: 0;
-  transform: translate3d(0, 20px, 0) scale(0.992);
+  transform: translate3d(0, 18px, 0) scale(0.994);
 }
 
 .reveal-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
   transition:
-    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Pointer-aware interactive surface sheen */

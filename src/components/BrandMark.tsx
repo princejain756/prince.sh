@@ -92,6 +92,14 @@ interface SimpleIconDef {
   hex: string;
 }
 
+interface RasterLogoDef {
+  src: string;
+  alt: string;
+  aspect: "square" | "wide";
+  padded?: boolean;
+  darkTile?: boolean;
+}
+
 const SIMPLE_ICONS: Partial<Record<BrandId, SimpleIconDef>> = {
   github: siGithub,
   instagram: siInstagram,
@@ -119,43 +127,41 @@ const SIMPLE_ICONS: Partial<Record<BrandId, SimpleIconDef>> = {
   fastapi: siFastapi,
 };
 
-const RASTER_LOGOS: Partial<
-  Record<BrandId, { src: string; alt: string; padded?: boolean; darkTile?: boolean }>
-> = {
-  linkedin: { src: "/logos/linkedin.svg", alt: "LinkedIn", padded: false },
-  adelev8: { src: "/clients/adelev8.webp", alt: "Adelev8", padded: true },
-  biggbounce: { src: "/clients/biggbounce.webp", alt: "Bigg Bounce", padded: false },
-  mytoytree: { src: "/clients/mytoytree.webp", alt: "MyToyTree", padded: true },
-  fastrackkarting: { src: "/clients/fastrackkarting.webp", alt: "Fastrack Karting", padded: false },
-  livetree: { src: "/clients/livetree.webp", alt: "Livetree", padded: true },
-  quantiti: { src: "/clients/quantiti.webp", alt: "Quantiti", padded: true },
-  sarojjain: { src: "/clients/sarojjain.webp", alt: "Saroj Jain", padded: true, darkTile: true },
-  maninfini: { src: "/clients/maninfini.webp", alt: "Maninfini Automation", padded: true },
-  meghdoot: { src: "/clients/meghdoot.webp", alt: "Meghdoot Textiles", padded: true },
-  mercor: { src: "/logos/mercor.webp", alt: "Mercor", padded: false },
-  micro1: { src: "/logos/micro1.webp", alt: "micro1", padded: false },
-  agensi: { src: "/logos/agensi.svg", alt: "Agensi", padded: true },
-  condense: { src: "/logos/condense.webp", alt: "Zeliot Condense", padded: true },
-  wipro: { src: "/logos/wipro.webp", alt: "Wipro", padded: true },
-  scaler: { src: "/logos/scaler.webp", alt: "Scaler", padded: false },
-  "jain-university": { src: "/logos/jain-university.webp", alt: "Jain University", padded: true },
-  ait: { src: "/logos/ait.webp", alt: "AIT Thailand", padded: true },
-  arize: { src: "/logos/arize.webp", alt: "Arize AI", padded: false },
-  litellm: { src: "/logos/litellm.webp", alt: "LiteLLM", padded: true },
-  lancedb: { src: "/logos/lancedb.webp", alt: "LanceDB", padded: true },
-  tokio: { src: "/logos/tokio.webp", alt: "Tokio", padded: true },
-  agno: { src: "/logos/agno.webp", alt: "Agno", padded: false },
-  "credence-wire": { src: "/press/credence-wire-logo.webp", alt: "Credence Wire", padded: true },
-  bmw: { src: "/clients/bmw-adelev8.webp", alt: "BMW KUN Exclusive", padded: true },
-  "charlotte-tilbury": { src: "/clients/charlotte-tilbury.webp", alt: "Charlotte Tilbury", padded: true },
-  splifesciences: { src: "/clients/splifesciences.webp", alt: "SP Life Sciences", padded: true },
-  trusser: { src: "/clients/trusser.webp", alt: "Trusser", padded: true },
-  mit: { src: "/clients/mit.webp", alt: "MIT", padded: true },
-  stonesgallery: { src: "/clients/stonesgallery.webp", alt: "Stones Gallery", padded: true, darkTile: true },
-  decisioniq: { src: "/clients/decisioniq.webp", alt: "DecisionIQ", padded: true },
-  jayraj: { src: "/clients/jayraj.webp", alt: "Jayraj Fire", padded: true },
-  mulveer: { src: "/clients/mulveer.webp", alt: "Mulveer Jewellers", padded: true, darkTile: true },
-  "2thewall": { src: "/clients/2thewall.svg", alt: "The Wall Records", padded: true },
+const RASTER_LOGOS: Partial<Record<BrandId, RasterLogoDef>> = {
+  linkedin: { src: "/logos/linkedin.svg", alt: "LinkedIn", aspect: "square", padded: false },
+  adelev8: { src: "/clients/adelev8.webp", alt: "Adelev8", aspect: "wide", padded: true },
+  biggbounce: { src: "/clients/biggbounce.webp", alt: "Bigg Bounce", aspect: "square", padded: false },
+  mytoytree: { src: "/clients/mytoytree.webp", alt: "MyToyTree", aspect: "wide", padded: true },
+  fastrackkarting: { src: "/clients/fastrackkarting.webp", alt: "Fastrack Karting", aspect: "wide", padded: true },
+  livetree: { src: "/clients/livetree.webp", alt: "Livetree", aspect: "square", padded: true },
+  quantiti: { src: "/clients/quantiti.webp", alt: "Quantiti", aspect: "square", padded: true },
+  sarojjain: { src: "/clients/sarojjain.webp", alt: "Saroj Jain", aspect: "wide", padded: true, darkTile: true },
+  maninfini: { src: "/clients/maninfini.webp", alt: "Maninfini Automation", aspect: "wide", padded: true },
+  meghdoot: { src: "/clients/meghdoot.webp", alt: "Meghdoot Textiles", aspect: "wide", padded: false },
+  mercor: { src: "/logos/mercor.webp", alt: "Mercor", aspect: "square", padded: false },
+  micro1: { src: "/logos/micro1.webp", alt: "micro1", aspect: "square", padded: false },
+  agensi: { src: "/logos/agensi.svg", alt: "Agensi", aspect: "square", padded: true },
+  condense: { src: "/logos/condense.webp", alt: "Zeliot Condense", aspect: "square", padded: true },
+  wipro: { src: "/logos/wipro.webp", alt: "Wipro", aspect: "square", padded: true },
+  scaler: { src: "/logos/scaler.webp", alt: "Scaler", aspect: "square", padded: false },
+  "jain-university": { src: "/logos/jain-university.webp", alt: "Jain University", aspect: "square", padded: true },
+  ait: { src: "/logos/ait.webp", alt: "AIT Thailand", aspect: "square", padded: true },
+  arize: { src: "/logos/arize.webp", alt: "Arize AI", aspect: "square", padded: false },
+  litellm: { src: "/logos/litellm.webp", alt: "LiteLLM", aspect: "square", padded: true },
+  lancedb: { src: "/logos/lancedb.webp", alt: "LanceDB", aspect: "square", padded: true },
+  tokio: { src: "/logos/tokio.webp", alt: "Tokio", aspect: "square", padded: true },
+  agno: { src: "/logos/agno.webp", alt: "Agno", aspect: "square", padded: false },
+  "credence-wire": { src: "/press/credence-wire-logo.webp", alt: "Credence Wire", aspect: "square", padded: true },
+  bmw: { src: "/clients/bmw-adelev8.webp", alt: "BMW KUN Exclusive", aspect: "square", padded: true },
+  "charlotte-tilbury": { src: "/clients/charlotte-tilbury.webp", alt: "Charlotte Tilbury", aspect: "wide", padded: true },
+  splifesciences: { src: "/clients/splifesciences.webp", alt: "SP Life Sciences", aspect: "square", padded: true },
+  trusser: { src: "/clients/trusser.webp", alt: "Trusser", aspect: "wide", padded: true },
+  mit: { src: "/clients/mit.webp", alt: "MIT", aspect: "wide", padded: true },
+  stonesgallery: { src: "/clients/stonesgallery.webp", alt: "Stones Gallery", aspect: "wide", padded: true, darkTile: true },
+  decisioniq: { src: "/clients/decisioniq.webp", alt: "DecisionIQ", aspect: "wide", padded: true },
+  jayraj: { src: "/clients/jayraj.webp", alt: "Jayraj Fire", aspect: "wide", padded: true },
+  mulveer: { src: "/clients/mulveer.webp", alt: "Mulveer Jewellers", aspect: "wide", padded: true, darkTile: true },
+  "2thewall": { src: "/clients/2thewall.svg", alt: "The Wall Records", aspect: "square", padded: true },
 };
 
 interface BrandMarkProps {
@@ -167,8 +173,8 @@ interface BrandMarkProps {
 }
 
 /**
- * Renders an official vector or crisp local raster logo for a platform, client,
- * employer, certification issuer, or upstream OSS project.
+ * Renders an official vector mark or crisp local raster logo with aspect-preserving
+ * pill plates for horizontal wordmarks so wide marks are never crushed into tiny squares.
  */
 export function BrandMark({
   id,
@@ -180,13 +186,37 @@ export function BrandMark({
   const raster = RASTER_LOGOS[id];
   if (raster) {
     if (framed) {
+      const tileTone = raster.darkTile
+        ? "border-white/15 bg-[#0F1117]"
+        : "border-black/10 bg-white dark:border-white/15";
+
+      if (raster.aspect === "wide") {
+        const pillHeight = Math.max(30, size);
+        const pillMaxWidth = size >= 34 ? 168 : 144;
+        const innerPad = raster.padded ? "px-2.5 py-1" : "px-2 py-0.5";
+        return (
+          <span
+            className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border ${innerPad} ${tileTone} ${className}`}
+            style={{ height: pillHeight, maxWidth: pillMaxWidth }}
+          >
+            <img
+              src={raster.src}
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              decoding="sync"
+              className="h-full w-auto object-contain"
+              style={{ maxWidth: pillMaxWidth - 18 }}
+            />
+          </span>
+        );
+      }
+
       return (
         <span
-          className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[6px] border ${
-            raster.darkTile
-              ? "border-[#2A344B] bg-[#141B2D]"
-              : "border-line/80 bg-white"
-          } ${raster.padded ? "p-0.5" : ""} ${className}`}
+          className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border ${tileTone} ${
+            raster.padded ? "p-1" : ""
+          } ${className}`}
           style={{ width: size, height: size }}
         >
           <img
@@ -202,6 +232,21 @@ export function BrandMark({
         </span>
       );
     }
+
+    if (raster.aspect === "wide") {
+      return (
+        <img
+          src={raster.src}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="sync"
+          className={`shrink-0 rounded object-contain ${className}`}
+          style={{ height: size, width: "auto", maxWidth: 120 }}
+        />
+      );
+    }
+
     return (
       <img
         src={raster.src}
@@ -235,14 +280,12 @@ export function BrandMark({
     );
   }
 
-  // Amazon KDP wordmark / smile mark fallback rendered cleanly with SVG text? No hand-drawn icons:
-  // use book-open or Kindle clean label mark via monochrome box if amazon isn't in simple-icons v16.
   if (id === "amazon") {
     return (
       <span
         aria-hidden="true"
-        className={`inline-flex shrink-0 items-center justify-center rounded-[4px] border border-line bg-subtle font-mono text-[10px] font-semibold uppercase tracking-tight text-ink ${className}`}
-        style={{ width: size, height: size }}
+        className={`inline-flex shrink-0 items-center justify-center rounded-md border border-line bg-subtle px-1.5 font-mono text-[10px] font-semibold uppercase tracking-tight text-ink ${className}`}
+        style={{ height: size, minWidth: size }}
       >
         KDP
       </span>

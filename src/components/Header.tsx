@@ -48,8 +48,8 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
   return (
     <>
       <ScrollProgressBar />
-      <header className="sticky top-0 z-40 border-b border-line bg-canvas/92 backdrop-blur-md">
-        <div className="mx-auto flex h-[72px] max-w-[1216px] items-center justify-between gap-4 px-5 md:px-6">
+      <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-5 md:px-6">
           <a
             href="/"
             onClick={handleHome}
@@ -61,29 +61,29 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
               alt="Prince Jain"
               width={136}
               height={32}
-              className="h-7 w-auto object-contain sm:h-8"
+              className="h-7 w-auto object-contain"
             />
           </a>
 
-          <nav aria-label="Primary sections" className="hidden items-center gap-6 md:flex">
+          <nav aria-label="Primary sections" className="hidden items-center gap-1 md:flex">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
                 href={item.href}
                 onClick={(e) => handleSection(e, item.id)}
-                className="text-[14px] font-medium text-muted transition-colors duration-150 hover:text-ink"
+                className="rounded-full px-3.5 py-1.5 text-[13.5px] font-medium text-muted transition-colors duration-150 hover:bg-subtle hover:text-ink"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={SITE_META.resumePath}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1.5 text-[14px] font-medium text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:bg-row-hover hover:decoration-accent"
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-1.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-control hover:bg-subtle"
             >
               <span>Resume</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
@@ -93,9 +93,9 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
               href={SITE_META.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1.5 text-[14px] font-medium text-muted transition-colors duration-150 hover:bg-row-hover hover:text-ink md:inline-flex"
+              className="hidden min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium text-muted transition-colors duration-150 hover:bg-subtle hover:text-ink md:inline-flex"
             >
-              <BrandMark id="github" size={16} />
+              <BrandMark id="github" size={15} />
               <span>GitHub</span>
             </a>
 
@@ -104,7 +104,7 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
               onClick={onToggleTheme}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
               aria-pressed={isDark}
-              className="hidden min-h-[38px] min-w-[38px] shrink-0 items-center justify-center rounded-md border border-control/60 bg-surface text-ink transition-colors duration-150 hover:border-accent md:inline-flex"
+              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors duration-150 hover:border-control hover:bg-subtle md:inline-flex"
               title={isDark ? "Switch to light mode" : "Switch to dark mode"}
             >
               {isDark ? (
@@ -119,7 +119,7 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-expanded={mobileMenuOpen}
               aria-label="Open menu"
-              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-md border border-control/60 bg-surface px-2.5 py-1.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-accent md:hidden"
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-control md:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -136,13 +136,13 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
             aria-label="Mobile navigation"
             className="border-t border-line bg-surface px-5 py-3 md:hidden"
           >
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[14px]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px]">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.id}
                   href={item.href}
                   onClick={(e) => handleSection(e, item.id)}
-                  className="py-1 font-medium text-ink hover:text-accent"
+                  className="py-1 font-medium text-ink hover:text-muted"
                 >
                   {item.label}
                 </a>
@@ -159,7 +159,7 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
               <button
                 type="button"
                 onClick={onToggleTheme}
-                className="inline-flex items-center gap-1.5 rounded-md border border-line bg-canvas px-2.5 py-1 text-[13px] font-medium text-ink"
+                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3 py-1 text-[13px] font-medium text-ink"
               >
                 {isDark ? <Sun className="h-3.5 w-3.5" aria-hidden="true" /> : <Moon className="h-3.5 w-3.5" aria-hidden="true" />}
                 <span>{isDark ? "Light mode" : "Dark mode"}</span>

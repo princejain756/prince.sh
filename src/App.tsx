@@ -61,7 +61,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <div className="hero-atmosphere min-h-screen bg-canvas text-ink">
       <Header
         route={route}
         theme={theme}

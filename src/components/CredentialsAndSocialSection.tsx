@@ -41,7 +41,7 @@ export function CredentialsAndSocialSection() {
             </p>
             <h2
               id="credentials-heading"
-              className="font-display mt-1.5 text-[34px] leading-[38px] text-ink md:text-[44px] md:leading-[46px]"
+              className="mt-1.5 text-[28px] font-semibold leading-[32px] tracking-[-0.03em] text-ink md:text-[36px] md:leading-[40px]"
             >
               Mercor, micro1, LinkedIn &amp; books
             </h2>
