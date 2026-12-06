@@ -22,6 +22,7 @@ interface HomePageProps {
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [erpTab, setErpTab] = useState<"desk" | "departments">("desk");
 
   const handleRoute = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -663,80 +664,58 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </article>
         </Reveal>
 
-        {/* 04. QUANTITI, LEKHA RETAIL ERP & 5-NODE LINUX FLEET */}
+        {/* 04. QUANTITI EXECUTION ENGINE */}
         <Reveal delayMs={60}>
-          <article id="infra-work" className="mt-12 border-t border-line pt-8">
+          <article id="quantiti-work" className="mt-12 border-t border-line pt-8">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-7">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <BrandMark id="quantiti" size={24} framed />
-                  <BrandMark id="mytoytree" size={28} framed />
-                  <BrandMark id="docker" size={18} />
+                  <BrandMark id="quantiti" size={32} framed />
                   <span className="text-[13px] font-medium text-muted">
-                    Quantitative infrastructure, multi-warehouse ERPs &amp; 5-node Linux fleet
+                    Quantitative execution &amp; GPU research
                   </span>
                 </div>
 
                 <h3 className="mt-3 text-[24px] font-semibold leading-[30px] tracking-[-0.025em] text-ink md:text-[26px] md:leading-[32px]">
-                  Quantiti Execution Engine &amp; Self-Operated Infrastructure
+                  Quantiti Execution Engine
                 </h3>
 
-                <div className="mt-3 space-y-3 text-[15px] leading-[24px] text-muted">
-                  <p>
-                    <strong className="font-medium text-ink">Quantiti:</strong> Live Zerodha Kite order-routing system across MCX, equity, and F&amp;O sleeves with automated kill-switches, reconciliation, per-fill slippage tracking, self-hosted FinBERT ONNX news sentiment, and ephemeral Kaggle dual-T4 / Vast.ai RTX 3090 research runs ({" "}
-                    <a
-                      href="https://quantiti.prince.sh"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
-                    >
-                      quantiti.prince.sh
-                    </a>
-                    ).
-                  </p>
-                  <p>
-                    <strong className="font-medium text-ink">Five-Node Fleet &amp; Lekha ERP:</strong> Self-operated Linux infrastructure running 51 Docker containers and 49 online PM2 processes across five hosts, powering{" "}
-                    <a
-                      href="https://lekha.adelev8.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
-                    >
-                      Lekha Retail ERP
-                    </a>{" "}
-                    (1,001 SKUs synced across 9 warehouses under 500 ms at{" "}
-                    <a
-                      href="https://erp.mytoytree.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
-                    >
-                      erp.mytoytree.com
-                    </a>
-                    ), Dwar ticketing, and 27 verified web properties (~23K organic clicks in trailing 3m Search Console).
-                  </p>
-                </div>
+                <p className="mt-3 text-[15px] leading-[24px] text-muted">
+                  Live Zerodha Kite order-routing system across MCX, equity, and F&amp;O sleeves with automated kill-switches, reconciliation, per-fill slippage tracking, self-hosted FinBERT ONNX news sentiment, and ephemeral Kaggle dual-T4 / Vast.ai RTX 3090 Optuna research runs.
+                </p>
 
                 <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-line py-4 sm:grid-cols-3">
                   <div>
-                    <dt className="text-[13px] text-faint">Self-operated fleet</dt>
+                    <dt className="text-[13px] text-faint">Execution sleeves</dt>
                     <dd className="numeral mt-0.5 font-mono text-[14px] font-medium text-ink">
-                      51 containers · 49 PM2
+                      MCX · Equity · F&amp;O
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[13px] text-faint">Lekha multi-store sync</dt>
+                    <dt className="text-[13px] text-faint">Research store</dt>
                     <dd className="numeral mt-0.5 font-mono text-[14px] font-medium text-ink">
-                      1,001 SKUs · 9 warehouses
+                      301 Parquet files
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[13px] text-faint">Research &amp; SEO fleet</dt>
+                    <dt className="text-[13px] text-faint">Sentiment &amp; compute</dt>
                     <dd className="numeral mt-0.5 font-mono text-[14px] font-medium text-ink">
-                      301 Parquet · ~23K clicks
+                      FinBERT ONNX · T4 / 3090
                     </dd>
                   </div>
                 </dl>
+
+                <div className="mt-5 flex flex-wrap items-center gap-4 text-[14px]">
+                  <a
+                    href="https://quantiti.prince.sh"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-ink underline decoration-control underline-offset-4 hover:decoration-ink"
+                  >
+                    <span>Visit quantiti.prince.sh</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
 
               <div className="lg:col-span-5">
@@ -754,6 +733,152 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
                 <p className="mt-2.5 text-[13px] text-muted">
                   Quantiti operator console showing live sleeve switches, kill-switch gates, and walk-forward safeguards.
+                </p>
+              </div>
+            </div>
+          </article>
+        </Reveal>
+
+        {/* 05. LEKHA RETAIL ERP & 5-NODE LINUX FLEET */}
+        <Reveal delayMs={80}>
+          <article id="infra-work" className="mt-12 border-t border-line pt-8">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-7">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <BrandMark id="mytoytree" size={30} framed />
+                  <BrandMark id="adelev8" size={28} framed />
+                  <BrandMark id="docker" size={18} />
+                  <span className="text-[13px] font-medium text-muted">
+                    Multi-warehouse retail ERP &amp; 5-node Linux fleet
+                  </span>
+                </div>
+
+                <h3 className="mt-3 text-[24px] font-semibold leading-[30px] tracking-[-0.025em] text-ink md:text-[26px] md:leading-[32px]">
+                  Lekha Retail ERP &amp; Five-Node Fleet
+                </h3>
+
+                <p className="mt-3 text-[15px] leading-[24px] text-muted">
+                  Self-operated Linux infrastructure running 51 Docker containers and 49 online PM2 processes across five hosts, powering{" "}
+                  <a
+                    href="https://lekha.adelev8.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+                  >
+                    Lekha Retail ERP
+                  </a>{" "}
+                  in live production at{" "}
+                  <a
+                    href="https://erp.mytoytree.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+                  >
+                    erp.mytoytree.com
+                  </a>{" "}
+                  (1,001 active SKUs synced across 9 warehouses under 500 ms, 1,826 catalog items, accounting, stock, CRM, and 14 MyToyTree operational departments), Dwar ticketing, and 27 verified web properties (~23K organic clicks in trailing 3m Search Console).
+                </p>
+
+                <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-line py-4 sm:grid-cols-3">
+                  <div>
+                    <dt className="text-[13px] text-faint">Self-operated fleet</dt>
+                    <dd className="numeral mt-0.5 font-mono text-[14px] font-medium text-ink">
+                      51 containers · 49 PM2
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[13px] text-faint">Multi-warehouse sync</dt>
+                    <dd className="numeral mt-0.5 font-mono text-[14px] font-medium text-ink">
+                      1,001 SKUs · 9 warehouses
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[13px] text-faint">Production footprint</dt>
+                    <dd className="numeral mt-0.5 font-mono text-[14px] font-medium text-ink">
+                      1,826 items · 27 domains
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="mt-5 flex flex-wrap items-center gap-4 text-[14px]">
+                  <a
+                    href="https://erp.mytoytree.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-ink underline decoration-control underline-offset-4 hover:decoration-ink"
+                  >
+                    <span>Live ERP (erp.mytoytree.com)</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://lekha.adelev8.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] items-center gap-1 text-muted underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-ink"
+                  >
+                    <span>Lekha product overview (lekha.adelev8.com)</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+                  <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2" role="tablist" aria-label="MyToyTree ERP views">
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={erpTab === "desk"}
+                        onClick={() => setErpTab("desk")}
+                        className={`rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                          erpTab === "desk"
+                            ? "bg-accent text-accent-ink"
+                            : "text-muted hover:bg-subtle hover:text-ink"
+                        }`}
+                      >
+                        ERP Desk
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={erpTab === "departments"}
+                        onClick={() => setErpTab("departments")}
+                        className={`rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                          erpTab === "departments"
+                            ? "bg-accent text-accent-ink"
+                            : "text-muted hover:bg-subtle hover:text-ink"
+                        }`}
+                      >
+                        Departments
+                      </button>
+                    </div>
+                    <span className="font-mono text-[11px] text-faint">erp.mytoytree.com</span>
+                  </div>
+                  <div className="aspect-[16/10] w-full bg-media">
+                    {erpTab === "desk" ? (
+                      <img
+                        src="/captures/mytoytree-erp-desk.webp"
+                        alt="Live erp.mytoytree.com ERP Desk showing 1,826 items, accounting, stock, CRM, and MyToyTree 93/93 setup status"
+                        width={1440}
+                        height={900}
+                        decoding="async"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      <img
+                        src="/captures/mytoytree-erp-departments.webp"
+                        alt="Live erp.mytoytree.com department roster across 14 enabled MyToyTree teams"
+                        width={1398}
+                        height={690}
+                        decoding="async"
+                        className="h-full w-full object-cover object-left-top"
+                      />
+                    )}
+                  </div>
+                </div>
+                <p className="mt-2.5 text-[13px] text-muted">
+                  Live erp.mytoytree.com workspace showing 1,826 items, Accounting/Stock/CRM modules, 14 operational teams, and 93/93 setup checklist.
                 </p>
               </div>
             </div>

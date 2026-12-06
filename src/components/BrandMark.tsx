@@ -134,7 +134,7 @@ const RASTER_LOGOS: Partial<Record<BrandId, RasterLogoDef>> = {
   mytoytree: { src: "/clients/mytoytree.webp", alt: "MyToyTree", aspect: "wide", padded: true },
   fastrackkarting: { src: "/clients/fastrackkarting.webp", alt: "Fastrack Karting", aspect: "wide", padded: true },
   livetree: { src: "/clients/livetree.webp", alt: "Livetree", aspect: "square", padded: true },
-  quantiti: { src: "/clients/quantiti.webp", alt: "Quantiti", aspect: "square", padded: true },
+  quantiti: { src: "/clients/quantiti.webp", alt: "Quantiti", aspect: "wide", padded: true, darkTile: true },
   sarojjain: { src: "/clients/sarojjain.webp", alt: "Saroj Jain", aspect: "wide", padded: true, darkTile: true },
   maninfini: { src: "/clients/maninfini.webp", alt: "Maninfini Automation", aspect: "wide", padded: true },
   meghdoot: { src: "/clients/meghdoot.webp", alt: "Meghdoot Textiles", aspect: "wide", padded: false },
