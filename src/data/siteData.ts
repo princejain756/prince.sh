@@ -146,7 +146,7 @@ export const SITE_META = {
   pitch:
     "I build high-concurrency venue ticketing, QR turnstile entry, real-time Kafka telemetry pipelines, and open-source developer tooling.",
   youtubeSubs: "1.2K subscribers",
-  youtubeSummary: "1.2K subscribers · 47 videos · 6,926 views",
+  youtubeSummary: "1.2K subscribers · 49 videos · 7,049 views",
   email: "mail@prince.sh",
   phone: "+91 80056 34678",
   resumePath: "/Prince-Jain-Resume.pdf",
@@ -170,7 +170,7 @@ export const SITE_META = {
   elevenLabsVoice1Url: "https://elevenlabs.io/app/voice-library?voiceId=nlfCCF4tMv8BmJx9arPO",
   elevenLabsVoice2Url: "https://elevenlabs.io/app/voice-library?voiceId=AMYtAh0F0P3iH1uImfZh",
   agensiUrl: "https://www.agensi.io",
-  metricsDate: "Counts updated 2026-12-06 via GitHub, npm, and App Store APIs",
+  metricsDate: "Counts updated 2026-12-07 via GitHub, npm, YouTube, and App Store APIs",
 } as const;
 
 export const PROOF_INDEX: ProofItem[] = [
@@ -582,7 +582,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     brandId: "github",
     name: "GitHub",
     handle: "@princejain756",
-    stat: "2,246 contributions (12m) · 47 merged PRs · 177 repos",
+    stat: "2,246 contributions (12m) · 47 merged PRs · 178 repos",
     url: "https://github.com/princejain756",
     category: "Engineering",
   },
@@ -618,7 +618,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     brandId: "youtube",
     name: "YouTube",
     handle: "@princejain756",
-    stat: "1.2K subscribers · 47 videos · 6,926 views",
+    stat: "1.2K subscribers · 49 videos · 7,049 views",
     url: "https://www.youtube.com/@princejain756",
     category: "Social",
   },
@@ -918,8 +918,8 @@ export const NPM_PACKAGES: NpmPackageItem[] = [
 export const VIDEO_DEMOS: VideoDemo[] = [
   {
     id: "Goedkk9zhSo",
-    title: "REACHLINE: Configure 2026 Pitch Demo",
-    subtitle: "Kafka, Condense, Bosch MPS · 4:05",
+    title: "REACHLINE: Configure 2026 Pitch Demo (4th Overall)",
+    subtitle: "4th Overall (Project Spotlight) · Kafka, Condense, Bosch MPS · 4:05",
     summary:
       "Walks through 214,976 Kafka messages, 11 ms p50 pipeline latency, CAN window checks, and zero-duplicate Kubernetes pod restart recovery.",
     poster: "/posters/Goedkk9zhSo.webp",

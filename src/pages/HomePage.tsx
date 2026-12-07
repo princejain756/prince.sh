@@ -194,7 +194,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-black/75 px-3.5 py-2.5 text-white backdrop-blur-md">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-300">
                   <span>VERIFIED SHIPPED WORK</span>
-                  <span>2026-12-06</span>
+                  <span>2026-12-07</span>
                 </div>
                 <p className="numeral mt-1 text-[13px] font-medium text-white">
                   47 Merged PRs · 17 npm CLIs · 6 App Store Apps
@@ -301,7 +301,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <span className="numeral font-mono text-[11.5px] text-faint">18 ms p95</span>
               </div>
               <p className="mt-1 text-[13.5px] leading-[20px] text-muted">
-                Zeliot Condense x Bosch MPS Kafka telemetry across 214,976 msgs and 411 Kenworth CAN windows.
+                4th Overall (Project Spotlight) at Configure 2026 · Zeliot Condense x Bosch MPS Kafka telemetry across 214,976 msgs and 411 Kenworth CAN windows.
               </p>
             </div>
 
@@ -480,7 +480,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <BrandMark id="condense" size={24} framed />
                   <BrandMark id="bosch" size={18} />
                   <span className="text-[13px] font-medium text-muted">
-                    Configure 2026 showcase · Zeliot Condense x Bosch MPS
+                    4th Overall (Project Spotlight) · Configure 2026 · Zeliot Condense x Bosch MPS
                   </span>
                 </div>
                 <h3 className="mt-3 text-[24px] font-semibold leading-[30px] tracking-[-0.025em] text-ink md:text-[26px] md:leading-[32px]">

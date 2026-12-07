@@ -190,7 +190,7 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
               <div className="flex items-center gap-2.5 text-[13px] font-medium text-muted">
                 <BrandMark id="condense" size={22} framed />
                 <BrandMark id="bosch" size={18} />
-                <span>Configure 2026 featured project · Zeliot Condense x Bosch MPS</span>
+                <span>4th Overall (Project Spotlight) · Configure 2026 · Zeliot Condense x Bosch MPS</span>
               </div>
               <h1 className="mt-2.5 text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] text-ink md:text-[48px]">
                 REACHLINE
