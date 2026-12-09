@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/website(.*)", "destination": "/", "permanent": true },
+    { "source": "/Website(.*)", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/work/:path*", "destination": "/index.html" }
   ],

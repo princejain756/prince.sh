@@ -1234,7 +1234,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               rel="noopener noreferrer"
               className="underline decoration-line underline-offset-4 hover:text-ink"
             >
-              Earlier OS portfolio (w.prince.sh/website)
+              Earlier OS portfolio (w.prince.sh)
             </a>
           </div>
         </div>
