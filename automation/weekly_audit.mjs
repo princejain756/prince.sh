@@ -50,12 +50,28 @@ const queue = JSON.parse(fs.readFileSync(path.join(rootDir, "content/editorial_q
 const plannedCount = (queue.topics || []).filter((t) => t.status === "planned").length;
 const publishedCount = (queue.topics || []).filter((t) => t.status === "published").length;
 
+const insightsDir = path.join(rootDir, "content/insights");
+const nowMs = Date.now();
+const staleArticles = [];
+if (fs.existsSync(insightsDir)) {
+  for (const f of fs.readdirSync(insightsDir).filter((x) => x.endsWith(".json"))) {
+    const art = JSON.parse(fs.readFileSync(path.join(insightsDir, f), "utf8"));
+    const modMs = Date.parse(art.dateModified || art.datePublished || "");
+    if (!Number.isNaN(modMs)) {
+      const ageDays = Math.floor((nowMs - modMs) / (86400 * 1000));
+      if (ageDays > 180) staleArticles.push({ slug: art.slug, ageDays });
+    }
+  }
+}
+
 const failedChecks = checks.filter((c) => !c.ok);
 const report = {
   date: new Date().toISOString(),
   qualityGatePassed,
   plannedTopicsRemaining: plannedCount,
   publishedTopicsTotal: publishedCount,
+  staleArticlesCount: staleArticles.length,
+  staleArticles,
   failedChecksCount: failedChecks.length,
   failedChecks,
   checks,

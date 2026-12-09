@@ -538,6 +538,62 @@
       ],
       "targetSolution": "/solutions/fractional-ai-systems-engineer",
       "status": "planned"
+    },
+    {
+      "id": "T041",
+      "priority": "P1",
+      "pillar": "S1",
+      "slug": "mcp-tool-call-timeout-retry-architecture",
+      "title": "MCP Server Tool Call Timeout Budgets and Retry Architecture",
+      "query": "MCP server tool call timeout and retry architecture",
+      "factIds": [
+        "ctxvitals-138940",
+        "npm-17-packages"
+      ],
+      "targetSolution": "/solutions/mcp-reliability-audit",
+      "status": "planned"
+    },
+    {
+      "id": "T042",
+      "priority": "P1",
+      "pillar": "S2",
+      "slug": "litellm-proxy-vs-custom-gateway-latency",
+      "title": "LiteLLM Streaming Hygiene and Multi-Provider Gateway Failover",
+      "query": "LiteLLM proxy vs custom LLM gateway p99 latency benchmark",
+      "factIds": [
+        "litellm-pr-50657",
+        "ai-gateway-17-providers"
+      ],
+      "targetSolution": "/solutions/self-hosted-ai-gateway",
+      "status": "planned"
+    },
+    {
+      "id": "T043",
+      "priority": "P1",
+      "pillar": "S3",
+      "slug": "prevent-duplicate-qr-scans-turnstile-sync",
+      "title": "Preventing Duplicate QR Ticket Scans Across Turnstile Lanes",
+      "query": "prevent duplicate QR ticket scans offline turnstile sync",
+      "factIds": [
+        "venue-os-qr-180ms",
+        "venue-os-scale"
+      ],
+      "targetSolution": "/solutions/venue-ticketing-pos",
+      "status": "planned"
+    },
+    {
+      "id": "T044",
+      "priority": "P1",
+      "pillar": "S4",
+      "slug": "erpnext-v14-to-v16-migration-checklist",
+      "title": "ERPNext v14 to v16 Upgrade Checklist Across Four Production Stacks",
+      "query": "ERPNext v14 to v16 upgrade breaking changes checklist",
+      "factIds": [
+        "erpnext-four-stacks",
+        "lekha-sync-500ms"
+      ],
+      "targetSolution": "/solutions/erpnext-retail-inventory",
+      "status": "planned"
     }
   ]
 }

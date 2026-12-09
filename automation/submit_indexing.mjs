@@ -49,8 +49,8 @@ if (allPillars || urls.length === 0) {
     `${BASE_URL}/solutions/venue-ticketing-pos`,
     `${BASE_URL}/solutions/erpnext-retail-inventory`,
     `${BASE_URL}/solutions/kafka-telemetry-pipelines`,
-    `${BASE_URL}/solutions/applied-rag-erp-copilots`,
-    `${BASE_URL}/solutions/razorpay-slot-booking`,
+    `${BASE_URL}/solutions/production-rag-voice-copilots`,
+    `${BASE_URL}/solutions/atomic-booking-razorpay`,
     `${BASE_URL}/solutions/fractional-ai-systems-engineer`,
   ];
   const insightsDir = path.join(process.cwd(), "content/insights");

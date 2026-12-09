@@ -384,6 +384,38 @@
       "intent": "commercial",
       "target": "/solutions/self-hosted-ai-gateway",
       "proof": "ai-gateway-17-providers"
+    },
+    {
+      "rank": 49,
+      "priority": "P1",
+      "query": "MCP server tool call timeout and retry architecture",
+      "intent": "technical",
+      "target": "/solutions/mcp-reliability-audit",
+      "proof": "npm-17-packages"
+    },
+    {
+      "rank": 50,
+      "priority": "P1",
+      "query": "LiteLLM proxy vs custom LLM gateway p99 latency benchmark",
+      "intent": "commercial",
+      "target": "/solutions/self-hosted-ai-gateway",
+      "proof": "litellm-pr-50657"
+    },
+    {
+      "rank": 51,
+      "priority": "P1",
+      "query": "prevent duplicate QR ticket scans offline turnstile sync",
+      "intent": "commercial",
+      "target": "/solutions/venue-ticketing-pos",
+      "proof": "venue-os-qr-180ms"
+    },
+    {
+      "rank": 52,
+      "priority": "P1",
+      "query": "ERPNext v14 to v16 upgrade breaking changes checklist",
+      "intent": "commercial",
+      "target": "/solutions/erpnext-retail-inventory",
+      "proof": "erpnext-four-stacks"
     }
   ]
 }

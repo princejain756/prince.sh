@@ -37,6 +37,7 @@ const BANNED_VOCAB = [
 
 const BANNED_TITLES_REGEX = /\b(CTO|Chief Technology Officer|CEO|Chief Executive Officer|CMO|Chief Marketing Officer|Founder|Co-Founder)\b/i;
 const FORBIDDEN_REVENUE_REGEX = /\b(revenue|sales|gmv|turnover|ticket sales|booking value|arr|mrr)\b[^.\n]{0,70}(\$|₹|INR|USD|\d+\s?(crore|lakh|cr))|(₹|INR)\s?\d+[\d,.]*/i;
+const UNSUBSTANTIATED_SUPERLATIVE_REGEX = /\b(fastest|guaranteed|best in the world|unbeatable|#1 globally|100% guaranteed)\b/i;
 const BANNED_DASHES_REGEX = /[\u2014\u2013]/;
 
 export function stripCodeFences(markdown) {
@@ -137,6 +138,11 @@ export function validateArticle(article, existingArticles = [], options = {}) {
   const revMatch = proseAll.match(FORBIDDEN_REVENUE_REGEX);
   if (revMatch) {
     errors.push(`Contains potential client revenue figure: "${revMatch[0]}"`);
+  }
+
+  const supMatch = proseAll.match(UNSUBSTANTIATED_SUPERLATIVE_REGEX);
+  if (supMatch) {
+    errors.push(`Contains unsubstantiated superlative claim: "${supMatch[0]}"`);
   }
 
   for (const banned of BANNED_VOCAB) {
