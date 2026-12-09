@@ -33,10 +33,10 @@ const checks = await Promise.all([
   checkUrl(`${BASE_URL}/llms-full.txt`, 200),
   checkUrl(`${BASE_URL}/rss.xml`, 200),
   checkUrl(`${BASE_URL}/atom.xml`, 200),
-  checkUrl(`${BASE_URL}/insights/prince-jain-ai-engineer.html`, [301, 308]),
+  checkUrl(`${BASE_URL}/insights/prince-jain-ai-engineer.html`, 200, true),
   checkUrl(`${BASE_URL}/website`, [301, 308]),
   checkUrl("https://w.prince.sh/website", [301, 308]),
-  checkUrl(`${BASE_URL}/insights/anita-dongre-bridal-edit-review.html`, 404),
+  checkUrl(`${BASE_URL}/insights/anita-dongre-bridal-edit-review.html`, 404, true),
 ]);
 
 let qualityGatePassed = true;
