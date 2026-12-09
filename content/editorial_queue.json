@@ -82,7 +82,8 @@
         "ctxvitals-138940"
       ],
       "targetSolution": "/solutions/mcp-reliability-audit",
-      "status": "planned"
+      "status": "published",
+      "publishedAt": "2026-12-09"
     },
     {
       "id": "T007",
