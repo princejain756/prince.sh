@@ -130,14 +130,19 @@ async function callLlm(messages) {
 
 function extractJsonObject(raw) {
   let text = String(raw || "").trim();
-  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  if (fenced) text = fenced[1].trim();
-  const start = text.indexOf("{");
-  const end = text.lastIndexOf("}");
-  if (start >= 0 && end > start) {
-    text = text.slice(start, end + 1);
+  if (text.startsWith("```")) {
+    text = text.replace(/^```(?:json)?\s*\n?/i, "").replace(/\n?```\s*$/, "").trim();
   }
-  return JSON.parse(text);
+  try {
+    return JSON.parse(text);
+  } catch {
+    const start = text.indexOf("{");
+    const end = text.lastIndexOf("}");
+    if (start >= 0 && end > start) {
+      return JSON.parse(text.slice(start, end + 1));
+    }
+    throw new Error("Could not locate valid JSON object in model output");
+  }
 }
 
 const today = new Date().toISOString().slice(0, 10);
@@ -237,6 +242,7 @@ for (let attempt = 1; attempt <= 3; attempt += 1) {
     parsed.schemaVersion = 1;
   } catch (parseErr) {
     lastErrors = [`JSON parse failed: ${parseErr.message}`];
+    console.warn(`Attempt ${attempt} parse error: ${parseErr.message}`);
     messages.push({ role: "assistant", content: raw.slice(0, 2000) });
     messages.push({ role: "user", content: `Your previous output was not valid JSON (${parseErr.message}). Return ONLY one valid JSON object matching the schema.` });
     continue;
