@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "slug": "qr-gate-180ms-anti-passback",
+  "title": "QR Anti-Passback Under 180 ms: Venue Gate Locking at Bigg Bounce",
+  "seoTitle": "Sub-180 ms QR Anti-Passback Turnstile Architecture | Prince Jain",
+  "description": "How Adelev8 Venue OS validates SHA-256 QR passes and enforces atomic PostgreSQL anti-passback locks in under 180 ms at a 30,000 sq ft Bengaluru venue.",
+  "primaryKeyword": "anti passback QR ticketing system",
+  "pillar": "S3",
+  "targetSolution": "/solutions/venue-ticketing-pos",
+  "targetWork": "/work/venue-os",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "readingMinutes": 7,
+  "status": "published",
+  "tldr": "Adelev8 Venue OS validates QR admission passes at physical flap turnstiles in under 180 ms using SHA-256 token signature checks paired with a single atomic PostgreSQL transaction. At Bigg Bounce in Bengaluru, this architecture prevented screenshot pass-backs across 937 same-day gate check-ins and 994 peak-day tickets.",
+  "table": {
+    "caption": "Production gate verification and throughput metrics observed at Adelev8 Venue OS",
+    "headers": [
+      "Metric",
+      "Measured Value",
+      "Operational Scope",
+      "Reference"
+    ],
+    "rows": [
+      [
+        "Gate Check Latency",
+        "< 180 ms",
+        "SHA-256 token validation + PostgreSQL atomic row lock",
+        "/work/venue-os"
+      ],
+      [
+        "Peak-Day Tickets Issued",
+        "994 tickets",
+        "Single peak day across web, kiosk, and counter",
+        "/work/venue-os"
+      ],
+      [
+        "Same-Day Check-Ins",
+        "937 unique",
+        "Physical turnstile gate admissions verified",
+        "/work/venue-os"
+      ],
+      [
+        "Settled Payment Ledger",
+        "10,238 txns",
+        "Tracked alongside 3,526 bookings and 7,116 POS orders",
+        "panel.adelev8.com/ops/sandbox"
+      ]
+    ]
+  },
+  "bodyMarkdown": "## Why naive QR ticket scanners fail at busy venue gates\n\nAt a crowded weekend entertainment park, guests forward ticket screenshots over messaging apps, scan the same QR code on two adjacent turnstile lanes within half a second, or arrive with group passes admitting four guests on one code. Naive REST endpoints that read `used_count`, check `used_count < max_guests` in application memory, and then run a separate `UPDATE` query suffer from classic read-modify-write race conditions.\n\nWhen we engineered **Adelev8 Venue OS** for Bigg Bounce, a 30,000 sq ft entertainment venue in Bengaluru, the gate controller had two strict constraints: every decision had to complete in **under 180 ms**, and repeat scans on an already-exhausted pass had to return `ENTRY_DENIED` consistently without flapping.\n\n## Atomic PostgreSQL anti-passback in one transaction\n\nRather than maintaining fragile distributed locks across scanner tablets and turnstile relays, Venue OS signs every pass token with SHA-256 and delegates admission counting to a single atomic PostgreSQL update (`Pass BB-948201` in our documented gate verification trace).\n\n```sql\n-- Atomic multi-guest admission and anti-passback enforcement\nUPDATE venue_passes\nSET admitted_count = admitted_count + $1,\n    last_scanned_at = NOW(),\n    last_gate_id = $2\nWHERE token_hash = $3\n  AND status = 'ACTIVE'\n  AND admitted_count + $1 <= guest_limit\n  AND (last_scanned_at IS NULL OR last_scanned_at < NOW() - INTERVAL '3 seconds')\nRETURNING id, admitted_count, guest_limit;\n```\n\n### How the gate state transition works\n\n1. **First scan (`ENTRY_GRANTED`)**: The scanner posts the signed QR payload to the local venue edge gateway. The backend validates the SHA-256 signature and executes the conditional `UPDATE` inside PostgreSQL. When four guests arrive on Pass `BB-948201`, all four admissions decrement atomically and the relay opens the flap barrier in under 180 ms.\n2. **Repeat or screenshot scan (`ENTRY_DENIED`)**: If someone scans a forwarded screenshot two seconds later, either the `admitted_count + 1 <= guest_limit` guard fails or the cooldown guard blocks rapid bounce scans. The turnstile stays locked and the gate operator screen logs the exact reason.\n3. **Separate ledgers prevent accounting drift**: Venue OS tracks **3,526** online bookings, **7,116** counter and F&B POS orders, and **10,238** settled payment transactions as distinct reconciled records rather than collapsing POS and admissions into one noisy counter.\n\n## Hardware boundary between kiosk, POS, and turnstile\n\nPhysical venues cannot stall entry lines because an external cloud DNS lookup blipped or cellular connectivity dropped at rush hour. Keeping turnstile verification close to the venue PostgreSQL node while syncing web bookings and Razorpay UPI webhooks asynchronously lets touch kiosks (`/kiosk`), cashier terminals (`/counter`), and 80mm ESC/POS thermal printers keep issuing passes cleanly during peak weekend surges.\n\n```ts\n// Edge gate response contract consumed by relay firmware and operator tablet\nexport interface GateDecision {\n  decision: \"ENTRY_GRANTED\" | \"ENTRY_DENIED\";\n  passCode: string;\n  admittedNow: number;\n  remainingGuests: number;\n  latencyMs: number;\n  reason?: \"EXHAUSTED\" | \"COOLDOWN\" | \"INVALID_SIGNATURE\" | \"EXPIRED\";\n}\n```\n\nEvery denied scan displays clear operator guidance on screen: which pass ID triggered the denial, how many guests already entered on that pass, and the exact timestamp of the prior gate admission. When a family splits into two groups arriving ten minutes apart, partial admission leaves remaining capacity intact without human overrides.\n\n## Multi-surface operations: bookings, POS, waivers, and staff kiosks\n\nTurnstile software only solves half the floor problem if ticket queues stall at payment desks or digital waivers block entry lines. Adelev8 Venue OS unifies **994 peak-day tickets** and **937 same-day gate check-ins** across four synchronized surfaces backed by a single operational database:\n\n- **Customer online booking & waiver sign-in**: Guests book time-slotted sessions, pick add-on socks or party upgrades, and sign digital liability waivers from their phones prior to arriving at the gate.\n- **Self-service touch kiosks (`/kiosk`)**: Lobby kiosks print QR wristbands directly to 80mm ESC/POS thermal hardware so walk-in groups clear the entrance queue in seconds.\n- **Cashier counter and cafe POS (`/counter`)**: Counter operators process split UPI and card payments alongside food and beverage tabs without leaving the main terminal.\n- **Manager oversight ledger (`panel.adelev8.com/ops/sandbox`)**: Floor supervisors inspect live session headcount, turnstile denial logs, settled payment counts, and shift reconciliation without modifying raw booking tables.\n\nFor teams building similar multi-lane venue ticketing systems in India or abroad, treating QR gate validation as a strict database invariant rather than a stateless cache lookup eliminates almost every dispute at the turnstile.\n\n### Practical gate rollout notes for high-volume parks and museums\n\nHardware-backed entry lanes introduce failure modes that purely digital ticketing apps never encounter:\n\n1. **Relay pulse duration and debounce timing**: Flap and tripod turnstiles expect an exact relay hold duration after an `ENTRY_GRANTED` response so only one guest clears the paddle per admitted count, followed by a clean re-arm before the next guest taps.\n2. **Offline resilience for local scanner tablets**: Keeping PostgreSQL on the venue LAN node paired with async cloud replication lets counter sales and QR gate admission continue uninterrupted even if public fiber drops temporarily.\n3. **Clear denial reason codes for floor attendants**: Showing `EXHAUSTED`, `COOLDOWN`, or `EXPIRED` plainly on the handheld gate console cuts conflict time at busy entrances because operators can cite the exact prior admission count immediately.\n\nThis same database-enforced anti-passback foundation also carries over into heritage site and museum deployments such as **Dwar** for Mysore Palace, where QR ticketing, staff attendance rosters, and tax reconciliation share consistent transactional boundaries.\n\nFor complete deployment details, inspect the [Venue Ticketing, POS and Turnstile Solution](/solutions/venue-ticketing-pos), review [the verified evidence index](/evidence), and read the [Adelev8 Venue OS Case Study](/work/venue-os).",
+  "faqs": [
+    {
+      "question": "How fast does QR anti-passback run at physical turnstiles?",
+      "answer": "In Adelev8 Venue OS, SHA-256 token verification combined with an atomic PostgreSQL row update completes in under 180 ms."
+    },
+    {
+      "question": "Can one QR pass admit multiple guests safely?",
+      "answer": "Yes. The atomic SQL update increments admitted_count up to guest_limit inside one transaction, rejecting any subsequent screenshot or duplicate scan once capacity is reached."
+    },
+    {
+      "question": "How are online bookings and counter POS sales kept consistent?",
+      "answer": "Online bookings, self-service kiosks, and cashier POS counters write to distinct operational tables reconciled against settled Razorpay UPI and card transactions."
+    },
+    {
+      "question": "What hardware works with this ticketing stack?",
+      "answer": "Standard optical 2D QR turnstile readers, tripod/flap turnstile relays, browser-based touch kiosks, and 80mm ESC/POS thermal receipt printers."
+    }
+  ],
+  "citations": [
+    {
+      "title": "PostgreSQL Explicit Locking Documentation",
+      "url": "https://www.postgresql.org/docs/current/explicit-locking.html"
+    },
+    {
+      "title": "Adelev8 Venue OS Case Study",
+      "url": "https://www.prince.sh/work/venue-os"
+    }
+  ]
+}

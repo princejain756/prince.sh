@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-09",
+  "identity": {
+    "name": "Prince Jain",
+    "role": "Full-Stack & AI Systems Engineer",
+    "organization": "Adelev8",
+    "location": "Bengaluru, Karnataka, India",
+    "bioLine": "Prince Jain is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru, India.",
+    "email": "mail@prince.sh",
+    "phone": "+91 80056 34678",
+    "canonicalUrl": "https://www.prince.sh/",
+    "githubHandle": "princejain756",
+    "linkedinUrl": "https://www.linkedin.com/in/princejainai/",
+    "npmUrl": "https://www.npmjs.com/~princejain756",
+    "mediumUrl": "https://medium.com/@prince.sh",
+    "devtoUrl": "https://dev.to/princejain756",
+    "youtubeUrl": "https://www.youtube.com/@princejain756",
+    "xUrl": "https://x.com/princejain756"
+  },
+  "claims": [
+    {
+      "id": "ctxvitals-138940",
+      "title": "ctxvitals 138,940-Token Context Audit",
+      "value": "138,940",
+      "unit": "tokens",
+      "boundary": "Measured on Prince Jain's workstation across 886 installed skills and 14 MCP servers prior to turn 1.",
+      "sourceUrl": "https://github.com/princejain756/ctxvitals",
+      "pillar": "S1"
+    },
+    {
+      "id": "venue-os-qr-180ms",
+      "title": "Adelev8 Venue OS QR Gate Validation",
+      "value": "< 180",
+      "unit": "ms",
+      "boundary": "SHA-256 QR token check plus PostgreSQL atomic row lock on Pass BB-948201 at Bigg Bounce (30,000 sq ft, Bengaluru).",
+      "sourceUrl": "https://www.prince.sh/work/venue-os",
+      "pillar": "S3"
+    },
+    {
+      "id": "venue-os-scale",
+      "title": "Adelev8 Venue OS Observed Volume",
+      "value": "994 peak tickets / 937 gate check-ins / 10,238 txns",
+      "unit": "events",
+      "boundary": "3,526 online bookings and 7,116 counter POS orders tracked separately from 10,238 settled payment transactions; never add them together.",
+      "sourceUrl": "https://panel.adelev8.com/ops/sandbox",
+      "pillar": "S3"
+    },
+    {
+      "id": "lekha-sync-500ms",
+      "title": "Lekha Multi-Warehouse Stock Sync",
+      "value": "< 500",
+      "unit": "ms",
+      "boundary": "Node.js inventory sync engine locking 1,001 active SKUs across 9 warehouses (My Toy Tree deployment).",
+      "sourceUrl": "https://lekha.adelev8.com",
+      "pillar": "S4"
+    },
+    {
+      "id": "erpnext-four-stacks",
+      "title": "Four ERPNext & Frappe Deployments",
+      "value": "4",
+      "unit": "stacks",
+      "boundary": "Production deployments across Meghdoot Textiles, Maninfini Trends, MyToyTree (v16 + MariaDB + POS + mail), and Saroj Jain CRM.",
+      "sourceUrl": "https://erp.mytoytree.com",
+      "pillar": "S4"
+    },
+    {
+      "id": "dwar-mysore-palace",
+      "title": "Dwar Mysore Palace Ticketing & Ledger",
+      "value": "Next.js 16 + Drizzle + PostgreSQL",
+      "unit": "stack",
+      "boundary": "Online/counter ticketing, QR gate anti-passback, HR attendance/payroll/rosters, OCR invoice scan, and GST reconciliation.",
+      "sourceUrl": "https://planmysore.prince.sh",
+      "pillar": "S4"
+    },
+    {
+      "id": "reachline-kafka-11ms",
+      "title": "REACHLINE Configure 2026 Kafka Telemetry",
+      "value": "214,976 msgs, 11ms p50 / 18ms p95",
+      "unit": "benchmark",
+      "boundary": "4th Place Overall at Configure 2026 (Zeliot Condense x Bosch MPS); 5/10 Dockerized connectors, 6 Kafka topics, 411/411 Kenworth T660 CAN windows with 0 mismatches and 0 duplicates on pod restarts.",
+      "sourceUrl": "https://www.prince.sh/work/reachline",
+      "pillar": "S5"
+    },
+    {
+      "id": "litellm-pr-50657",
+      "title": "BerriAI/litellm Early Stream Reset Fix",
+      "value": "PR #50657",
+      "unit": "merged PR",
+      "boundary": "Passed HTTP response handle through Bedrock Invoke iterator so early stream closure resets the aiohttp connection.",
+      "sourceUrl": "https://github.com/BerriAI/litellm/pull/50657",
+      "pillar": "S2"
+    },
+    {
+      "id": "ai-gateway-17-providers",
+      "title": "Self-Hosted 17-Provider AI Gateway & Fleet",
+      "value": "17 providers / 5 Linux VPS nodes",
+      "unit": "infrastructure",
+      "boundary": "Self-hosted OpenAI-compatible routing with SQLite prompt cache, 60s circuit breakers, Phoenix OTLP tracing, Kokoro TTS, Qdrant, Meilisearch, and Crawl4AI.",
+      "sourceUrl": "https://www.prince.sh/solutions/self-hosted-ai-gateway",
+      "pillar": "S2"
+    },
+    {
+      "id": "oss-merged-prs",
+      "title": "Upstream Open-Source Contributions",
+      "value": "48+ merged PRs across 21+ repos",
+      "unit": "contributions",
+      "boundary": "Includes BerriAI/litellm, Arize-ai/phoenix (7), apache/datafusion, apache/arrow-rs, lancedb, servo/rust-url, tokio-rs/bytes, seanmonstar/reqwest, oxc-project/oxc, petgraph, sqlalchemy, onsi/ginkgo.",
+      "sourceUrl": "https://www.prince.sh/work/open-source",
+      "pillar": "S8"
+    },
+    {
+      "id": "npm-17-packages",
+      "title": "Published Open-Source Developer CLIs",
+      "value": "17 packages (3,812 downloads / 30d)",
+      "unit": "npm",
+      "boundary": "Zero-dependency diagnostic and MCP/agent safety CLIs including ctxvitals, compactsim, loopbrake, canimcp, mcp-bouncer, mcp-tax, agent-trials, ruleherd, slopsieve.",
+      "sourceUrl": "https://www.npmjs.com/~princejain756",
+      "pillar": "S1"
+    },
+    {
+      "id": "quantiti-finbert-760ms",
+      "title": "Quantiti FinBERT ONNX Sentiment Engine",
+      "value": "7.60",
+      "unit": "ms",
+      "boundary": "Self-hosted ONNX headline sentiment inference inside Quantiti paper/brokerage pipeline; never assert live trading returns.",
+      "sourceUrl": "https://quantiti.prince.sh",
+      "pillar": "S8"
+    }
+  ]
+}

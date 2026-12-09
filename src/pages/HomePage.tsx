@@ -1221,6 +1221,34 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <p>Prince Jain · Bengaluru, India</p>
           <div className="flex flex-wrap gap-5">
             <a
+              href="/about"
+              onClick={(e) => handleRoute(e, "/about")}
+              className="underline decoration-line underline-offset-4 hover:text-ink"
+            >
+              About
+            </a>
+            <a
+              href="/solutions"
+              onClick={(e) => handleRoute(e, "/solutions")}
+              className="underline decoration-line underline-offset-4 hover:text-ink"
+            >
+              Solutions
+            </a>
+            <a
+              href="/evidence"
+              onClick={(e) => handleRoute(e, "/evidence")}
+              className="underline decoration-line underline-offset-4 hover:text-ink"
+            >
+              Evidence
+            </a>
+            <a
+              href="/insights"
+              onClick={(e) => handleRoute(e, "/insights")}
+              className="underline decoration-line underline-offset-4 hover:text-ink"
+            >
+              Insights
+            </a>
+            <a
               href={SITE_META.dossierUrl}
               target="_blank"
               rel="noopener noreferrer"

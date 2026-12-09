@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "slug": "reachline-214976-kafka-benchmark",
+  "title": "The 214,976-Message REACHLINE Kafka Benchmark at 11 ms p50",
+  "seoTitle": "214,976-Message Kafka Telemetry at 11 ms p50 (REACHLINE) | Prince Jain",
+  "description": "How REACHLINE placed 4th overall at Configure 2026 (Bosch x Zeliot) processing 214,976 Kafka messages and 411 CAN windows with zero restart duplicates.",
+  "primaryKeyword": "Kafka telemetry pipeline consultant",
+  "pillar": "S5",
+  "targetSolution": "/solutions/kafka-telemetry-pipelines",
+  "targetWork": "/work/reachline",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "readingMinutes": 7,
+  "status": "published",
+  "tldr": "REACHLINE placed 4th overall at Configure 2026 (Zeliot Condense x Bosch MPS) by consuming 214,976 Kafka messages across 6 topics and 5 Dockerized connectors at 11 ms p50 and 18 ms p95 latency, matching 411/411 Kenworth T660 CAN windows with zero mismatches and zero duplicates across Kubernetes pod restarts.",
+  "table": {
+    "caption": "Verified REACHLINE telemetry benchmark (Configure 2026, Nov 2026)",
+    "headers": [
+      "Benchmark Metric",
+      "Measured Result",
+      "Cluster Topology / Boundary",
+      "Verification"
+    ],
+    "rows": [
+      [
+        "Total Kafka Messages",
+        "214,976 messages",
+        "5/10 Dockerized Condense connectors across 6 topics",
+        "/work/reachline"
+      ],
+      [
+        "C1 to C3 Latency",
+        "11 ms p50 / 18 ms p95",
+        "Topic partition=3, replication factor=2",
+        "/work/reachline"
+      ],
+      [
+        "C1 to C5 Latency",
+        "13 ms p50 / 21 ms p95",
+        "End-to-end multi-hop connector delivery",
+        "/work/reachline"
+      ],
+      [
+        "CAN Window Fidelity",
+        "411 / 411 windows (0 mismatches)",
+        "CSU Kenworth T660 CAN dataset; 0 pod-restart duplicates",
+        "condense.io/configure-2026"
+      ]
+    ]
+  },
+  "bodyMarkdown": "## Measuring real Kafka pipeline latency instead of synthetic pings\n\nMany streaming architecture posts highlight throughput figures recorded on single-node localhost producers configured with `acks=0`. In fleet telematics, rail diagnostics, and physical operations dispatch, real complexity begins when raw CAN bus frames fan out across partitioned Kafka topics, survive broker replication, recover from Kubernetes pod restarts without duplicating alerts, and stay fast enough for live operator consoles.\n\nFor **REACHLINE** (built with Team Adelev8 Labs, earning **4th Place Overall** and Project Spotlight at Configure 2026 hosted by Zeliot Condense and Bosch MPS), we benchmarked the full multi-connector telemetry pipeline under sustained replay using **411 real Kenworth T660 CAN telemetry windows**.\n\n## Topology and latency boundaries\n\nRather than running an empty echo loop, the benchmark cluster operated **5 out of 10 Dockerized Condense connectors** across **6 Kafka topics** configured with **3 partitions** and **replication factor 2**:\n\n- **Volume**: **214,976 Kafka messages** processed end-to-end across active stages.\n- **Stage `C1 -> C3`**: **11 ms p50** and **18 ms p95** latency.\n- **Stage `C1 -> C5`**: **13 ms p50** and **21 ms p95** end-to-end across five connector hops.\n- **Correctness**: **411 out of 411 CAN windows** matched reference expectations with **0 mismatches** and **0 duplicate downstream emissions** when Kubernetes consumer pods restarted mid-stream.\n\n```text\n[CAN Frame Producer] -> Kafka Topic (3 partitions, RF=2)\n  -> C1 Ingestion Connector (11ms p50 to C3 / 13ms p50 to C5)\n  -> Idempotent State Store (deterministic window key)\n  -> Dispatch & Alert Stream (0 duplicates on K8s pod restart)\n```\n\n## How consumer restarts create phantom alerts\n\nDuring a Kubernetes deployment or node preemption, an active Kafka consumer frequently finishes processing part of a polled micro-batch before flushing its periodic offset commit. Once the consumer group rebalances, a newly scheduled pod receives that same un-committed range of offsets again.\n\nWithout idempotent state guards, every fleet anomaly detection window in that replay batch triggers duplicate webhook dispatches, skewed vehicle mileage totals, and noisy operator dashboards.\n\n### Eliminating pod-restart duplicates cleanly\n\nREACHLINE removed duplicate dispatch events by keying every state transition on a deterministic composite identity: `(vehicle_id, window_start_ms, event_type)`. Downstream state updates write the computed telemetry window and watermark atomically via an idempotent constraint before consumer offsets advance. Even when a pod is killed abruptly during heavy replay, reprocessed CAN frames converge to identical state.\n\n```sql\n-- Idempotent sink upsert prevents duplicate telemetry windows after Kafka rebalance\nINSERT INTO can_window_aggregates (vehicle_id, window_start_ms, event_type, payload, recorded_at)\nVALUES ($1, $2, $3, $4, NOW())\nON CONFLICT (vehicle_id, window_start_ms, event_type)\nDO NOTHING;\n```\n\n## Connecting upstream DataFusion, Arrow, and Rust work\n\nDownstream analytical aggregations on streaming telemetry share the exact same correctness constraints as real-time ingestion. Upstream Rust engineering work across **apache/datafusion (#26551)** on window aggregation filter safety, **apache/arrow-rs (#11845)** on record-batch interleaving checks, and **tokio-rs/bytes** on buffer safety directly reinforces how we architect low-overhead analytical queries behind Kafka topics.\n\nIn production deployments, keeping ingestion topics clean (strict schemas, explicit partitioning keys, dead-letter isolation for malformed hardware packets) matters far more than over-tuning microsecond broker flags. Once partition affinity matches entity IDs (`vehicle_id` or `sensor_id`), state updates remain strictly ordered per asset without cross-partition locking.\n\n### Separating raw ingress from downstream alerting rules\n\nA practical mistake in telematics engineering is coupling raw CAN signal decoding directly to notification webhooks inside one monolithic consumer loop. When downstream SMTP, push, or webhook destinations slow down temporarily, consumer poll intervals slip and trigger unnecessary Kafka group rebalances across healthy partitions.\n\nSeparating the pipeline into compact, well-scoped stages keeps the critical path deterministic:\n\n1. **Decode and normalize into strict schema topics (`C1 -> C3`)**: Validate binary CAN frames once, assign canonical millisecond window boundaries, and emit typed events partitioned by asset ID at `11 ms p50` / `18 ms p95`.\n2. **Stateful window aggregation and idempotent commits (`C3 -> C5`)**: Compute threshold anomalies and driving state transitions with `ON CONFLICT DO NOTHING` atomic writes (`13 ms p50` / `21 ms p95`).\n3. **Outbox dispatch and operator UI feeds**: Push alerts and map updates from durable committed windows so consumer pod restarts never replay stale pages or corrupt shift diagnostics.\n\nTogether with disciplined health checks across all 6 topics and 5 active Condense connectors, this separation lets operations teams observe real hardware streams confidently during both Configure 2026 benchmarks and continuous fleet workloads. Measuring real p50 and p95 latencies across chained connectors while injecting forced pod restarts gives teams concrete operational proof before connecting live vehicles or industrial field telemetry into customer dispatch screens. Whether indexing vehicle diagnostics or industrial IoT streams, bounded partition keys keep recovery behavior deterministic under sustained production replay traffic, giving engineering teams auditability across multi-region consumer clusters without brittle lock coordinators.\n\n## Operational verification checklist\n\n1. **Replay real telemetry captures**: Always benchmark against captured multi-signal frames such as the CSU Kenworth T660 CAN dataset rather than uniform dummy JSON blobs.\n2. **Kill consumer pods mid-replay**: Verify downstream stores remain duplicate-free across consumer group rebalances.\n3. **Track tail latency alongside p50**: Measure `p95` across all downstream stages (`C1 -> C3` and `C1 -> C5`) under realistic replication factor (`RF=2`).\n\nRead the complete [REACHLINE Case Study](/work/reachline), inspect our [Evidence Registry](/evidence), or explore [Kafka Telemetry Pipeline Engineering](/solutions/kafka-telemetry-pipelines).",
+  "faqs": [
+    {
+      "question": "What latency did REACHLINE achieve on Kafka telemetry?",
+      "answer": "Across 214,976 messages on 6 Kafka topics (3 partitions, RF=2), REACHLINE measured 11 ms p50 / 18 ms p95 on C1->C3 and 13 ms p50 / 21 ms p95 on C1->C5."
+    },
+    {
+      "question": "How were zero duplicates verified during Kubernetes restarts?",
+      "answer": "Consumer pods were restarted mid-stream while replaying 411 Kenworth T660 CAN telemetry windows; deterministic idempotency keys ensured 411/411 windows matched with zero duplicate rows."
+    },
+    {
+      "question": "Can this architecture adapt to fleet IoT or financial event streams?",
+      "answer": "Yes. The same partitioned topic layout, idempotent sink design, and OpenTelemetry tracing apply directly to logistics, energy, and real-time operational event streams."
+    },
+    {
+      "question": "Where is REACHLINE publicly documented?",
+      "answer": "On the Zeliot Condense x Bosch MPS Configure 2026 showcase (condense.io/configure-2026) and at prince.sh/work/reachline."
+    }
+  ],
+  "citations": [
+    {
+      "title": "Zeliot Condense Configure 2026 Showcase",
+      "url": "https://www.condense.io/configure-2026"
+    },
+    {
+      "title": "REACHLINE Case Study on prince.sh",
+      "url": "https://www.prince.sh/work/reachline"
+    }
+  ]
+}

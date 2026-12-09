@@ -58,10 +58,7 @@ interface RevealProps {
  */
 export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState<boolean>(() => {
-    if (typeof window === "undefined") return true;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  });
+  const [visible, setVisible] = useState<boolean>(true);
 
   useEffect(() => {
     if (visible) return;

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "slug": "ctxvitals-138940-token-context-audit",
+  "title": "The 138,940-Token Context Audit: Measuring MCP and Skill Bloat",
+  "seoTitle": "The 138,940-Token MCP Context Audit | Prince Jain",
+  "description": "How npx ctxvitals measured 138,940 hidden pre-turn tokens across 886 skills and 14 MCP servers, and how teams cut tool schema bloat.",
+  "primaryKeyword": "MCP context bloat audit",
+  "pillar": "S1",
+  "targetSolution": "/solutions/mcp-reliability-audit",
+  "targetWork": "/work/open-source",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "readingMinutes": 8,
+  "status": "published",
+  "tldr": "An audit of a real coding agent environment using npx ctxvitals measured 138,940 tokens consumed across 886 installed skills and 14 MCP servers before the user prompt was read. Trimming oversized output schemas, removing duplicate tools, and lazy-loading cold servers cuts pre-turn latency and context rent dramatically.",
+  "table": {
+    "caption": "Measured pre-turn context audit metrics from ctxvitals workstation run",
+    "headers": [
+      "Component",
+      "Observed Count",
+      "Impact",
+      "Verification Method"
+    ],
+    "rows": [
+      [
+        "Installed Skills & Rules",
+        "886 entries",
+        "Loaded into system context",
+        "npx ctxvitals local scan"
+      ],
+      [
+        "Connected MCP Servers",
+        "14 servers",
+        "Tool JSON schemas serialized per turn",
+        "MCP stdio & HTTP manifest inspection"
+      ],
+      [
+        "Measured Pre-Turn Overhead",
+        "138,940 tokens",
+        "Grade F context budget score",
+        "Deterministic tokenizer count prior to Turn 1"
+      ]
+    ]
+  },
+  "bodyMarkdown": "## Why coding agents slow down before the first user token\n\nMost engineering teams blame model reasoning speed or temperature settings when a coding assistant starts ignoring constraints or repeating failed tool calls after ten turns. In practice, the failure frequently happens on turn zero, before the agent reads a single line of repository source code. Every connected Model Context Protocol (MCP) server, skill manifest, system prompt overlay, and workspace rule file injects structured metadata into the prompt window before the model reads the user request.\n\nWhen I ran `npx ctxvitals` against my own multi-IDE engineering workstation, the scan recorded **138,940 tokens** across **886 skills** and **14 MCP servers** before the model read one word of a task. On a 200,000-token context window, nearly 70% of working memory is already occupied before the assistant opens a file, runs a test suite, or writes a diff.\n\n## What `ctxvitals` measures across MCP stacks\n\nA reliable context audit needs repeatable measurements rather than rough character-count guesses. `ctxvitals` walks the exact discovery roots read by local coding agents, parses every registered MCP tool JSON schema, detects duplicate skills across editor symlinks, flags instruction hygiene risks (such as overly broad shell permissions or accidentally exposed token patterns), and computes an A through F budget grade.\n\n```bash\n# Run a deterministic pre-turn token and hygiene audit on any workstation\nnpx ctxvitals --json > audit.json\n\n# Validate MCP tool schema compatibility across OpenAI, Claude, Codex, and Gemini\nnpx canimcp --config ./mcp.json\n\n# Replay transcripts to measure Context Rent across multi-turn sessions\nnpx compactsim --dir ~/.claude/projects\n```\n\n### Three places hidden MCP tokens hide\n\n1. **Nested JSON Schema combinators and prose descriptions**: Many third-party MCP servers ship 400-word tool descriptions and deeply nested `anyOf` or `$defs` trees inside `inputSchema` and `outputSchema`. Even when an agent uses only two tools from a server during a coding session, every exposed tool schema pays token rent on every API turn.\n2. **Duplicate skill directories across editors**: Developers running Claude Code, Codex, Cursor, and Gemini side by side often copy rather than symlink skill folders. Without symlink deduplication, identical markdown guides load multiple times under slightly different discovery paths.\n3. **Always-on cold servers**: Attaching 10 or more eager MCP servers for occasional tasks forces the model to arbitrate between dozens of similarly named functions (`search`, `list`, `query`, `get_item`), raising tool-selection error rates and token spend simultaneously.\n\n## Separating eager tools from lazy schemas\n\nDuring production engineering sprints, I split MCP servers into two distinct tiers. The eager tier holds only the small set of primitives needed on almost every turn: file inspection, targeted search, shell execution, and semantic memory lookup. Everything else, including cloud dashboards, design systems, browser automation, and CRM connectors, sits behind lazy loading or compact CLI adapters.\n\nBefore shipping an internal MCP server or publishing a skill pack across our engineering team, we verify schema serialization with `canimcp`. Several provider SDKs reject or silently rewrite nested `oneOf` blocks, `additionalProperties` combinations, or missing top-level `type: \"object\"` declarations. Catching those schema defects statically avoids silent runtime retries that burn additional turns.\n\n## How Context Rent compounds across a 20-turn session\n\nPre-turn bloat is not a one-time fee. Each turn in a coding loop resends the active system prompt plus accumulated tool outputs. In `compactsim`, we measure **Context Rent** as `payload_tokens * turns_carried` across recorded agent transcripts. Removing 60,000 unnecessary schema tokens across a 20-turn debugging run eliminates 1.2 million billed input tokens on a single task.\n\nJust as importantly, lower Context Rent pushes back lossy session compaction. When a coding session crosses its compaction boundary at turn 18 instead of turn 6, the agent retains exact file paths, stack traces, and architectural decisions without hallucinating APIs it already inspected earlier in the run. We pair `compactsim` with `loopbrake` (`npx loopbrake`) to catch repeated identical tool calls when a schema ambiguity causes an agent to stall on the same failing parameter signature.\n\n## Benchmarking model routing and tool cost before production\n\nOnce pre-turn context bloat is under control, teams still need concrete telemetry on how schema changes affect real prompts. Two companion CLIs in the same zero-dependency diagnostic suite, `mcp-tax` and `agent-trials`, inspect per-server prompt byte distribution and evaluate agent completion reliability across controlled repo tasks. These diagnostics run offline in local CI without uploading proprietary code to external SaaS telemetry dashboards.\n\n```json\n{\n  \"auditSummary\": {\n    \"skillsScanned\": 886,\n    \"mcpServersScanned\": 14,\n    \"preTurnTokens\": 138940,\n    \"recommendedEagerToolCap\": 15,\n    \"ciChecks\": [\"npx ctxvitals\", \"npx canimcp\", \"npx loopbrake\"]\n  }\n}\n```\n\n## Concrete remediation steps for production teams\n\n- **Split eager vs lazy MCP tools**: Keep high-frequency core tools eager (`<= 15` active tools per profile) and defer specialized connectors behind on-demand loaders or focused shell commands.\n- **Normalize tool schemas with `canimcp`**: Strip unsupported JSON Schema keywords and collapse verbose enum prose so schemas parse cleanly across Claude, OpenAI, and Gemini tool callers.\n- **Deduplicate shared skills with symlinks**: Point multiple coding editors at one canonical skill directory instead of cloning markdown instructions per tool.\n- **Gate repo changes in CI**: Run `npx ctxvitals`, `npx canimcp`, and `npx loopbrake` checks whenever engineers add a new MCP server or instruction file to shared dotfiles.\n- **Review [the MCP reliability audit service](/solutions/mcp-reliability-audit), inspect [our verified engineering evidence](/evidence), and browse [open-source tooling records](/work/open-source)** for full implementation patterns, maintainer PRs, and CLI source repositories.",
+  "faqs": [
+    {
+      "question": "How many tokens do typical MCP servers add before turn one?",
+      "answer": "Depending on tool count and schema verbosity, 10 to 15 connected MCP servers routinely consume 40,000 to 140,000 tokens before user input; our workstation scan measured 138,940 tokens across 886 skills and 14 servers."
+    },
+    {
+      "question": "How can I measure my own MCP and skill token cost?",
+      "answer": "Run npx ctxvitals in your project or home directory to inventory MCP server schemas, duplicate rules, and total pre-turn token footprint."
+    },
+    {
+      "question": "Does cutting MCP schema text hurt tool accuracy?",
+      "answer": "No. Replacing rambling prose with concise parameter types and crisp one-line descriptions consistently improves tool selection accuracy across clients."
+    },
+    {
+      "question": "What is Context Rent in coding agents?",
+      "answer": "Context Rent is payload tokens multiplied by turns carried; inflated turn-zero prompts compound across every subsequent tool call until lossy compaction drops critical context."
+    }
+  ],
+  "citations": [
+    {
+      "title": "ctxvitals GitHub Repository",
+      "url": "https://github.com/princejain756/ctxvitals"
+    },
+    {
+      "title": "Model Context Protocol Specification",
+      "url": "https://modelcontextprotocol.io/specification/latest"
+    }
+  ]
+}

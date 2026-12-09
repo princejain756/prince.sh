@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "topics": [
+    {
+      "id": "T001",
+      "priority": "P0",
+      "pillar": "S1",
+      "slug": "ctxvitals-138940-token-context-audit",
+      "title": "The 138,940-Token Context Audit: Measuring MCP and Skill Bloat",
+      "query": "MCP context bloat audit",
+      "factIds": [
+        "ctxvitals-138940",
+        "npm-17-packages"
+      ],
+      "targetSolution": "/solutions/mcp-reliability-audit",
+      "status": "published"
+    },
+    {
+      "id": "T002",
+      "priority": "P0",
+      "pillar": "S3",
+      "slug": "qr-gate-180ms-anti-passback",
+      "title": "QR Anti-Passback Under 180 ms: Venue Gate Locking at Bigg Bounce",
+      "query": "anti passback QR ticketing system",
+      "factIds": [
+        "venue-os-qr-180ms",
+        "venue-os-scale"
+      ],
+      "targetSolution": "/solutions/venue-ticketing-pos",
+      "status": "published"
+    },
+    {
+      "id": "T003",
+      "priority": "P0",
+      "pillar": "S4",
+      "slug": "lekha-nine-warehouse-sync-500ms",
+      "title": "How Lekha Syncs 1,001 SKUs Across Nine Warehouses Under 500 ms",
+      "query": "ERPNext multi warehouse inventory sync",
+      "factIds": [
+        "lekha-sync-500ms",
+        "erpnext-four-stacks"
+      ],
+      "targetSolution": "/solutions/erpnext-retail-inventory",
+      "status": "published"
+    },
+    {
+      "id": "T004",
+      "priority": "P0",
+      "pillar": "S2",
+      "slug": "litellm-50657-bedrock-stream-reset",
+      "title": "Why an Aborted Bedrock Stream Kept Its Connection Open (LiteLLM PR #50657)",
+      "query": "LiteLLM multi provider fallback setup",
+      "factIds": [
+        "litellm-pr-50657",
+        "ai-gateway-17-providers"
+      ],
+      "targetSolution": "/solutions/self-hosted-ai-gateway",
+      "status": "published"
+    },
+    {
+      "id": "T005",
+      "priority": "P0",
+      "pillar": "S5",
+      "slug": "reachline-214976-kafka-benchmark",
+      "title": "The 214,976-Message REACHLINE Kafka Benchmark at 11 ms p50",
+      "query": "Kafka telemetry pipeline consultant",
+      "factIds": [
+        "reachline-kafka-11ms"
+      ],
+      "targetSolution": "/solutions/kafka-telemetry-pipelines",
+      "status": "published"
+    },
+    {
+      "id": "T006",
+      "priority": "P1",
+      "pillar": "S1",
+      "slug": "canimcp-client-schema-quirks",
+      "title": "Auditing MCP Tool Schemas Across Client Quirks With canimcp",
+      "query": "MCP tool schema compatibility audit",
+      "factIds": [
+        "npm-17-packages",
+        "ctxvitals-138940"
+      ],
+      "targetSolution": "/solutions/mcp-reliability-audit",
+      "status": "planned"
+    },
+    {
+      "id": "T007",
+      "priority": "P1",
+      "pillar": "S1",
+      "slug": "loopbrake-repeated-tool-errors",
+      "title": "Stopping Infinite Tool Loops in Coding Agents With loopbrake",
+      "query": "AI agent loop debugging service",
+      "factIds": [
+        "npm-17-packages"
+      ],
+      "targetSolution": "/solutions/mcp-reliability-audit",
+      "status": "planned"
+    },
+    {
+      "id": "T008",
+      "priority": "P1",
+      "pillar": "S2",
+      "slug": "17-provider-ai-gateway-failover",
+      "title": "Routing Across 17 LLM Providers With Circuit Breakers and SQLite Cache",
+      "query": "self hosted AI gateway setup service",
+      "factIds": [
+        "ai-gateway-17-providers",
+        "litellm-pr-50657"
+      ],
+      "targetSolution": "/solutions/self-hosted-ai-gateway",
+      "status": "planned"
+    },
+    {
+      "id": "T009",
+      "priority": "P1",
+      "pillar": "S2",
+      "slug": "phoenix-17746-span-order-limit",
+      "title": "Fixing Evaluator Span Ordering in Arize Phoenix OpenTelemetry Traces",
+      "query": "AI gateway observability OpenTelemetry",
+      "factIds": [
+        "oss-merged-prs",
+        "ai-gateway-17-providers"
+      ],
+      "targetSolution": "/solutions/self-hosted-ai-gateway",
+      "status": "planned"
+    },
+    {
+      "id": "T010",
+      "priority": "P1",
+      "pillar": "S3",
+      "slug": "esc-pos-gst-receipt-idempotency",
+      "title": "ESC/POS Thermal Printing and Idempotent Counter Orders in Venue POS",
+      "query": "kiosk POS system for entertainment venue",
+      "factIds": [
+        "venue-os-scale",
+        "venue-os-qr-180ms"
+      ],
+      "targetSolution": "/solutions/venue-ticketing-pos",
+      "status": "planned"
+    },
+    {
+      "id": "T011",
+      "priority": "P1",
+      "pillar": "S3",
+      "slug": "booking-pos-gate-ledger-reconciliation",
+      "title": "Separating Bookings, Counter POS Orders, and Payment Transactions in Venue Ledgers",
+      "query": "venue ticketing POS software India",
+      "factIds": [
+        "venue-os-scale"
+      ],
+      "targetSolution": "/solutions/venue-ticketing-pos",
+      "status": "planned"
+    },
+    {
+      "id": "T012",
+      "priority": "P1",
+      "pillar": "S4",
+      "slug": "dwar-drizzle-gst-booking-ledger",
+      "title": "Building Dwar for Mysore Palace: Ticketing, Payroll, and GST Ledger in Next.js 16",
+      "query": "ERPNext GST POS integration India",
+      "factIds": [
+        "dwar-mysore-palace"
+      ],
+      "targetSolution": "/solutions/erpnext-retail-inventory",
+      "status": "planned"
+    },
+    {
+      "id": "T013",
+      "priority": "P1",
+      "pillar": "S4",
+      "slug": "lekha-erpnext-v16-decision-framework",
+      "title": "When to Use ERPNext v16 vs a Bespoke Node.js Stock Sync Engine",
+      "query": "ERPNext v16 deployment consultant India",
+      "factIds": [
+        "erpnext-four-stacks",
+        "lekha-sync-500ms"
+      ],
+      "targetSolution": "/solutions/erpnext-retail-inventory",
+      "status": "planned"
+    },
+    {
+      "id": "T014",
+      "priority": "P1",
+      "pillar": "S5",
+      "slug": "six-topic-kafka-zero-duplicate-restart",
+      "title": "Zero Duplicates Across Kubernetes Pod Restarts on Six Kafka Topics",
+      "query": "real time vehicle telemetry pipeline development",
+      "factIds": [
+        "reachline-kafka-11ms"
+      ],
+      "targetSolution": "/solutions/kafka-telemetry-pipelines",
+      "status": "planned"
+    },
+    {
+      "id": "T015",
+      "priority": "P1",
+      "pillar": "S6",
+      "slug": "qdrant-meilisearch-hybrid-retrieval",
+      "title": "Hybrid Search With Qdrant Vectors and Meilisearch BM25 on Self-Hosted VPS",
+      "query": "self hosted RAG with Qdrant and Meilisearch",
+      "factIds": [
+        "ai-gateway-17-providers"
+      ],
+      "targetSolution": "/solutions/production-rag-voice-copilots",
+      "status": "planned"
+    },
+    {
+      "id": "T016",
+      "priority": "P1",
+      "pillar": "S6",
+      "slug": "dockpilot-409-erp-stock-lock",
+      "title": "Preventing Stale Voice AI Writes in Live ERPNext With 409 Conflict Locks",
+      "query": "production RAG voice ERP copilot development",
+      "factIds": [
+        "erpnext-four-stacks",
+        "dwar-mysore-palace"
+      ],
+      "targetSolution": "/solutions/production-rag-voice-copilots",
+      "status": "planned"
+    },
+    {
+      "id": "T017",
+      "priority": "P1",
+      "pillar": "S7",
+      "slug": "razorpay-webhook-reconciliation-rules",
+      "title": "Paise-Exact Razorpay UPI Webhook Reconciliation Under Concurrent Retries",
+      "query": "Razorpay webhook reconciliation service",
+      "factIds": [
+        "venue-os-scale"
+      ],
+      "targetSolution": "/solutions/atomic-booking-razorpay",
+      "status": "planned"
+    },
+    {
+      "id": "T018",
+      "priority": "P1",
+      "pillar": "S7",
+      "slug": "redis-slot-holds-expiry-window",
+      "title": "Atomic Slot Holds in Redis Without Overselling Venue Capacity",
+      "query": "Redis slot locking implementation",
+      "factIds": [
+        "venue-os-scale",
+        "venue-os-qr-180ms"
+      ],
+      "targetSolution": "/solutions/atomic-booking-razorpay",
+      "status": "planned"
+    },
+    {
+      "id": "T019",
+      "priority": "P1",
+      "pillar": "S8",
+      "slug": "rust-url-1161-backslash-port",
+      "title": "Rejecting Backslashes in Non-Special URL Ports (servo/rust-url PR #1161)",
+      "query": "hire fractional AI systems engineer",
+      "factIds": [
+        "oss-merged-prs"
+      ],
+      "targetSolution": "/solutions/fractional-ai-systems-engineer",
+      "status": "planned"
+    },
+    {
+      "id": "T020",
+      "priority": "P1",
+      "pillar": "S8",
+      "slug": "upstream-fixes-production-decisions",
+      "title": "How 48 Merged Upstream Fixes Shape Production Reliability Engineering",
+      "query": "AI Systems Engineer Bengaluru",
+      "factIds": [
+        "oss-merged-prs"
+      ],
+      "targetSolution": "/solutions/fractional-ai-systems-engineer",
+      "status": "planned"
+    },
+    {
+      "id": "T021",
+      "priority": "P2",
+      "pillar": "S1",
+      "slug": "compactsim-context-compaction-replay",
+      "title": "Measuring Context Rent and Compaction Amnesia With compactsim",
+      "query": "MCP server production readiness audit",
+      "factIds": [
+        "npm-17-packages",
+        "ctxvitals-138940"
+      ],
+      "targetSolution": "/solutions/mcp-reliability-audit",
+      "status": "planned"
+    },
+    {
+      "id": "T022",
+      "priority": "P2",
+      "pillar": "S1",
+      "slug": "mcp-bouncer-stdio-ssrf-allowlists",
+      "title": "Enforcing Stdio Command and SSRF Allowlists Across MCP Servers",
+      "query": "MCP security review service",
+      "factIds": [
+        "npm-17-packages"
+      ],
+      "targetSolution": "/solutions/mcp-reliability-audit",
+      "status": "planned"
+    },
+    {
+      "id": "T023",
+      "priority": "P2",
+      "pillar": "S1",
+      "slug": "repotrap-invisible-unicode-prompt-injection",
+      "title": "Catching Invisible Unicode Prompt Injections in Cloned Repos With repotrap",
+      "query": "MCP server reliability audit",
+      "factIds": [
+        "npm-17-packages"
+      ],
+      "targetSolution": "/solutions/mcp-reliability-audit",
+      "status": "planned"
+    },
+    {
+      "id": "T024",
+      "priority": "P2",
+      "pillar": "S2",
+      "slug": "reqwest-3118-stream-read-timeout",
+      "title": "Starting Per-Frame Read Timeouts in Rust HTTP Streams (reqwest #3118)",
+      "query": "self hosted LLM gateway latency benchmarks",
+      "factIds": [
+        "oss-merged-prs",
+        "ai-gateway-17-providers"
+      ],
+      "targetSolution": "/solutions/self-hosted-ai-gateway",
+      "status": "planned"
+    },
+    {
+      "id": "T025",
+      "priority": "P2",
+      "pillar": "S2",
+      "slug": "opencode-vllm-litellm-modal-routing",
+      "title": "Routing Coding Agents Across Local Proxies and Modal GPUs",
+      "query": "self hosted coding agent gateway",
+      "factIds": [
+        "ai-gateway-17-providers",
+        "litellm-pr-50657"
+      ],
+      "targetSolution": "/solutions/self-hosted-ai-gateway",
+      "status": "planned"
+    },
+    {
+      "id": "T026",
+      "priority": "P2",
+      "pillar": "S3",
+      "slug": "touch-kiosk-turnstile-device-boundary",
+      "title": "Designing Offline-Tolerant Touch Kiosks and Turnstile Gate Boundaries",
+      "query": "QR turnstile integration India",
+      "factIds": [
+        "venue-os-qr-180ms",
+        "venue-os-scale"
+      ],
+      "targetSolution": "/solutions/venue-ticketing-pos",
+      "status": "planned"
+    },
+    {
+      "id": "T027",
+      "priority": "P2",
+      "pillar": "S3",
+      "slug": "994-tickets-937-checkins-capacity",
+      "title": "Handling 994 Peak-Day Tickets and 937 Check-Ins on a Single Venue Instance",
+      "query": "amusement park ticketing software development",
+      "factIds": [
+        "venue-os-scale"
+      ],
+      "targetSolution": "/solutions/venue-ticketing-pos",
+      "status": "planned"
+    },
+    {
+      "id": "T028",
+      "priority": "P2",
+      "pillar": "S4",
+      "slug": "four-frappe-stacks-five-node-fleet",
+      "title": "Operating Four ERPNext v16 and Frappe Stacks on Self-Managed Linux Nodes",
+      "query": "ERPNext custom Frappe app development",
+      "factIds": [
+        "erpnext-four-stacks",
+        "ai-gateway-17-providers"
+      ],
+      "targetSolution": "/solutions/erpnext-retail-inventory",
+      "status": "planned"
+    },
+    {
+      "id": "T029",
+      "priority": "P2",
+      "pillar": "S4",
+      "slug": "erpnext-v15-to-v16-migration-checklist",
+      "title": "ERPNext v15 to v16 Migration Rehearsal Checklist for Multi-Store Operators",
+      "query": "ERPNext v15 to v16 migration service",
+      "factIds": [
+        "erpnext-four-stacks"
+      ],
+      "targetSolution": "/solutions/erpnext-retail-inventory",
+      "status": "planned"
+    },
+    {
+      "id": "T030",
+      "priority": "P2",
+      "pillar": "S5",
+      "slug": "411-can-windows-zero-drift",
+      "title": "Validating 411 Kenworth T660 CAN Telemetry Windows With Zero Drift",
+      "query": "Kafka OpenTelemetry observability setup",
+      "factIds": [
+        "reachline-kafka-11ms"
+      ],
+      "targetSolution": "/solutions/kafka-telemetry-pipelines",
+      "status": "planned"
+    },
+    {
+      "id": "T031",
+      "priority": "P2",
+      "pillar": "S5",
+      "slug": "datafusion-26551-correlated-columns",
+      "title": "Window Aggregation Filter Safety in Apache DataFusion (PR #26551)",
+      "query": "DataFusion streaming analytics consultant",
+      "factIds": [
+        "oss-merged-prs"
+      ],
+      "targetSolution": "/solutions/kafka-telemetry-pipelines",
+      "status": "planned"
+    },
+    {
+      "id": "T032",
+      "priority": "P2",
+      "pillar": "S5",
+      "slug": "arrow-11845-columnless-batch-row-count",
+      "title": "Fixing Columnless RecordBatch Interleaving in Apache Arrow Rust (PR #11845)",
+      "query": "Kafka telemetry pipeline consultant",
+      "factIds": [
+        "oss-merged-prs"
+      ],
+      "targetSolution": "/solutions/kafka-telemetry-pipelines",
+      "status": "planned"
+    },
+    {
+      "id": "T033",
+      "priority": "P2",
+      "pillar": "S6",
+      "slug": "crawl4ai-qdrant-ingestion-contract",
+      "title": "SSRF-Hardened Crawl4AI Web Ingestion Into Qdrant and Meilisearch",
+      "query": "Crawl4AI ingestion pipeline consultant",
+      "factIds": [
+        "ai-gateway-17-providers"
+      ],
+      "targetSolution": "/solutions/production-rag-voice-copilots",
+      "status": "planned"
+    },
+    {
+      "id": "T034",
+      "priority": "P2",
+      "pillar": "S6",
+      "slug": "kokoro-tts-private-gateway-voice-qa",
+      "title": "Serving Low-Latency Kokoro TTS Behind an OpenAI-Compatible Private Gateway",
+      "query": "Kokoro TTS self hosted voice agent",
+      "factIds": [
+        "ai-gateway-17-providers"
+      ],
+      "targetSolution": "/solutions/production-rag-voice-copilots",
+      "status": "planned"
+    },
+    {
+      "id": "T035",
+      "priority": "P2",
+      "pillar": "S6",
+      "slug": "lancedb-4584-pagination-cast",
+      "title": "Fixing Pagination Type Casts in LanceDB Vector Queries (PR #4584)",
+      "query": "self hosted RAG with Qdrant and Meilisearch",
+      "factIds": [
+        "oss-merged-prs"
+      ],
+      "targetSolution": "/solutions/production-rag-voice-copilots",
+      "status": "planned"
+    },
+    {
+      "id": "T036",
+      "priority": "P2",
+      "pillar": "S7",
+      "slug": "upi-retry-refund-receipt-state-matrix",
+      "title": "Designing an Idempotent Razorpay UPI State Matrix for Duplicate Webhooks",
+      "query": "atomic slot booking Razorpay UPI integration",
+      "factIds": [
+        "venue-os-scale"
+      ],
+      "targetSolution": "/solutions/atomic-booking-razorpay",
+      "status": "planned"
+    },
+    {
+      "id": "T037",
+      "priority": "P2",
+      "pillar": "S7",
+      "slug": "high-concurrency-booking-engine-india",
+      "title": "Building High-Concurrency Timed Booking Engines Without Commission Leak",
+      "query": "high concurrency booking engine India",
+      "factIds": [
+        "venue-os-scale",
+        "venue-os-qr-180ms"
+      ],
+      "targetSolution": "/solutions/atomic-booking-razorpay",
+      "status": "planned"
+    },
+    {
+      "id": "T038",
+      "priority": "P2",
+      "pillar": "S8",
+      "slug": "quantiti-finbert-onnx-760ms",
+      "title": "Running FinBERT ONNX Sentiment Inference at 7.60 ms Latency",
+      "query": "FinBERT ONNX low latency inference",
+      "factIds": [
+        "quantiti-finbert-760ms"
+      ],
+      "targetSolution": "/solutions/fractional-ai-systems-engineer",
+      "status": "planned"
+    },
+    {
+      "id": "T039",
+      "priority": "P2",
+      "pillar": "S8",
+      "slug": "agent-trials-coding-cli-benchmark",
+      "title": "Benchmarking Coding Agent CLIs in Sandboxed Worktrees With agent-trials",
+      "query": "MCP consultant for hire",
+      "factIds": [
+        "npm-17-packages"
+      ],
+      "targetSolution": "/solutions/fractional-ai-systems-engineer",
+      "status": "planned"
+    },
+    {
+      "id": "T040",
+      "priority": "P2",
+      "pillar": "S8",
+      "slug": "petgraph-1066-reversed-edge-accessors",
+      "title": "Reversed Graph Edge Accessor Semantics in Rust petgraph (PR #1066)",
+      "query": "contract AI systems engineer Bengaluru",
+      "factIds": [
+        "oss-merged-prs"
+      ],
+      "targetSolution": "/solutions/fractional-ai-systems-engineer",
+      "status": "planned"
+    }
+  ]
+}

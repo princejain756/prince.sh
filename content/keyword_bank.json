@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "keywords": [
+    {
+      "rank": 1,
+      "priority": "P0",
+      "query": "MCP server reliability audit",
+      "intent": "commercial",
+      "target": "/solutions/mcp-reliability-audit",
+      "proof": "ctxvitals-138940"
+    },
+    {
+      "rank": 2,
+      "priority": "P0",
+      "query": "MCP server production readiness audit",
+      "intent": "commercial",
+      "target": "/solutions/mcp-reliability-audit",
+      "proof": "npm-17-packages"
+    },
+    {
+      "rank": 3,
+      "priority": "P0",
+      "query": "self hosted AI gateway setup service",
+      "intent": "commercial",
+      "target": "/solutions/self-hosted-ai-gateway",
+      "proof": "ai-gateway-17-providers"
+    },
+    {
+      "rank": 4,
+      "priority": "P0",
+      "query": "LiteLLM multi provider fallback setup",
+      "intent": "transactional",
+      "target": "/solutions/self-hosted-ai-gateway",
+      "proof": "litellm-pr-50657"
+    },
+    {
+      "rank": 5,
+      "priority": "P0",
+      "query": "QR ticketing turnstile integration India",
+      "intent": "commercial",
+      "target": "/solutions/venue-ticketing-pos",
+      "proof": "venue-os-qr-180ms"
+    },
+    {
+      "rank": 6,
+      "priority": "P0",
+      "query": "venue ticketing POS software India",
+      "intent": "commercial",
+      "target": "/solutions/venue-ticketing-pos",
+      "proof": "venue-os-scale"
+    },
+    {
+      "rank": 7,
+      "priority": "P0",
+      "query": "ERPNext v16 deployment consultant India",
+      "intent": "commercial",
+      "target": "/solutions/erpnext-retail-inventory",
+      "proof": "erpnext-four-stacks"
+    },
+    {
+      "rank": 8,
+      "priority": "P0",
+      "query": "ERPNext multi warehouse inventory sync",
+      "intent": "commercial",
+      "target": "/solutions/erpnext-retail-inventory",
+      "proof": "lekha-sync-500ms"
+    },
+    {
+      "rank": 9,
+      "priority": "P0",
+      "query": "Kafka telemetry pipeline consultant",
+      "intent": "commercial",
+      "target": "/solutions/kafka-telemetry-pipelines",
+      "proof": "reachline-kafka-11ms"
+    },
+    {
+      "rank": 10,
+      "priority": "P0",
+      "query": "atomic slot booking Razorpay UPI integration",
+      "intent": "commercial",
+      "target": "/solutions/atomic-booking-razorpay",
+      "proof": "venue-os-scale"
+    },
+    {
+      "rank": 11,
+      "priority": "P0",
+      "query": "production RAG voice ERP copilot development",
+      "intent": "commercial",
+      "target": "/solutions/production-rag-voice-copilots",
+      "proof": "ai-gateway-17-providers"
+    },
+    {
+      "rank": 12,
+      "priority": "P0",
+      "query": "hire fractional AI systems engineer",
+      "intent": "hiring",
+      "target": "/solutions/fractional-ai-systems-engineer",
+      "proof": "oss-merged-prs"
+    },
+    {
+      "rank": 13,
+      "priority": "P0",
+      "query": "Prince Jain",
+      "intent": "identity",
+      "target": "/about",
+      "proof": "oss-merged-prs"
+    },
+    {
+      "rank": 14,
+      "priority": "P0",
+      "query": "Prince Jain AI engineer",
+      "intent": "identity",
+      "target": "/about",
+      "proof": "oss-merged-prs"
+    },
+    {
+      "rank": 15,
+      "priority": "P1",
+      "query": "MCP context bloat audit",
+      "intent": "commercial",
+      "target": "/solutions/mcp-reliability-audit",
+      "proof": "ctxvitals-138940"
+    },
+    {
+      "rank": 16,
+      "priority": "P1",
+      "query": "MCP tool schema compatibility audit",
+      "intent": "transactional",
+      "target": "/solutions/mcp-reliability-audit",
+      "proof": "npm-17-packages"
+    },
+    {
+      "rank": 17,
+      "priority": "P1",
+      "query": "AI agent loop debugging service",
+      "intent": "transactional",
+      "target": "/solutions/mcp-reliability-audit",
+      "proof": "npm-17-packages"
+    },
+    {
+      "rank": 18,
+      "priority": "P1",
+      "query": "MCP security review service",
+      "intent": "commercial",
+      "target": "/solutions/mcp-reliability-audit",
+      "proof": "npm-17-packages"
+    },
+    {
+      "rank": 19,
+      "priority": "P1",
+      "query": "self hosted LLM gateway latency benchmarks",
+      "intent": "commercial",
+      "target": "/solutions/self-hosted-ai-gateway",
+      "proof": "ai-gateway-17-providers"
+    },
+    {
+      "rank": 20,
+      "priority": "P1",
+      "query": "AI gateway observability OpenTelemetry",
+      "intent": "commercial",
+      "target": "/solutions/self-hosted-ai-gateway",
+      "proof": "litellm-pr-50657"
+    },
+    {
+      "rank": 21,
+      "priority": "P1",
+      "query": "self hosted coding agent gateway",
+      "intent": "commercial",
+      "target": "/solutions/self-hosted-ai-gateway",
+      "proof": "ai-gateway-17-providers"
+    },
+    {
+      "rank": 22,
+      "priority": "P1",
+      "query": "anti passback QR ticketing system",
+      "intent": "transactional",
+      "target": "/solutions/venue-ticketing-pos",
+      "proof": "venue-os-qr-180ms"
+    },
+    {
+      "rank": 23,
+      "priority": "P1",
+      "query": "kiosk POS system for entertainment venue",
+      "intent": "transactional",
+      "target": "/solutions/venue-ticketing-pos",
+      "proof": "venue-os-scale"
+    },
+    {
+      "rank": 24,
+      "priority": "P1",
+      "query": "amusement park ticketing software development",
+      "intent": "commercial",
+      "target": "/solutions/venue-ticketing-pos",
+      "proof": "venue-os-scale"
+    },
+    {
+      "rank": 25,
+      "priority": "P1",
+      "query": "ERPNext v15 to v16 migration service",
+      "intent": "transactional",
+      "target": "/solutions/erpnext-retail-inventory",
+      "proof": "erpnext-four-stacks"
+    },
+    {
+      "rank": 26,
+      "priority": "P1",
+      "query": "ERPNext GST POS integration India",
+      "intent": "transactional",
+      "target": "/solutions/erpnext-retail-inventory",
+      "proof": "dwar-mysore-palace"
+    },
+    {
+      "rank": 27,
+      "priority": "P1",
+      "query": "ERPNext custom Frappe app development",
+      "intent": "transactional",
+      "target": "/solutions/erpnext-retail-inventory",
+      "proof": "erpnext-four-stacks"
+    },
+    {
+      "rank": 28,
+      "priority": "P1",
+      "query": "real time vehicle telemetry pipeline development",
+      "intent": "commercial",
+      "target": "/solutions/kafka-telemetry-pipelines",
+      "proof": "reachline-kafka-11ms"
+    },
+    {
+      "rank": 29,
+      "priority": "P1",
+      "query": "Kafka OpenTelemetry observability setup",
+      "intent": "transactional",
+      "target": "/solutions/kafka-telemetry-pipelines",
+      "proof": "reachline-kafka-11ms"
+    },
+    {
+      "rank": 30,
+      "priority": "P1",
+      "query": "DataFusion streaming analytics consultant",
+      "intent": "commercial",
+      "target": "/solutions/kafka-telemetry-pipelines",
+      "proof": "oss-merged-prs"
+    },
+    {
+      "rank": 31,
+      "priority": "P1",
+      "query": "self hosted RAG with Qdrant and Meilisearch",
+      "intent": "transactional",
+      "target": "/solutions/production-rag-voice-copilots",
+      "proof": "ai-gateway-17-providers"
+    },
+    {
+      "rank": 32,
+      "priority": "P1",
+      "query": "Crawl4AI ingestion pipeline consultant",
+      "intent": "commercial",
+      "target": "/solutions/production-rag-voice-copilots",
+      "proof": "ai-gateway-17-providers"
+    },
+    {
+      "rank": 33,
+      "priority": "P1",
+      "query": "Kokoro TTS self hosted voice agent",
+      "intent": "transactional",
+      "target": "/solutions/production-rag-voice-copilots",
+      "proof": "ai-gateway-17-providers"
+    },
+    {
+      "rank": 34,
+      "priority": "P1",
+      "query": "Razorpay webhook reconciliation service",
+      "intent": "transactional",
+      "target": "/solutions/atomic-booking-razorpay",
+      "proof": "venue-os-scale"
+    },
+    {
+      "rank": 35,
+      "priority": "P1",
+      "query": "Redis slot locking implementation",
+      "intent": "transactional",
+      "target": "/solutions/atomic-booking-razorpay",
+      "proof": "venue-os-scale"
+    },
+    {
+      "rank": 36,
+      "priority": "P1",
+      "query": "high concurrency booking engine India",
+      "intent": "commercial",
+      "target": "/solutions/atomic-booking-razorpay",
+      "proof": "venue-os-scale"
+    },
+    {
+      "rank": 37,
+      "priority": "P1",
+      "query": "AI Systems Engineer Bengaluru",
+      "intent": "identity",
+      "target": "/about",
+      "proof": "oss-merged-prs"
+    },
+    {
+      "rank": 38,
+      "priority": "P1",
+      "query": "contract AI systems engineer Bengaluru",
+      "intent": "hiring",
+      "target": "/solutions/fractional-ai-systems-engineer",
+      "proof": "oss-merged-prs"
+    },
+    {
+      "rank": 39,
+      "priority": "P1",
+      "query": "MCP consultant for hire",
+      "intent": "hiring",
+      "target": "/solutions/fractional-ai-systems-engineer",
+      "proof": "npm-17-packages"
+    },
+    {
+      "rank": 40,
+      "priority": "P2",
+      "query": "Prince Jain Adelev8",
+      "intent": "identity",
+      "target": "/about",
+      "proof": "venue-os-qr-180ms"
+    },
+    {
+      "rank": 41,
+      "priority": "P2",
+      "query": "Prince Jain GitHub princejain756",
+      "intent": "identity",
+      "target": "/work/open-source",
+      "proof": "oss-merged-prs"
+    },
+    {
+      "rank": 42,
+      "priority": "P2",
+      "query": "Gemini Live voice agent ERP integration",
+      "intent": "transactional",
+      "target": "/solutions/production-rag-voice-copilots",
+      "proof": "dwar-mysore-palace"
+    },
+    {
+      "rank": 43,
+      "priority": "P2",
+      "query": "custom npm CLI developer tooling",
+      "intent": "commercial",
+      "target": "/solutions/mcp-reliability-audit",
+      "proof": "npm-17-packages"
+    },
+    {
+      "rank": 44,
+      "priority": "P2",
+      "query": "private LLM API gateway cost tracking",
+      "intent": "commercial",
+      "target": "/solutions/self-hosted-ai-gateway",
+      "proof": "ai-gateway-17-providers"
+    },
+    {
+      "rank": 45,
+      "priority": "P2",
+      "query": "custom venue management software India",
+      "intent": "commercial",
+      "target": "/solutions/venue-ticketing-pos",
+      "proof": "venue-os-scale"
+    },
+    {
+      "rank": 46,
+      "priority": "P2",
+      "query": "Dwar ticketing GST ledger architecture",
+      "intent": "technical",
+      "target": "/solutions/erpnext-retail-inventory",
+      "proof": "dwar-mysore-palace"
+    },
+    {
+      "rank": 47,
+      "priority": "P2",
+      "query": "FinBERT ONNX low latency inference",
+      "intent": "technical",
+      "target": "/solutions/fractional-ai-systems-engineer",
+      "proof": "quantiti-finbert-760ms"
+    },
+    {
+      "rank": 48,
+      "priority": "P2",
+      "query": "multi-provider LLM routing cost optimization",
+      "intent": "commercial",
+      "target": "/solutions/self-hosted-ai-gateway",
+      "proof": "ai-gateway-17-providers"
+    }
+  ]
+}

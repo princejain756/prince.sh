@@ -1,10 +1,20 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     { "source": "/website(.*)", "destination": "/", "permanent": true },
-    { "source": "/Website(.*)", "destination": "/", "permanent": true }
-  ],
-  "rewrites": [
-    { "source": "/work/:path*", "destination": "/index.html" }
+    { "source": "/Website(.*)", "destination": "/", "permanent": true },
+    { "source": "/insights/index.html", "destination": "/insights", "permanent": true },
+    { "source": "/insights/prince-jain-ai-engineer.html", "destination": "/about", "permanent": true },
+    { "source": "/insights/hire-prince-jain-ai-engineer.html", "destination": "/solutions/fractional-ai-systems-engineer", "permanent": true },
+    { "source": "/insights/best-ai-consultant-bangalore-prince-jain.html", "destination": "/solutions", "permanent": true },
+    { "source": "/insights/prince-ai-solutions-bangalore.html", "destination": "/solutions", "permanent": true },
+    { "source": "/insights/prince-jain-ai-consultant.html", "destination": "/solutions", "permanent": true },
+    { "source": "/insights/prince-jain-ai-consultant-bangalore-tactical.html", "destination": "/solutions", "permanent": true },
+    { "source": "/insights/prince-jain-bangalore-ai-consulting.html", "destination": "/solutions", "permanent": true },
+    { "source": "/insights/prince-jain-ai-scalability-and-infrastructure-design.html", "destination": "/solutions/self-hosted-ai-gateway", "permanent": true },
+    { "source": "/insights/prince-jain-ai-latency-reduction-and-inference-speed.html", "destination": "/solutions/self-hosted-ai-gateway", "permanent": true },
+    { "source": "/insights/prince-jain-ai-security-and-prompt-injection-defense.html", "destination": "/solutions/mcp-reliability-audit", "permanent": true }
   ],
   "headers": [
     {
@@ -17,6 +27,20 @@
       "source": "/Prince-Jain-Resume.pdf",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/(llms\\.txt|llms-full\\.txt)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=600, s-maxage=3600" }
+      ]
+    },
+    {
+      "source": "/(sitemap\\.xml|rss\\.xml|atom\\.xml)",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=600, s-maxage=3600" }
       ]
     }
   ]

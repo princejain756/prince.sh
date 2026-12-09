@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "slug": "lekha-nine-warehouse-sync-500ms",
+  "title": "How Lekha Syncs 1,001 SKUs Across Nine Warehouses Under 500 ms",
+  "seoTitle": "Multi-Warehouse Stock Sync Under 500 ms (ERPNext & Lekha) | Prince Jain",
+  "description": "Architecture notes from deploying four ERPNext/Frappe stacks and building Lekha's Node.js inventory engine locking 1,001 active SKUs across nine warehouses.",
+  "primaryKeyword": "ERPNext multi warehouse inventory sync",
+  "pillar": "S4",
+  "targetSolution": "/solutions/erpnext-retail-inventory",
+  "targetWork": "/work/venue-os",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "readingMinutes": 7,
+  "status": "published",
+  "tldr": "Lekha synchronizes stock locks across 9 retail warehouses and 1,001 active SKUs in under 500 ms using a dedicated Node.js sync engine paired with clean back-office ERP ledgers. Combined with experience across four ERPNext/Frappe stacks, this hybrid pattern avoids slow desk locks during burst checkout events.",
+  "table": {
+    "caption": "ERP and inventory synchronization scope across deployed retail systems",
+    "headers": [
+      "System",
+      "Scope",
+      "Measured Behavior",
+      "Stack"
+    ],
+    "rows": [
+      [
+        "Lekha Retail ERP",
+        "1,001 active SKUs / 9 warehouses",
+        "< 500 ms multi-store inventory locks",
+        "Node.js ~3,900-line sync engine"
+      ],
+      [
+        "MyToyTree ERP",
+        "Live store + event POS + invoicing",
+        "ERPNext v16 production stack",
+        "ERPNext v16, MariaDB, queue workers"
+      ],
+      [
+        "Meghdoot / Maninfini / Saroj Jain",
+        "Multi-city inventory, HR, CRM",
+        "3 additional production stacks",
+        "ERPNext / Frappe custom apps"
+      ],
+      [
+        "Dwar (Mysore Palace)",
+        "Ticketing, HR/payroll, OCR GST",
+        "Bespoke back-office ledger",
+        "Next.js 16, React 19, Drizzle, PostgreSQL"
+      ]
+    ]
+  },
+  "bodyMarkdown": "## Where standard ERP stock ledgers hit latency walls\n\nERPNext v16 and Frappe are strong back-office systems for accounting, GST compliance, purchasing, and HR. However, multi-location retail and pop-up event stores often run into contention when nine warehouse counters, online storefronts, and inter-branch stock transfers try to reserve the exact same SKU simultaneously inside heavy monolith document hooks.\n\nWhen multiple cashier counters execute full ERP Stock Ledger Entry validation synchronously inside MariaDB document locks, peak event checkouts stall behind row contention or queue timeouts. Across four production ERPNext/Frappe deployments (Meghdoot Textiles, Maninfini Trends, MyToyTree on ERPNext v16, and Saroj Jain CRM) plus **Lekha Enterprise Retail ERP**, the clearest architectural lesson is separating **sub-second inventory locking** from **asynchronous accounting ledger posting**.\n\n## Inside Lekha's sub-500 ms multi-warehouse sync loop\n\nLekha maintains an explicit stock-reservation ledger inside a roughly 3,900-line Node.js sync engine designed for **1,001 active SKUs across 9 physical and virtual warehouses**. When an event POS counter or web checkout claims units from Warehouse 3, the lock resolves in **under 500 ms** before any downstream ERP invoice or GST voucher is queued.\n\n```ts\n// Deterministic multi-warehouse reservation contract\ninterface StockReservation {\n  sku: string;\n  warehouseId: string;\n  qty: number;\n  idempotencyKey: string;\n}\n\nasync function reserveStock(req: StockReservation) {\n  // 1. Check idempotencyKey so terminal retries never double-deduct\n  // 2. Acquire conditional row lock where (on_hand - reserved) >= req.qty\n  // 3. Persist outbox event for asynchronous ERPNext / GST ledger entry\n  return { ok: true, warehouseId: req.warehouseId, sku: req.sku };\n}\n```\n\nEach warehouse terminal keeps a local reservation view synced via websocket deltas and outbox replay. Instead of forcing every quick counter checkout to recalculate historical FIFO valuation across dozens of stock entries before printing a receipt, the Node.js engine guards physical availability first and reconciles accounting valuation batches right behind the sale.\n\n### ERPNext v16 vs bespoke Drizzle/PostgreSQL ledgers\n\nNot every operational business should force every workflow screen into Frappe Desk:\n\n- **Use ERPNext v16 directly** when core needs are multi-warehouse valuation, purchase orders, GST tax templates, supplier payables, and standard bills of materials (as deployed live at `erp.mytoytree.com` with MariaDB, POS, and mail integration).\n- **Pair ERPNext with a dedicated Node.js sync worker** when five or more retail and pop-up event POS terminals compete for shared SKU allocations under tight sub-second checkout budgets (the Lekha architecture).\n- **Choose bespoke Next.js 16 + Drizzle + PostgreSQL** when operations combine high-concurrency ticketing, QR turnstile gates, OCR supplier invoice scanning, weekly shift rosters, HR attendance/payroll, and custom GST reconciliation inside one tailored operator UI (the **Dwar** architecture engineered for Mysore Palace).\n\n## What four production ERPNext stacks taught us about upgrades\n\nOperating four distinct Frappe/ERPNext installations across apparel wholesale, retail toys, automation tooling, and boutique CRM exposes recurring operational bottlenecks that rarely show up in single-tenant demos:\n\n1. **Database collation and MariaDB index tuning**: Bulk barcode imports and warehouse reconciliation reports slow sharply once bin tables grow past hundreds of thousands of rows unless compound indexes match exact POS filter predicates.\n2. **Queue worker isolation**: Long-running WhatsApp notifications, GST PDF generation, and nightly backup scripts must run on separate background queues from POS checkout webhooks so thermal receipt generation never waits behind report exports.\n3. **Strict separation between operational UI and ERP backend**: Cashiers and warehouse pickers move twice as fast in focused keyboard-driven web screens that talk to curated API endpoints rather than forcing staff through multi-tab Frappe admin forms.\n\n## Preventing silent inventory drift\n\nEvery multi-warehouse retail setup needs three non-negotiable safeguards: unique idempotency keys on every POS checkout, scheduled stock reconciliation diffs between edge counters and the master ledger, and staged MariaDB migration rehearsals before upgrading Frappe or ERPNext major versions.\n\nWhen a discrepancy appears during cycle counts, engineers should be able to trace the exact `idempotencyKey`, warehouse ID, cashier terminal, and sync timestamp within seconds instead of manually auditing CSV exports across branches.\n\n### Practical deployment boundaries for distributed retail teams\n\nWhen migrating an existing retailer from disconnected spreadsheets or single-shop billing software to unified multi-warehouse operations, sequencing the rollout in three verifiable stages protects live counter throughput:\n\n1. **Shadow SKU validation first**: Normalize vendor barcodes, unit-of-measure conversions, and HSN tax slabs against staging snapshots before flipping active cashier counters.\n2. **Asynchronous webhook isolation**: Decouple payment gateway notifications, WhatsApp receipts, and GST invoice rendering into dead-letter-backed queues so an external webhook delay never stalls an in-store barcode scan.\n3. **Scheduled branch reconciliation snapshots**: Compare physical warehouse shelf balances against reservation logs at shift close every evening to surface unrecorded damaged stock or transfer mistakes before end-of-month tax filing.\n\nAcross real deployments such as `erp.mytoytree.com` and Lekha, this separation keeps everyday retail checkout simple for store staff while giving finance teams auditable stock valuation ledgers backed by relational constraints instead of fragile manual adjustments. By keeping unit reservation latency under 500 ms across 1,001 active SKUs and deferring tax voucher generation to dedicated queues, stores handle simultaneous event pop-ups, warehouse dispatches, and online cart holds without overselling limited stock or timing out cashier screens during peak weekend retail rushes.\n\nExplore [ERPNext v16 & Multi-Warehouse Solutions](/solutions/erpnext-retail-inventory), compare [bespoke operational systems on `/work/venue-os`](/work/venue-os), or review our [verified Evidence Registry](/evidence).",
+  "faqs": [
+    {
+      "question": "Can ERPNext v16 sync stock across multiple retail warehouses in real time?",
+      "answer": "Yes, and for bursty multi-store POS counters, pairing ERPNext with a lightweight Node.js reservation worker keeps cross-warehouse locks under 500 ms across 1,000+ SKUs."
+    },
+    {
+      "question": "How many ERPNext deployments back this architecture?",
+      "answer": "Prince Jain has deployed four production ERPNext/Frappe stacks across textiles, toys, automation, and CRM, alongside Lekha Retail ERP and Dwar."
+    },
+    {
+      "question": "How does Dwar differ from ERPNext deployments?",
+      "answer": "Dwar is a separate bespoke Next.js 16, React 19, Drizzle ORM, and PostgreSQL system built specifically for Mysore Palace ticketing, QR gates, payroll, and GST reconciliation."
+    },
+    {
+      "question": "Does self-hosted ERPNext support Indian GST invoicing?",
+      "answer": "Yes. Properly configured ERPNext v16 stacks support HSN/SAC codes, CGST/SGST/IGST rules, and automated ledger reconciliation without per-user SaaS seat fees."
+    }
+  ],
+  "citations": [
+    {
+      "title": "Frappe & ERPNext Official Documentation",
+      "url": "https://docs.erpnext.com/"
+    },
+    {
+      "title": "Lekha Enterprise Retail ERP",
+      "url": "https://lekha.adelev8.com"
+    }
+  ]
+}

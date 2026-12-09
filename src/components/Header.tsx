@@ -13,12 +13,11 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
-  { href: "/#selected-work", id: "#selected-work", label: "Work" },
-  { href: "/#clients", id: "#clients", label: "Clients" },
-  { href: "/#apps", id: "#apps", label: "Apps" },
-  { href: "/#talks", id: "#talks", label: "Talks" },
-  { href: "/#credentials", id: "#credentials", label: "Credentials" },
-  { href: "/#profiles", id: "#profiles", label: "Profiles" },
+  { href: "/#selected-work", id: "#selected-work", label: "Work", isRoute: false },
+  { href: "/solutions", id: "/solutions", label: "Solutions", isRoute: true },
+  { href: "/insights", id: "/insights", label: "Insights", isRoute: true },
+  { href: "/about", id: "/about", label: "About", isRoute: true },
+  { href: "/#credentials", id: "#credentials", label: "Credentials", isRoute: false },
 ] as const;
 
 export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps) {
@@ -31,15 +30,22 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
     onNavigate("/");
   };
 
-  const handleSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+  const handleSection = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    item: (typeof NAV_ITEMS)[number]
+  ) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     setMobileMenuOpen(false);
-    if (route !== "/") {
-      onNavigate(`/${id}`);
+    if (item.isRoute) {
+      onNavigate(item.href);
       return;
     }
-    const target = document.querySelector(id);
+    if (route !== "/") {
+      onNavigate(item.href);
+      return;
+    }
+    const target = document.querySelector(item.id);
     if (target) target.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -70,7 +76,7 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
               <a
                 key={item.id}
                 href={item.href}
-                onClick={(e) => handleSection(e, item.id)}
+                onClick={(e) => handleSection(e, item)}
                 className="rounded-full px-3.5 py-1.5 text-[13.5px] font-medium text-muted transition-colors duration-150 hover:bg-subtle hover:text-ink"
               >
                 {item.label}
@@ -141,7 +147,7 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
                 <a
                   key={item.id}
                   href={item.href}
-                  onClick={(e) => handleSection(e, item.id)}
+                  onClick={(e) => handleSection(e, item)}
                   className="py-1 font-medium text-ink hover:text-muted"
                 >
                   {item.label}
