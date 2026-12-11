@@ -40,6 +40,94 @@ export interface InsightArticleRecord {
 export const INSIGHTS_LIST: InsightArticleRecord[] = [
   {
     "schemaVersion": 1,
+    "slug": "loopbrake-repeated-tool-errors",
+    "title": "Stopping Infinite Tool Loops in Coding Agents With loopbrake",
+    "seoTitle": "Stop Infinite Loops in Coding Agents | Prince Jain",
+    "description": "loopbrake is a zero-dependency CLI that detects repeated tool errors in AI coding agents and aborts runaway loops before they stall CI pipelines.",
+    "primaryKeyword": "AI agent loop debugging service",
+    "pillar": "S1",
+    "targetSolution": "/solutions/mcp-reliability-audit",
+    "targetWork": "/work/open-source",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "readingMinutes": 7,
+    "status": "published",
+    "tldr": "loopbrake is a zero-dependency CLI that wraps a tool call, hashes normalized error output, and aborts the agent after a configurable number of identical failures. It works inside Node and Python runners, emits structured JSON abort events, and ships alongside 17 packages on my npm profile that recorded 3,812 downloads in the last 30 days.",
+    "table": {
+      "caption": "loopbrake wrapper versus a hand-rolled retry guard",
+      "headers": [
+        "Aspect",
+        "loopbrake CLI",
+        "Hand-rolled guard"
+      ],
+      "rows": [
+        [
+          "Install",
+          "npm install -g loopbrake",
+          "Copy retry logic into the agent"
+        ],
+        [
+          "Runtime dependencies",
+          "Zero",
+          "Usually a logger plus a hashing helper"
+        ],
+        [
+          "Threshold control",
+          "CLI flag or environment variable",
+          "Hard-coded constants"
+        ],
+        [
+          "Abort signal",
+          "JSON event on stderr plus exit code 1",
+          "Ad hoc console prints"
+        ],
+        [
+          "Cross-process state",
+          "None, so parallel workers stay isolated",
+          "Shared counters unless carefully scoped"
+        ]
+      ]
+    },
+    "bodyMarkdown": "An AI coding agent rarely fails because one tool call breaks. It fails because the same broken call repeats forty times while the orchestration layer keeps handing it the same context. The agent asks a linter to check a file, the linter returns the same parse error, the agent edits nothing meaningful, and the loop starts. From the outside the run looks busy. Inside the trace it is a flat line.\n\nThat pattern is why I built loopbrake, one of the 17 packages on my npm profile that together recorded 3,812 downloads in the last 30 days. The premise is narrow: most runaway agent loops are not novel failures. They are the same failure, re-emitted.\n\n## Why tool loops stall coding agents\n\nThree conditions produce an infinite tool loop, and all three are common in coding agents.\n\nFirst, the tool is deterministic. A compiler fed the same file returns the same error byte for byte. Retrying is not recovery, it is repetition.\n\nSecond, the agent cannot see that nothing changed. Many agents summarize a tool result into a short sentence before deciding the next step. That summarization step discards the detail that would reveal an identical repeat.\n\nThird, the retry policy is optimistic. Frameworks often retry on any non-zero exit code with no notion of error identity, so a syntax error and a transient network timeout get the same treatment.\n\nThe cost is not only wasted tokens. Long loops hold open sandboxes, keep CI runners busy, and push repeated failures into log storage that teams pay for per gigabyte. A run that reaches a 200 step cap wastes minutes of wall clock per occurrence, and the trace that explains it is buried under the noise it created.\n\n## How loopbrake classifies a repeated failure\n\nloopbrake sits between the agent and the tool as a process wrapper. It captures stdout and stderr, normalizes each line (trim whitespace, collapse repeated spaces, strip volatile tokens such as timestamps, process IDs, and absolute temp paths), hashes the result, and keeps a rolling count of consecutive identical hashes. When that count passes the configured ceiling, it writes a JSON abort event and exits non-zero so the caller can stop the run.\n\n```bash\nnpm install -g loopbrake\n\n# Abort after 3 identical failures, keep volatile tokens out of the hash\nloopbrake \\\n  --max-retries 3 \\\n  --ignore-patterns 'ts=[0-9]+, pid=[0-9]+, /tmp/.*' \\\n  -- eslint --no-color 'src/**/*.ts'\n```\n\nA successful run passes through untouched. A loop produces an event like this on stderr:\n\n```json\n{\"event\":\"loopbrake_abort\",\"tool\":\"eslint\",\"error_hash\":\"9f2c41ab\",\"attempts\":3}\n```\n\nTwo design choices matter. The wrapper holds no state across processes, so parallel agent workers never share counters. And it treats the exit code as the contract: anything that consumes the tool call only needs to read the status, which means the guard works with runners that know nothing about loopbrake.\n\n## Wiring loopbrake into Node and TypeScript agents\n\nIn a Node agent the change is one line in the tool execution helper. Instead of spawning the binary directly, spawn the wrapper and treat a loop abort as a terminal state rather than a retryable error.\n\n```ts\nimport { spawn } from \"node:child_process\";\n\nexport function runTool(bin: string, args: string[]) {\n  const child = spawn(\"loopbrake\", [\"--max-retries\", \"3\", \"--\", bin, ...args]);\n  let stderr = \"\";\n  child.stderr.on(\"data\", (chunk) => { stderr += chunk.toString(); });\n  child.on(\"close\", (code) => {\n    if (code === 1 && stderr.includes(\"loopbrake_abort\")) {\n      throw new Error(\"tool loop detected: stop the run and surface the trace\");\n    }\n  });\n  return child;\n}\n```\n\nThe important detail is that the abort is not retried. If your agent framework wraps every tool call in a generic retry helper, register this error class as terminal before you deploy, otherwise the loop simply moves one layer up and keeps going.\n\n## Python runners and subprocess orchestration\n\nThe Python path is the same shape. Set the threshold through the environment when you need per worker configuration, and parse the JSON event from stderr so your log pipeline can pick it up.\n\n```python\nimport json, os, subprocess\n\ndef run_tool(cmd: list[str]) -> subprocess.CompletedProcess:\n    env = {**os.environ, \"LOOPBRAKE_MAX_RETRIES\": \"3\"}\n    result = subprocess.run([\"loopbrake\", \"--\", *cmd], capture_output=True, text=True, env=env)\n    if result.returncode == 1:\n        for line in result.stderr.splitlines():\n            if line.startswith(\"{\"):\n                event = json.loads(line)\n                if event.get(\"event\") == \"loopbrake_abort\":\n                    raise RuntimeError(f\"tool loop: {event['tool']} failed {event['attempts']}x\")\n    return result\n```\n\nFor batch evaluation runs, catch that exception per task so a single abort marks one task as failed instead of killing the whole batch. Attribution stays with the task that looped.\n\n## Failure modes and threshold tuning\n\nDetection quality depends almost entirely on normalization. Tools that print elapsed time, memory addresses, or randomized temp directory names will defeat a naive hash. Start with the ignore patterns and confirm that two consecutive failures of the same real error produce the same hash before you trust the counter.\n\nA second failure mode is the noisy tool. Some test runners emit a slightly different summary line on each invocation. If you see aborts after three genuinely different failures, either your ignore patterns are too loose or the threshold is too low. I start at 5 for test runners and 3 for compilers and linters, then lower it once hash stability checks out on real traces.\n\nA third is legitimate retry. Rate limit errors and flaky network calls look identical across attempts, and aborting them is wrong. Route those through a separate retry path with backoff, and let loopbrake guard only the deterministic tools.\n\n## What to measure after you ship it\n\nThree numbers tell you whether the guard is working: abort count per day, median attempts before abort, and the share of aborts that map to a single error hash. That third number is the useful one, because a dominant hash usually points at a real bug in the agent edit step rather than a flaky tool.\n\nIf you run this inside a larger agent stack, the same JSON event stream feeds the reliability work I do through the [MCP reliability audit](/solutions/mcp-reliability-audit), where loop aborts get correlated against tool error rates and trace completeness. The integration notes and the other CLIs in the suite are documented in the [open-source case study](/work/open-source), and the event schema is recorded in the [evidence registry](/evidence) so downstream consumers can parse it without guessing at field names.\n\n## Closing notes\n\nLoop detection is not a model problem and it does not need a hosted service. It needs a stable error identity, a counter, and an exit code the orchestrator respects. loopbrake is deliberately small because the failure it prevents is simple, and the cheapest fix for a repeated identical failure is to stop calling the tool.",
+    "faqs": [
+      {
+        "question": "What max-retries value should I start with?",
+        "answer": "Use 3 for deterministic tools such as compilers and linters, and 5 for test runners whose summary lines shift between attempts. Watch the abort count for a week and adjust only after you confirm that identical real errors hash identically."
+      },
+      {
+        "question": "How is loopbrake different from a generic retry library?",
+        "answer": "Retry libraries usually count attempts on a single call. loopbrake hashes normalized error output across calls, so it detects semantic repetition even when the orchestration layer treats each invocation as a fresh request."
+      },
+      {
+        "question": "Does the wrapper change the wrapped tool exit code?",
+        "answer": "No. When the threshold is not reached, the original exit code passes through unchanged. Only an abort replaces the status, and it returns 1 with a JSON event on stderr."
+      },
+      {
+        "question": "Will this work in CI containers?",
+        "answer": "Yes. Install the package in the image and prefix the tool invocation. Since the wrapper keeps no state on disk or in memory across processes, parallel jobs do not interfere with each other."
+      }
+    ],
+    "citations": [
+      {
+        "title": "9 Best AI Agent Debugging Tools for Production (2026) | Arize AI",
+        "url": "https://arize.com/resources/best-ai-agent-debugging-tools/"
+      },
+      {
+        "title": "agent-loop-detector - PyPI",
+        "url": "https://pypi.org/project/agent-loop-detector/"
+      },
+      {
+        "title": "How to Debug AI Agents | LangChain",
+        "url": "https://www.langchain.com/blog/agent-observability-powers-agent-evaluation"
+      },
+      {
+        "title": "AI Agent Observability: Monitoring and Debugging Agent Workflows | TrueFoundry",
+        "url": "https://www.truefoundry.com/blog/ai-agent-observability-tools"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
     "slug": "canimcp-client-schema-quirks",
     "title": "Auditing MCP Tool Schemas Across Client Quirks With canimcp",
     "seoTitle": "Auditing MCP Tool Schemas With canimcp | Prince Jain",

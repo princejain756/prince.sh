@@ -96,7 +96,8 @@
         "npm-17-packages"
       ],
       "targetSolution": "/solutions/mcp-reliability-audit",
-      "status": "planned"
+      "status": "published",
+      "publishedAt": "2026-12-11"
     },
     {
       "id": "T008",
