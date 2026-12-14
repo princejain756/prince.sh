@@ -40,6 +40,94 @@ export interface InsightArticleRecord {
 export const INSIGHTS_LIST: InsightArticleRecord[] = [
   {
     "schemaVersion": 1,
+    "slug": "17-provider-ai-gateway-failover",
+    "title": "Routing Across 17 LLM Providers With Circuit Breakers and SQLite Cache",
+    "seoTitle": "17-Provider AI Gateway Failover | Prince Jain",
+    "description": "How a self hosted AI gateway routes across 17 LLM providers on 5 Linux VPS nodes with 60s circuit breakers, SQLite prompt cache, and Phoenix OTLP tracing.",
+    "primaryKeyword": "self hosted AI gateway setup service",
+    "pillar": "S2",
+    "targetSolution": "/solutions/self-hosted-ai-gateway",
+    "targetWork": "/work/open-source",
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "readingMinutes": 7,
+    "status": "published",
+    "tldr": "A self hosted AI gateway routes across 17 LLM providers behind one OpenAI-compatible endpoint: per-provider circuit breakers with a 60s cooldown, an exact-match SQLite prompt cache, and Phoenix OTLP tracing on 5 Linux VPS nodes. Failover happens before the first streamed token, never after, and a fully open breaker set returns 503 rather than queueing.",
+    "table": {
+      "caption": "Layers inside the 17-provider self-hosted AI gateway and where each one fails",
+      "headers": [
+        "Layer",
+        "Implementation",
+        "Failure boundary"
+      ],
+      "rows": [
+        [
+          "Upstream routing",
+          "17 providers behind one OpenAI-compatible endpoint",
+          "Per-provider breaker, 60s rolling window"
+        ],
+        [
+          "Circuit breaker",
+          "Closed, open, half-open states with a 60s cooldown",
+          "Open provider skipped with zero network cost"
+        ],
+        [
+          "Prompt cache",
+          "SQLite in WAL mode, SHA-256 of normalized request",
+          "Read failure treated as a miss, never blocks"
+        ],
+        [
+          "Tracing",
+          "Phoenix via OTLP with per-attempt child spans",
+          "Span export loss does not touch request path"
+        ],
+        [
+          "Sidecars",
+          "Qdrant, Meilisearch, Crawl4AI, Kokoro TTS",
+          "Degraded features, gateway stays up"
+        ]
+      ]
+    },
+    "bodyMarkdown": "A gateway that talks to one provider is a client library. A gateway that talks to seventeen is a distributed system with seventeen failure domains, and the routing table is the least interesting part of it. What matters is what happens in the four seconds after an upstream starts returning 503s, and whether your request path survives the answer.\n\nThis is the architecture behind the self-hosted AI gateway at Adelev8: 17 providers, 5 Linux VPS nodes, one OpenAI-compatible surface, a SQLite prompt cache, 60s circuit breakers, and Phoenix OTLP tracing. The [solution page](/solutions/self-hosted-ai-gateway) documents the full fleet. Here are the parts that broke.\n\n## One endpoint, seventeen upstreams\n\nEvery provider gets a config row: base URL, auth header shape, model aliases, timeout, concurrency limit, and cost weight. Clients never see any of that. They call `/v1/chat/completions` with a model alias, and the router resolves that alias into an ordered provider list. Anthropic, Bedrock, Gemini, Groq, Together, Fireworks, DeepInfra, and OpenRouter all collapse into the same request and response shape.\n\nThe alias table is the control plane. When a model is deprecated upstream, or a provider shifts its token limits, you edit one row and redeploy one config file instead of rebuilding seventeen SDK integrations.\n\nOrdering is deliberate. Primary is whichever provider has the best time to first token for that model class from Bengaluru. Secondary is the lowest per-token cost provider that passes the same eval. Tertiary sits in a different cloud region entirely, so an AWS regional incident does not remove the fallback along with the primary.\n\nThat last point is the one people skip. Two fallbacks in the same region as the primary are not fallbacks, they are one failure domain wearing three API keys.\n\n## Circuit breakers: 60 seconds, three states\n\nPer provider, three states: closed, open, half-open. Closed means traffic flows and a failure counter increments on 5xx responses, connection errors, and timeouts. When the failure count inside the rolling window crosses the threshold, the breaker opens for 60 seconds. Open means the provider leaves the candidate list without a network call, so a dead upstream costs zero milliseconds instead of a full timeout. Half-open admits exactly one probe; success closes the breaker, failure re-opens it for another 60 seconds.\n\nThe 60 second figure is a tuning decision, not a law. Short enough that a transient blip recovers quickly, long enough that a provider mid-deploy does not get probed every second by every node in the fleet. The threshold is a count inside the window rather than a percentage, because at low traffic a percentage computed over three requests is pure noise. Ten failures in 60 seconds opens the breaker no matter how much traffic preceded them.\n\n```ts\ntype BreakerState = 'closed' | 'open' | 'half_open';\n\nconst COOLDOWN_MS = 60_000;\n\nfunction pickProvider(candidates: Provider[], now = Date.now()): Provider | null {\n  for (const p of candidates) {\n    const b = breakers.get(p.id)!;\n    if (b.state === 'closed') return p;\n    if (b.state === 'open' && now - b.openedAt >= COOLDOWN_MS) {\n      b.state = 'half_open';\n      return p; // exactly one probe request\n    }\n  }\n  return null; // every candidate open: fail fast, do not queue\n}\n\nfunction recordFailure(p: Provider, now = Date.now()) {\n  const b = breakers.get(p.id)!;\n  b.failures = b.failures.filter((t) => now - t < 60_000);\n  b.failures.push(now);\n  if (b.failures.length >= b.threshold) {\n    b.state = 'open';\n    b.openedAt = now;\n  }\n}\n```\n\nThe important line is `return null`. When every candidate is open, the gateway returns 503 with a `Retry-After` header. Queueing the request and retrying in the background sounds kinder, but it converts a fast failure into a slow one and hides the outage from your dashboards.\n\n## SQLite as the prompt cache\n\nThe cache is one SQLite file per node in WAL mode, keyed by a SHA-256 of the normalized request: model alias, messages after whitespace normalization, temperature, and max tokens. Exact match only. I deliberately skipped semantic caching, because a near-match hit on a code generation prompt is worse than a miss.\n\nTTL is set per alias. Deterministic classification prompts get hours. Anything at temperature 0.7 or above gets minutes or nothing at all, since the caller asked for variation and the cache would quietly defeat it.\n\nSQLite over Redis was a request-volume decision. The read path is a single-process lookup on local disk, and it removes one stateful service from the failure tree. The tradeoff is that the cache is per node, so hit rate falls as you add nodes. At 5 nodes that is fine. At 50 I would move it out.\n\nWrites use a prepared statement inside a transaction and sit off the critical path. A write failure logs and moves on. A read failure is treated as a miss, never as an error.\n\n## Streaming is where routing breaks\n\nNon-streaming failover is easy: catch the error, try the next provider. Streaming is not, because the failure often arrives after the first chunk is already on the wire. Once you have emitted SSE data, there is no clean way to switch upstreams, and inventing one produces a response that reads like two models arguing.\n\nSo the rule is: failover happens before the first token, never after. The router retries across providers only until the first chunk is written. After that the stream completes or errors out to the client.\n\nThe subtler bug lives in the transport. When a client disconnects mid-stream, the upstream HTTP response has to be closed, or the connection stays checked out in the pool while the provider keeps generating tokens you already paid for. In LiteLLM this surfaced as leaked Bedrock connections, fixed in [PR #50657](https://github.com/BerriAI/litellm/pull/50657), which threads the HTTP response handle through the Bedrock Invoke iterator so an early stream close resets the underlying aiohttp connection.\n\n## Tracing and the five node topology\n\nPhoenix ingests OTLP spans: one span per gateway request, child spans per upstream attempt, attributes for provider, alias, cache hit or miss, breaker state at selection time, token counts, and time to first token.\n\nThe trace tells you the difference between 'the model is slow' and 'the router picked a slow provider because the fast one was open'. Without breaker state recorded as a span attribute, those two incidents look identical on a latency chart.\n\nThe fleet is 5 Linux VPS nodes running the gateway next to Qdrant, Meilisearch, Crawl4AI, and a Kokoro TTS worker. Nodes are stateless apart from the SQLite file, so losing one degrades cache hit rate and nothing else. Health checks cover the gateway and the sidecars separately, because a dead Qdrant should return answers without retrieval, not take the routing layer down with it.\n\nKubernetes was never on the table here. This is five systemd units and one config file per service, which is all the topology needs at this size. Implementation details are on the [work page](/work/open-source), and the measured specs live in the [evidence registry](/evidence).",
+    "faqs": [
+      {
+        "question": "What does a self hosted AI gateway actually do?",
+        "answer": "It exposes one OpenAI-compatible endpoint in front of many model providers, then handles provider selection, retries, failover, caching, and tracing behind that endpoint. In this deployment 17 providers sit behind a single `/v1/chat/completions` surface running on 5 Linux VPS nodes."
+      },
+      {
+        "question": "Why a 60 second circuit breaker cooldown instead of something shorter?",
+        "answer": "Sixty seconds is long enough that a provider in the middle of a bad deploy is not re-probed every second by the whole fleet, and short enough that a transient blip recovers quickly. The breaker opens on a failure count inside the rolling 60s window, not on a percentage, so low-traffic aliases do not trip on noise."
+      },
+      {
+        "question": "How does streaming failover work if the upstream dies mid-response?",
+        "answer": "It does not, and pretending otherwise is the mistake. Failover only happens before the first token is emitted. After that the response has already started, so the stream either completes or errors to the client. The other half of the problem is closing the upstream HTTP response on client disconnect so connections are not leaked, as in LiteLLM PR #50657."
+      },
+      {
+        "question": "Does the SQLite prompt cache survive restarts and scale across nodes?",
+        "answer": "It survives process restarts because it is a file on disk in WAL mode. It does not replicate: each of the 5 nodes keeps its own cache, so hit rate drops as you add nodes. That tradeoff is acceptable at this size and would be the first thing to change at a much larger node count."
+      }
+    ],
+    "citations": [
+      {
+        "title": "BerriAI/litellm PR #50657: Early Stream Reset Fix",
+        "url": "https://github.com/BerriAI/litellm/pull/50657"
+      },
+      {
+        "title": "Self-Hosted 17-Provider AI Gateway and Fleet",
+        "url": "https://www.prince.sh/solutions/self-hosted-ai-gateway"
+      },
+      {
+        "title": "LiteLLM Router and Fallback Documentation",
+        "url": "https://docs.litellm.ai/docs/routing"
+      },
+      {
+        "title": "SQLite Write-Ahead Logging",
+        "url": "https://sqlite.org/wal.html"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
     "slug": "loopbrake-repeated-tool-errors",
     "title": "Stopping Infinite Tool Loops in Coding Agents With loopbrake",
     "seoTitle": "Stop Infinite Loops in Coding Agents | Prince Jain",
