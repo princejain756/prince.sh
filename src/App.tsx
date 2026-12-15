@@ -34,7 +34,7 @@ const STATIC_HEAD_META: Record<string, { title: string; description: string }> =
   "/evidence": {
     title: "Engineering Evidence Registry | Prince Jain",
     description:
-      "Verified engineering benchmarks and bounded measurement scopes across Adelev8 Venue OS, REACHLINE Kafka telemetry, Lekha ERP, ctxvitals, and 48+ upstream OSS PRs.",
+      "Verified engineering benchmarks and bounded measurement scopes across Adelev8 Venue OS, REACHLINE Kafka telemetry, Lekha ERP, ctxvitals, and 49 merged upstream OSS PRs.",
   },
   "/work/venue-os": {
     title: "Adelev8 Venue OS | Prince Jain",
@@ -44,12 +44,12 @@ const STATIC_HEAD_META: Record<string, { title: string; description: string }> =
   "/work/reachline": {
     title: "REACHLINE Telemetry | Prince Jain",
     description:
-      "4th Place Overall at Configure 2026 (Bosch x Zeliot): 214,976 Kafka messages processed at 11 ms p50 and 18 ms p95 with zero restart duplicates.",
+      "Top 10 Showcase at Configure 2026 (condense-io/reachline, Bosch x Zeliot): 214,976 Kafka messages processed at 11 ms p50 and 18 ms p95 with zero restart duplicates.",
   },
   "/work/open-source": {
     title: "Open Source & CLIs | Prince Jain",
     description:
-      "48+ merged upstream pull requests across LiteLLM, Arize Phoenix, DataFusion, Arrow, LanceDB, and reqwest plus 17 published npm developer CLIs.",
+      "49 merged upstream pull requests across 23 repos (LiteLLM, Arize Phoenix, OpenAPITools, DataFusion, Arrow, LanceDB, reqwest) plus 17 published npm CLIs.",
   },
   "/solutions": {
     title: "Engineering Consulting Solutions | Prince Jain",

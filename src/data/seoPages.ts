@@ -78,11 +78,11 @@ export const ABOUT_PAGE_DATA = {
     "Prince Jain is a Full-Stack & AI Systems Engineer based in Bengaluru, India. At Adelev8, he builds venue ticketing, QR turnstile entry, retail ERPNext stacks, and self-hosted AI infrastructure. His public engineering record includes 48+ merged upstream pull requests across LiteLLM, Arize Phoenix, Apache DataFusion, Apache Arrow, LanceDB, and reqwest, plus 17 npm developer tools under github.com/princejain756.",
   highlights: [
     { label: "Location & Affiliation", value: "Bengaluru, India · Adelev8" },
-    { label: "Upstream Open Source", value: "48+ merged PRs across 21+ repositories" },
-    { label: "Developer Tooling", value: "17 npm CLIs · 3,812 downloads in 30 days" },
-    { label: "Configure 2026 (Bosch x Zeliot)", value: "4th Place Overall · REACHLINE (11 ms p50)" },
+    { label: "Upstream Open Source", value: "49 merged PRs across 23 repositories" },
+    { label: "Developer Tooling", value: "17 npm CLIs · 1,774 downloads in 30 days" },
+    { label: "Configure 2026 (Bosch x Zeliot)", value: "Top 10 Showcase (condense-io/reachline) · 11 ms p50" },
     { label: "Education", value: "B.Tech CS (AI), Jain University, 2023 (8.4 CGPA)" },
-    { label: "Publishing & Apps", value: "7 App Store Connect records · 8 KDP titles · 108+ Medium essays" }
+    { label: "Publishing & Apps", value: "7 public App Store apps · 8 KDP titles · 108+ Medium essays" }
   ],
   timeline: [
     {
@@ -125,7 +125,7 @@ export const ABOUT_PAGE_DATA = {
       role: "Technical Creator & Host",
       org: "YouTube (@princejain756)",
       detail:
-        "Produced 49 technical demos and systems breakdowns covering AI agent reliability, QNX 8.0 safety controllers, Kafka telemetry, and ERP lock protection."
+        "Produced 59 technical demos and systems breakdowns covering AI agent reliability, QNX 8.0 safety controllers, Kafka telemetry, and ERP lock protection."
     }
   ],
   faqs: [
@@ -137,7 +137,7 @@ export const ABOUT_PAGE_DATA = {
     {
       question: "What systems has Prince Jain shipped in production?",
       answer:
-        "He architected Adelev8 Venue OS powering Bigg Bounce in Bengaluru (under 180 ms QR gate anti-passback, 994 peak-day tickets, 937 same-day check-ins), Dwar for Mysore Palace, four ERPNext/Frappe stacks, Lekha multi-warehouse inventory sync, and REACHLINE Kafka telemetry (4th overall at Configure 2026)."
+        "He architected Adelev8 Venue OS powering Bigg Bounce in Bengaluru (under 180 ms QR gate anti-passback, 994 peak-day tickets, 937 same-day check-ins), Dwar for Mysore Palace, four ERPNext/Frappe stacks, Lekha multi-warehouse inventory sync, and REACHLINE Kafka telemetry (Top 10 official showcase at Configure 2026, condense-io/reachline)."
     },
     {
       question: "Where can engineers verify Prince Jain's open-source code?",
@@ -170,7 +170,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
   {
     metric: "REACHLINE Kafka Telemetry",
     measured: "214,976 msgs · 11 ms p50 / 18 ms p95",
-    boundary: "Zeliot Condense x Bosch MPS Configure 2026 (4th Overall): 5/10 Dockerized connectors, 6 topics, 411/411 Kenworth T660 CAN windows, 0 mismatches, 0 restart duplicates.",
+    boundary: "Zeliot Condense x Bosch MPS Configure 2026 (Top 10 Showcase, condense-io/reachline): 5/10 Dockerized connectors, 6 topics, 411/411 Kenworth T660 CAN windows, 0 mismatches, 0 restart duplicates.",
     sourceLabel: "REACHLINE Case Study",
     sourceUrl: "https://www.prince.sh/work/reachline"
   },
@@ -449,7 +449,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
     primaryKeyword: "Kafka telemetry pipeline consultant",
     category: "Distributed Systems",
     tldr:
-      "Real-time Kafka telemetry engineering designs partitioned ingestion topics, idempotent stream consumers, and OpenTelemetry observability that survive Kubernetes pod restarts without dropping or duplicating events. REACHLINE placed 4th overall at Configure 2026 (Bosch x Zeliot), processing 214,976 telemetry messages at 11 ms p50 and 18 ms p95.",
+      "Real-time Kafka telemetry engineering designs partitioned ingestion topics, idempotent stream consumers, and OpenTelemetry observability that survive Kubernetes pod restarts without dropping or duplicating events. REACHLINE was selected for the Configure 2026 Top 10 showcase (Bosch x Zeliot, condense-io/reachline), processing 214,976 telemetry messages at 11 ms p50 and 18 ms p95.",
     deliverables: [
       "Kafka topic, partition, and replication-factor architecture matched to burst telemetry loads",
       "Idempotent consumer pipelines verified for zero duplicates across Kubernetes pod restarts",

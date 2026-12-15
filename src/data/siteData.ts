@@ -192,8 +192,8 @@ export const PROOF_INDEX: ProofItem[] = [
   {
     number: "03",
     label: "Upstream Open Source",
-    metricTarget: 47,
-    proof: "47 merged PRs across 21 external repositories",
+    metricTarget: 49,
+    proof: "49 merged PRs across 23 external repositories",
     href: "/work/open-source",
   },
 ];
@@ -582,7 +582,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     brandId: "github",
     name: "GitHub",
     handle: "@princejain756",
-    stat: "2,246 contributions (12m) · 47 merged PRs · 178 repos",
+    stat: "2,395 contributions (12m) · 49 merged PRs · 182 repos",
     url: "https://github.com/princejain756",
     category: "Engineering",
   },
@@ -918,8 +918,8 @@ export const NPM_PACKAGES: NpmPackageItem[] = [
 export const VIDEO_DEMOS: VideoDemo[] = [
   {
     id: "Goedkk9zhSo",
-    title: "REACHLINE: Configure 2026 Pitch Demo (4th Overall)",
-    subtitle: "4th Overall (Project Spotlight) · Kafka, Condense, Bosch MPS · 4:05",
+    title: "REACHLINE: Configure 2026 Pitch Demo (Top 10 Showcase)",
+    subtitle: "Top 10 Official Showcase (condense-io/reachline) · Kafka, Condense, Bosch MPS · 4:05",
     summary:
       "Walks through 214,976 Kafka messages, 11 ms p50 pipeline latency, CAN window checks, and zero-duplicate Kubernetes pod restart recovery.",
     poster: "/posters/Goedkk9zhSo.webp",
@@ -1046,7 +1046,7 @@ export const ADDITIONAL_EXPERIENCE: ExperienceItem[] = [
     brandId: "youtube",
     period: "Mar 2026 to Present",
     summary:
-      "Published 47 technical walkthroughs (1.2K subscribers, 6,926 views) covering distributed systems, QNX safety monitors, Kafka telemetry, and agent reliability.",
+      "Published 59 technical walkthroughs (1.2K subscribers, 8,762 views) covering distributed systems, QNX safety monitors, Kafka telemetry, and agent reliability.",
   },
   {
     role: "AI & Operations Manager",

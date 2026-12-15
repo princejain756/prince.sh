@@ -194,10 +194,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-black/75 px-3.5 py-2.5 text-white backdrop-blur-md">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-300">
                   <span>VERIFIED SHIPPED WORK</span>
-                  <span>2026-12-07</span>
+                  <span>2026-12-15</span>
                 </div>
                 <p className="numeral mt-1 text-[13px] font-medium text-white">
-                  47 Merged PRs · 17 npm CLIs · 6 App Store Apps
+                  49 Merged PRs · 17 npm CLIs · 7 App Store Apps
                 </p>
               </div>
             </div>
@@ -301,7 +301,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <span className="numeral font-mono text-[11.5px] text-faint">18 ms p95</span>
               </div>
               <p className="mt-1 text-[13.5px] leading-[20px] text-muted">
-                4th Overall (Project Spotlight) at Configure 2026 · Zeliot Condense x Bosch MPS Kafka telemetry across 214,976 msgs and 411 Kenworth CAN windows.
+                Top 10 Official Showcase (condense-io/reachline) at Configure 2026 · Zeliot Condense x Bosch MPS Kafka telemetry across 214,976 msgs and 411 CAN windows.
               </p>
             </div>
 
@@ -335,17 +335,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <dl className="mt-4 grid grid-cols-2 gap-3 border-y border-line py-3.5">
                 <div>
                   <dt className="text-[11.5px] text-faint">Merged PRs</dt>
-                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">47</dd>
+                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">49</dd>
                 </div>
                 <div>
                   <dt className="text-[11.5px] text-faint">12m GitHub</dt>
                   <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">
-                    <CountUpNumber target={2246} />
+                    <CountUpNumber target={2395} />
                   </dd>
                 </div>
                 <div>
                   <dt className="text-[11.5px] text-faint">npm 30d</dt>
-                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">3,812</dd>
+                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">1,774</dd>
                 </div>
                 <div>
                   <dt className="text-[11.5px] text-faint">Agensi skills</dt>
@@ -354,7 +354,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </dl>
 
               <p className="mt-3 text-[13px] leading-[19px] text-muted">
-                Upstream fixes across 21 repos (including SQLAlchemy Gerrit), 17 npm CLIs, and 12 paid agent skills.
+                Upstream fixes across 23 repos (including SQLAlchemy Gerrit), 17 npm CLIs, and 12 paid agent skills.
               </p>
             </div>
 
@@ -480,7 +480,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <BrandMark id="condense" size={24} framed />
                   <BrandMark id="bosch" size={18} />
                   <span className="text-[13px] font-medium text-muted">
-                    4th Overall (Project Spotlight) · Configure 2026 · Zeliot Condense x Bosch MPS
+                    Top 10 Showcase · Configure 2026 · Zeliot Condense x Bosch MPS
                   </span>
                 </div>
                 <h3 className="mt-3 text-[24px] font-semibold leading-[30px] tracking-[-0.025em] text-ink md:text-[26px] md:leading-[32px]">
@@ -544,6 +544,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <span>Configure 2026 listing</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
+                  <a
+                    href="https://github.com/condense-io/reachline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] items-center gap-1 text-muted underline decoration-line underline-offset-4 hover:text-ink"
+                  >
+                    <span>condense-io/reachline repo</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
 
@@ -591,15 +600,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     onClick={(e) => handleRoute(e, "/work/open-source")}
                     className="hover:underline"
                   >
-                    47 merged upstream changes across 21 repositories
+                    49 merged upstream changes across 23 repositories
                   </a>
                 </h3>
               </div>
 
               <div className="numeral flex flex-wrap gap-x-5 gap-y-1 font-mono text-[13px] text-muted">
-                <span>46 GitHub + 1 Gerrit (SQLAlchemy)</span>
-                <span>17 npm CLIs (3,812 / 30d)</span>
-                <span>2,246 contributions (12m)</span>
+                <span>48 GitHub + 1 Gerrit (SQLAlchemy)</span>
+                <span>17 npm CLIs (1,774 / 30d)</span>
+                <span>2,395 contributions (12m)</span>
               </div>
             </div>
 

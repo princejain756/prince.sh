@@ -190,7 +190,7 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
               <div className="flex items-center gap-2.5 text-[13px] font-medium text-muted">
                 <BrandMark id="condense" size={22} framed />
                 <BrandMark id="bosch" size={18} />
-                <span>4th Overall (Project Spotlight) · Configure 2026 · Zeliot Condense x Bosch MPS</span>
+                <span>Top 10 Official Showcase (condense-io/reachline) · Configure 2026 · Zeliot Condense x Bosch MPS</span>
               </div>
               <h1 className="mt-2.5 text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] text-ink md:text-[48px]">
                 REACHLINE
@@ -263,6 +263,15 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
+                href="https://github.com/condense-io/reachline"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-line bg-surface px-5 py-2 font-medium text-ink hover:border-control hover:bg-subtle"
+              >
+                <span>Official condense-io/reachline repo</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
                 href="https://www.condense.io/configure-2026"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -289,18 +298,18 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
                 Open Source &amp; Developer CLIs
               </h1>
               <p className="prose-measure mt-3.5 text-[17px] leading-[27px] text-muted">
-                47 merged upstream changes across 21 external repositories (46 GitHub merges in 20 external repos plus 1 SQLAlchemy merge via Gerrit) alongside 17 published npm CLIs for AI agent evaluation, MCP policy enforcement, and static code hygiene.
+                49 merged upstream changes across 23 external repositories (48 GitHub merges in 22 external repos plus 1 SQLAlchemy merge via Gerrit) alongside 17 published npm CLIs for AI agent evaluation, MCP policy enforcement, and static code hygiene.
               </p>
             </div>
 
             <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-line bg-surface p-4 lg:col-span-5">
               <div>
                 <dt className="text-[13px] text-faint">Merged PRs</dt>
-                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">47 (21 repos)</dd>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">49 (23 repos)</dd>
               </div>
               <div>
                 <dt className="text-[13px] text-faint">12m contributions</dt>
-                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">2,246</dd>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">2,395</dd>
               </div>
               <div>
                 <dt className="text-[13px] text-faint">npm packages</dt>
@@ -308,7 +317,7 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
               </div>
               <div>
                 <dt className="text-[13px] text-faint">npm 30d window</dt>
-                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">3,812 downloads</dd>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">1,774 downloads</dd>
               </div>
             </dl>
           </header>

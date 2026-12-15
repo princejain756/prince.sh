@@ -27,14 +27,14 @@ export function getSeoManifest() {
         route: "/work/reachline",
         title: "REACHLINE Telemetry | Prince Jain",
         description:
-          "4th Place Overall at Configure 2026 (Bosch x Zeliot): 214,976 Kafka messages processed at 11 ms p50 and 18 ms p95 with zero restart duplicates.",
+          "Top 10 Showcase at Configure 2026 (condense-io/reachline, Bosch x Zeliot): 214,976 Kafka messages processed at 11 ms p50 and 18 ms p95 with zero restart duplicates.",
       },
       {
         slug: "open-source",
         route: "/work/open-source",
         title: "Open Source & CLIs | Prince Jain",
         description:
-          "48+ merged upstream pull requests across LiteLLM, Arize Phoenix, DataFusion, Arrow, LanceDB, and reqwest plus 17 published npm developer CLIs.",
+          "49 merged upstream pull requests across 23 repos (LiteLLM, Arize Phoenix, OpenAPITools, DataFusion, Arrow, LanceDB, reqwest) plus 17 published npm CLIs.",
       },
     ],
   };
