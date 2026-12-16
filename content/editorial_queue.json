@@ -126,7 +126,8 @@
         "ai-gateway-17-providers"
       ],
       "targetSolution": "/solutions/self-hosted-ai-gateway",
-      "status": "planned"
+      "status": "published",
+      "publishedAt": "2026-12-16"
     },
     {
       "id": "T010",

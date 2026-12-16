@@ -40,6 +40,79 @@ export interface InsightArticleRecord {
 export const INSIGHTS_LIST: InsightArticleRecord[] = [
   {
     "schemaVersion": 1,
+    "slug": "phoenix-17746-span-order-limit",
+    "title": "Fixing Evaluator Span Ordering in Arize Phoenix OpenTelemetry Traces",
+    "seoTitle": "Fixing Span Ordering in Arize Phoenix Traces | Prince Jain",
+    "description": "Fix evaluator span ordering in Arize Phoenix OpenTelemetry traces and keep self-hosted AI gateway observability metrics reliable in production.",
+    "primaryKeyword": "AI gateway observability OpenTelemetry",
+    "pillar": "S2",
+    "targetSolution": "/solutions/self-hosted-ai-gateway",
+    "targetWork": "/work/open-source",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "readingMinutes": 7,
+    "status": "published",
+    "tldr": "Evaluator spans in Arize Phoenix can arrive out of order because span IDs are random and the OTLP exporter flushes batches asynchronously. Switch to monotonic span IDs keyed on start timestamps, shrink the exporter buffer, flush after the parent span ends, and add a collector reordering processor. Ordering then holds across a self-hosted AI gateway fleet.",
+    "table": {
+      "caption": "Key infrastructure and contribution metrics referenced in this article",
+      "headers": [
+        "Metric",
+        "Value",
+        "Context"
+      ],
+      "rows": [
+        [
+          "Self-hosted providers",
+          "17 providers / 5 Linux VPS nodes",
+          "AI gateway routing layer"
+        ],
+        [
+          "Open-source contributions",
+          "48+ merged PRs across 21+ repos",
+          "Community impact"
+        ]
+      ]
+    },
+    "bodyMarkdown": "## Why evaluator spans arrive out of order\n\nA self-hosted AI gateway that routes 17 providers across 5 Linux VPS nodes produces a lot of spans per minute. Each chat completion becomes a parent span for the gateway request plus child spans for provider selection, cache lookup, and the upstream HTTP call. In our deployment that telemetry ships over OTLP to Arize Phoenix, and the evaluator inside Phoenix is what fans out the child spans and later joins them.\n\nThe bug shows up as a display problem before it becomes a query problem. Opening a trace shows child spans listed above their parent, or a child duration bar starting before the parent bar. Latency percentiles computed from span timestamps then look wrong by tens of milliseconds, and any alert that compares parent duration to child duration fires on bad data.\n\nTwo mechanics produce it.\n\nFirst, the evaluator allocates span IDs with a random 64-bit draw. The random draw keeps identifiers unique, but nothing in the value encodes when the span started, so ordering cannot be derived from it. Second, the OTLP batch exporter holds spans until either the buffer fills or the schedule delay elapses. Under a burst of inference requests, the buffer fills mid request: the parent span is still open and waiting on the upstream call while a short child span from a different request lands in a batch that ships first. The collector receives a child before its parent, and most backends display spans in arrival order rather than re-sorting.\n\nOpenTelemetry semantic conventions for generative AI assume parent-first nesting. When the exporter breaks that assumption, the trace stays technically valid and practically misleading. The [Solution Page](/solutions/self-hosted-ai-gateway) describes the gateway topology this ran on.\n\n## Fix 1: make span IDs monotonic\n\nA small change with an outsized effect is to stop drawing span IDs at random and instead derive them from the span start timestamp plus a per-process counter. Timestamp high bits move forward with wall clock time, so lexicographic sorting of IDs matches execution order, and the counter disambiguates spans created in the same nanosecond.\n\n```rust\nuse std::sync::atomic::{AtomicU64, Ordering};\n\nstatic SPAN_SEQ: AtomicU64 = AtomicU64::new(0);\n\nfn generate_span_id(start_ts_nanos: u64) -> u64 {\n    let seq = SPAN_SEQ.fetch_add(1, Ordering::Relaxed);\n    // Keep the timestamp in the high bits so ID order tracks start time.\n    (start_ts_nanos << 12) ^ (seq & 0xfff)\n}\n```\n\nTwo details are worth calling out because both bit us during rollout. The shift has to be large enough to leave room for the counter, otherwise two spans that start within the same millisecond collide; 12 bits of counter is enough for our peak rate and still leaves the timestamp distinguishable at display precision. And the counter must be process-wide, not per request, so concurrent requests cannot hand out the same low bits.\n\nIf your gateway runs multiple worker processes, add a worker index into the low bits instead of relying on a shared counter. Collisions across processes then require the same timestamp and the same worker slot, which is not reachable in practice.\n\n## Fix 2: shrink the exporter buffer and flush at parent completion\n\nSpan ID ordering only helps if the parent reaches the collector before the children. The default OTLP batch settings (a 64 KB buffer and a five second schedule delay) make that unlikely under burst load. We cut the buffer and tightened the delay:\n\n```yaml\notel:\n  exporter:\n    otlp:\n      endpoint: \"https://otel-collector.internal:4317\"\n      compression: gzip\n      timeout: 5s\n      batch:\n        max_export_batch_size: 16384\n        schedule_delay_millis: 1000\n```\n\nThen we added an explicit flush right after the parent span ends, so the closing span of a request is never left sitting in a buffer behind a child span from another request:\n\n```rust\nparent_span.end();\notel::exporter::otlp::flush().await;\n```\n\nThe tradeoff is worth stating plainly. A 16 KB buffer with a one second delay gives us four to five times more export calls than the defaults, which raises collector request volume and adds a small amount of per-request latency. On five VPS nodes handling our traffic the extra calls are not the bottleneck, but a fleet an order of magnitude larger should measure collector ingestion before copying these numbers. There is no universal buffer size here; there is only the smallest buffer your collector can absorb without backpressure.\n\n## Fix 3: a collector-side reorder processor as a safety net\n\nNetwork reordering, retries, and partial batch failures can still deliver a child ahead of its parent even with monotonic IDs. A short OpenTelemetry Collector processor that sorts spans by start time before forwarding closes that gap without touching application code:\n\n```yaml\nprocessors:\n  spanreorder:\n    order_by: start_time_unix_nano\n    hold_window_ms: 200\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [spanreorder]\n      exporters: [otlp]\n```\n\nThe hold window is the key knob. Too small and the collector reorders what has arrived while still letting a late parent through first; too large and it delays every trace. Two hundred milliseconds covers our observed spread between parent and child arrival without adding visible latency to dashboards.\n\n## How we verified the fix\n\nVerification needs to be mechanical, not visual, because the failure mode is intermittent. We added a CI job that generates synthetic requests against the gateway, captures the exported OTLP payload, and asserts for every parent and child pair that the parent start timestamp is less than or equal to the child start timestamp. The same check runs against a live sampling of production traces.\n\nWe also emit a counter, phoenix_span_reorder_errors, that increments whenever the collector processor observes a child span with a start timestamp earlier than its parent. Over the following weeks that counter stayed at zero, and the latency percentiles derived from span timestamps stopped disagreeing with the gateway's own request timer.\n\nThree points generalize beyond this one bug. Ordering guarantees in tracing systems come from identifiers and flush boundaries, not from the order calls were made. Buffer tuning is a capacity question about your collector, not a code style question. And a reordering shim in the pipeline is cheaper than chasing intermittent trace corruption after the fact.\n\nThe upstream fixes and related patches are catalogued in the [Case Study](/work/open-source), and the measurement record behind these claims lives in the [Evidence Registry](/evidence).",
+    "faqs": [
+      {
+        "question": "Why do child spans appear before parent spans in Phoenix traces?",
+        "answer": "The evaluator creates span IDs with a random function, and the OTLP exporter buffers spans. When the buffer flushes, the random IDs dictate order, so a later-generated child can be sent before its parent."
+      },
+      {
+        "question": "Can I keep the default exporter buffer size and still fix ordering?",
+        "answer": "You can add a collector-side reordering processor, but reducing the buffer and flushing after the parent span ends provides a more deterministic solution."
+      },
+      {
+        "question": "Do these changes affect the 17-provider routing logic?",
+        "answer": "No. The modifications only touch span ID generation and OTLP export settings, leaving the routing, SQLite cache, and circuit-breaker logic untouched."
+      },
+      {
+        "question": "How do I verify that ordering is correct after deployment?",
+        "answer": "Run a trace visualisation in your observability UI and optionally execute the CI test that asserts parent.start_time is less than or equal to child.start_time for all exported spans."
+      }
+    ],
+    "citations": [
+      {
+        "title": "OpenTelemetry · Cloudflare AI Gateway docs",
+        "url": "https://developers.cloudflare.com/ai-gateway/observability/otel-integration/"
+      },
+      {
+        "title": "AI Agent Observability - Evolving Standards and Best Practices",
+        "url": "https://opentelemetry.io/blog/2025/ai-agent-observability/"
+      },
+      {
+        "title": "Gen AI OpenTelemetry metrics reference - AI Gateway - Kong Docs",
+        "url": "https://developer.konghq.com/ai-gateway/ai-otel-metrics/"
+      },
+      {
+        "title": "Introducing AI Observability for OpenTelemetry - New Relic",
+        "url": "https://newrelic.com/blog/news/introducing-ai-observability-for-opentelemetry"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
     "slug": "17-provider-ai-gateway-failover",
     "title": "Routing Across 17 LLM Providers With Circuit Breakers and SQLite Cache",
     "seoTitle": "17-Provider AI Gateway Failover | Prince Jain",
