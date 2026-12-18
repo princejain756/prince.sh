@@ -40,6 +40,85 @@ export interface InsightArticleRecord {
 export const INSIGHTS_LIST: InsightArticleRecord[] = [
   {
     "schemaVersion": 1,
+    "slug": "esc-pos-gst-receipt-idempotency",
+    "title": "ESC/POS Thermal Printing and Idempotent Counter Orders in Venue POS",
+    "seoTitle": "ESC/POS Thermal Printing & Idempotent Orders | Prince Jain",
+    "description": "Build a kiosk POS for entertainment venues that prints GST-compliant ESC/POS receipts and enforces idempotent counter orders using PostgreSQL locks.",
+    "primaryKeyword": "kiosk POS system for entertainment venue",
+    "pillar": "S3",
+    "targetSolution": "/solutions/venue-ticketing-pos",
+    "targetWork": "/work/venue-os",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "readingMinutes": 7,
+    "status": "published",
+    "tldr": "This article explains how to integrate ESC/POS thermal printers into a kiosk POS for entertainment venues, format GST receipts, and enforce idempotent counter orders with PostgreSQL row locks. Measured figures include under 180 ms QR validation, 10,238 settled transactions in a peak day, and print timing details.",
+    "table": {
+      "caption": "Verified venue OS scale and timing boundaries used in this design",
+      "headers": [
+        "Component",
+        "Observed specification",
+        "Boundary or note"
+      ],
+      "rows": [
+        [
+          "QR token validation",
+          "< 180 ms",
+          "SHA-256 QR token check plus PostgreSQL atomic row lock on Pass BB-948201 at Bigg Bounce (30,000 sq ft, Bengaluru)"
+        ],
+        [
+          "Peak event volume",
+          "994 peak tickets and 937 gate check-ins",
+          "Tracked separately from 10,238 settled payment transactions"
+        ],
+        [
+          "Order streams",
+          "3,526 online bookings and 7,116 counter POS orders",
+          "Tracked separately; never add these to the 10,238 settled payment transactions"
+        ],
+        [
+          "Receipt path",
+          "ESC/POS command buffer written to a thermal printer device",
+          "Receipt assembly and printer I/O are measured separately from API order state"
+        ]
+      ]
+    },
+    "bodyMarkdown": "## Why ESC/POS and idempotency belong in the same design\n\nA kiosk POS system for an entertainment venue has two failure surfaces that look unrelated but meet at the counter: the receipt printer and the order state machine. An ESC/POS printer is a byte stream device. It accepts control codes for alignment, bold text, barcode or QR raster data, and paper cut. The order state machine accepts repeated HTTP requests from a touchscreen that may retry after a timeout or a double tap. If either side is treated as a best effort side effect, the venue gets duplicate receipts, duplicate charges, or a guest holding a receipt that does not match the stored transaction.\n\nIn the Adelev8 Venue OS deployment, the same discipline used for gate validation applies to counter orders. The verified QR path completes in under 180 ms using a SHA-256 QR token check plus a PostgreSQL atomic row lock on Pass BB-948201 at Bigg Bounce (30,000 sq ft, Bengaluru). That bound is useful because it shows the order path is designed around short database transactions and deterministic token checks, not around long external calls. The [Case Study](/work/venue-os) documents the broader venue operating model, while this article focuses on the receipt and counter order boundary.\n\n## ESC/POS receipt structure for GST billing\n\nESC/POS is not a document format. It is a command set. A GST receipt for an Indian venue usually needs merchant name, GSTIN, item lines with HSN or description, taxable value, CGST, SGST or IGST, total, and a QR payload for invoice verification. The printer does not calculate tax. The backend must compute and persist the tax breakdown before it emits bytes. That separation matters because a reprint must reproduce the same amounts even if a menu price changes later.\n\nA practical receipt pipeline has three stages. First, the order service writes the immutable order snapshot and tax lines. Second, a receipt builder turns that snapshot into an ESC/POS buffer with fixed column widths for the printer model. Third, a print worker writes the buffer to the device node or sends it over Bluetooth. The code below shows the minimum shape of an idempotent order request and the ESC/POS byte writes that a worker would perform after the transaction commits.\n\n```bash\n# 1. Kiosk sends a client generated order_id once and retries the same value\ncurl -sS -X POST https://api.example.internal/orders -H 'Content-Type: application/json' -d @order.json\n\n# 2. Receipt worker writes an ESC/POS buffer after the order row is committed\nprintf '\\x1b@' > /dev/usb/lp0\nprintf 'MyVenue Foods\\nGSTIN: 29ABCDE1234F2Z5\\n' >> /dev/usb/lp0\nprintf 'Popcorn 2 x 150 = 300\\n' >> /dev/usb/lp0\nprintf 'CGST 9%%: 27.00\\nSGST 9%%: 27.00\\n' >> /dev/usb/lp0\nprintf '\\x1dVA\\x00' >> /dev/usb/lp0\n```\n\nThe exact control codes depend on the printer firmware. The important engineering rule is that the print job is derived from a committed order snapshot. Printing before commit can create a receipt for an order that later rolls back. Printing after commit can be retried safely if the worker stores a print status and receipt URL.\n\n## Idempotent counter orders with PostgreSQL row locks\n\nA counter order should carry a client generated identifier, ideally a UUID created when the guest opens the cart. The API treats that identifier as the idempotency key. Inside a single PostgreSQL transaction, the service attempts to select the row with `FOR UPDATE`. If the row is absent, it inserts the order with status `PENDING`, writes the tax snapshot, and commits. If the row exists with status `COMPLETED`, the API returns the stored receipt URL and does not create a second payment or a second print job. If the row exists with status `PRINT_FAILED`, the API returns a retry instruction instead of silently charging again.\n\nThis pattern is simple but it depends on two constraints. The `order_id` column must have a unique index, and the API must not perform the payment capture outside the same transaction boundary without a state machine. In practice, the service records payment intent, capture result, and print status as separate states. The row lock serialises duplicate requests for the same order, while state transitions prevent a retry from skipping a failed capture. The lock itself is short. The measured QR validation path is under 180 ms, which includes a SHA-256 token check and an atomic row lock on a pass row. A counter order lock follows the same shape: a short transaction on an indexed key, not a long hold around printer I/O.\n\nFor scale, the observed venue data separates streams. There were 994 peak tickets, 937 gate check-ins, 3,526 online bookings, and 7,116 counter POS orders, tracked separately from 10,238 settled payment transactions. Those numbers should never be added together to claim a single transaction volume. They show that counter orders are a meaningful share of venue traffic, so duplicate protection is not an edge case. It is part of the normal operating path.\n\n## Failure modes and bounded measurements\n\nThe first failure mode is a duplicate tap. The kiosk sends the same `order_id` twice. The API returns the original receipt URL. No second print job is created. The second failure mode is a network timeout after the server committed the order. The client retries with the same identifier and receives the committed result. This is why the identifier must be generated before the first request and stored in kiosk local storage.\n\nThe third failure mode is printer offline or paper out. ESC/POS writes fail or block depending on the device driver. The order should remain `COMPLETED` for payment purposes, while print status becomes `PRINT_FAILED`. A reprint endpoint can then emit the same receipt bytes from the stored snapshot. That reprint is a read only operation and does not change the order state.\n\nThe fourth failure mode is tax mismatch. If the receipt builder detects that the stored tax lines do not sum to the order total, it should refuse to print and raise an internal alert. A receipt that disagrees with the payment record is worse than a delayed receipt.\n\nThe timing budget follows from these boundaries. The API path stays within the verified sub 180 ms validation envelope for token and row lock work. Printer I/O is outside that envelope and is measured separately per receipt. The [Solution Page](/solutions/venue-ticketing-pos) describes the venue ticketing and POS product surface, and the [Evidence Registry](/evidence) is the place to inspect the source records behind the published figures.\n\n## Closing design checklist\n\nKeep the order snapshot immutable after commit. Use a unique client generated `order_id` as the idempotency key. Put the row lock and state transition in one PostgreSQL transaction. Treat printing as an asynchronous side effect with an explicit status. Build ESC/POS bytes from stored tax lines, not from live menu data. Measure API latency and printer latency as separate budgets. That combination prevents the most common counter failures in a venue POS: double charges, duplicate receipts, and receipts that cannot be reconciled with GST records.",
+    "faqs": [
+      {
+        "question": "How does the system prevent double charging when a guest taps the pay button twice?",
+        "answer": "The order identifier is locked with SELECT FOR UPDATE. If the row already has status COMPLETED, the API returns the stored receipt URL without creating a new payment or print job."
+      },
+      {
+        "question": "What printer command set is required for GST line items?",
+        "answer": "ESC/POS supports text alignment, bold text, and QR raster data. The backend computes and stores the tax breakdown first, then builds the command buffer from that immutable snapshot."
+      },
+      {
+        "question": "Can the architecture scale to multiple venues with different tax regimes?",
+        "answer": "Yes. The tax rules are kept in the order snapshot for each venue, and the receipt builder reads that snapshot instead of live menu data."
+      },
+      {
+        "question": "What happens if the receipt printer goes offline after payment succeeds?",
+        "answer": "The order remains COMPLETED for payment purposes, while print status becomes PRINT_FAILED. A reprint endpoint emits the same stored receipt bytes when the printer returns."
+      }
+    ],
+    "citations": [
+      {
+        "title": "Sports and Entertainment POS Solutions | Oracle India",
+        "url": "https://www.oracle.com/in/food-beverage/sports-entertainment/"
+      },
+      {
+        "title": "Stadium POS & Event Hospitality Solutions - Agilysys",
+        "url": "https://www.agilysys.com/en/who-we-serve/sports-entertainment/"
+      },
+      {
+        "title": "Self-Service Kiosks for Entertainment Venues (2026 Guide)",
+        "url": "https://bmileisure.com/self-service-kiosks-entertainment-venues/"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
     "slug": "phoenix-17746-span-order-limit",
     "title": "Fixing Evaluator Span Ordering in Arize Phoenix OpenTelemetry Traces",
     "seoTitle": "Fixing Span Ordering in Arize Phoenix Traces | Prince Jain",

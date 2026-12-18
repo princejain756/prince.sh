@@ -141,7 +141,8 @@
         "venue-os-qr-180ms"
       ],
       "targetSolution": "/solutions/venue-ticketing-pos",
-      "status": "planned"
+      "status": "published",
+      "publishedAt": "2026-12-18"
     },
     {
       "id": "T011",
