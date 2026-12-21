@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "slug": "booking-pos-gate-ledger-reconciliation",
+  "title": "Separating Bookings, Counter POS Orders, and Payment Transactions in Venue Ledgers",
+  "seoTitle": "Venue Ticketing POS Software India: Ledger Split | Prince Jain",
+  "description": "How Adelev8 separates online bookings, counter POS orders, and settled payment transactions in venue ledgers, with reconciliation rules and gate check-ins.",
+  "primaryKeyword": "venue ticketing POS software India",
+  "pillar": "S3",
+  "targetSolution": "/solutions/venue-ticketing-pos",
+  "targetWork": "/work/venue-os",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "readingMinutes": 7,
+  "status": "published",
+  "tldr": "A venue ticketing POS software in India should keep three ledgers distinct: 3,526 online bookings, 7,116 counter POS orders, and 10,238 settled payment transactions from Adelev8 Venue OS observation. Never add those counts together. Reconcile by immutable order IDs, payment intents, and gate check-ins (937 of 994 peak tickets) before daily close.",
+  "table": {
+    "caption": "Separate ledgers observed in Adelev8 Venue OS: counts represent different scopes and must not be summed.",
+    "headers": [
+      "Ledger",
+      "What it records",
+      "Reconciliation key"
+    ],
+    "rows": [
+      [
+        "Online bookings",
+        "3,526 reservations and ticket allocations from web or partner channels",
+        "booking_id + inventory_hold_id"
+      ],
+      [
+        "Counter POS orders",
+        "7,116 venue-counter orders and printed tokens",
+        "order_id + terminal_id + shift_id"
+      ],
+      [
+        "Payment transactions",
+        "10,238 settled payment transactions with provider and settlement references",
+        "txn_id + psp_reference"
+      ],
+      [
+        "Gate check-ins",
+        "937 admissions against 994 peak tickets at event entry",
+        "ticket_id + scanner_device_id"
+      ]
+    ]
+  },
+  "bodyMarkdown": "Most searches for venue ticketing POS software India return feature grids: counter billing, QR tickets, GST invoices, scanners. The harder question is accounting. A venue does not have one kind of transaction. It has bookings, counter orders, payment transactions, and gate check-ins. If those records share one mutable `sales` table, event-day reporting drifts and reconciliation turns into a manual spreadsheet. The observed Adelev8 Venue OS workload shows the problem clearly: 3,526 online bookings and 7,116 counter POS orders tracked separately from 10,238 settled payment transactions. Those counts are different scopes. Never add them together.\n\n## Why a single transaction table hides real venue behavior\n\nAn online booking is an inventory commitment. It may be paid later, partially paid, refunded, or settled through a payment gateway callback. A counter POS order is a sales document tied to a terminal and a cashier shift. It can contain multiple items, a ticket bundle, or add-on sales. A payment transaction is a money movement with a provider reference, status, and settlement time. One order can produce multiple transaction rows, and one transaction can pay for more than one order in some retail flows. Treating all three as the same row makes totals ambiguous: is 10,238 the number of sales, the number of payments, or the number of successful captures? A venue ticketing POS system must answer each question with its own ledger.\n\nIndian venue operations add another split: online channels versus counter channels. The same event can sell through a public booking page, a partner allocation, and a walk-in counter. GST invoice numbering, shift close, and cash drawer counts also follow distinct rules. If the counter order count is grouped with online bookings, an operator cannot tell whether a gap comes from inventory, payment settlement, or a missing print. The [venue ticketing POS solution](/solutions/venue-ticketing-pos) approach is to keep those ledgers separate and join them only by immutable IDs.\n\n## Model the three ledgers with immutable references\n\nUse separate tables and explicit foreign keys, not a generic `orders` table with a `type` enum. The schema below shows the minimum shape I would review in a venue POS codebase. The booking table owns inventory commitment, the POS order table owns counter fulfillment, and the payment table owns settlement evidence.\n\n```sql\ncreate table bookings (\n  booking_id uuid primary key,\n  channel text not null,\n  inventory_hold_id uuid not null,\n  status text not null\n);\n\ncreate table pos_orders (\n  order_id uuid primary key,\n  terminal_id text not null,\n  shift_id uuid not null,\n  booking_id uuid null references bookings(booking_id),\n  status text not null\n);\n\ncreate table payment_transactions (\n  txn_id uuid primary key,\n  psp_reference text not null,\n  booking_id uuid null references bookings(booking_id),\n  order_id uuid null references pos_orders(order_id),\n  amount_minor bigint not null,\n  txn_type text not null,\n  settled_at timestamptz\n);\n```\n\nThree rules matter more than column names. First, IDs are generated by the backend, not by the terminal or browser, so retries cannot create duplicate records. Second, status transitions are append-only events where practical, and a final status is derived from events. Third, every payment transaction stores both the internal parent ID and the provider reference. A unique index on provider reference plus transaction type protects against duplicate settlement callbacks. For deeper implementation notes, the [Venue OS case study](/work/venue-os) walks through how these joins are exposed in operations views.\n\n## Reconciliation rules for event day\n\nAt close, run three counts separately. A reconciliation view should return one row per ledger, not a single grand total.\n\n```sql\nselect 'online_booking' as ledger, count(*) from bookings where event_id = $1\nunion all\nselect 'counter_pos_order', count(*) from pos_orders where event_id = $1\nunion all\nselect 'settled_payment_txn', count(*) from payment_transactions where event_id = $1 and txn_type = 'settle';\n```\n\nThis query is intentionally a union, not a sum. The 10,238 settled transactions are a payment ledger fact, not a promise that 3,526 plus 7,116 equals it. A split payment, retry, refund, or settlement adjustment changes the payment count without creating a new booking or counter order. The reverse is also true: an unpaid counter order exists before any payment transaction does.\n\nThree failure modes show up in audits. First, terminal clock skew: two terminals on different times can produce duplicate order numbers for the same shift. Use a shift UUID plus a terminal sequence. Second, offline counters: a POS terminal queues orders locally, then syncs in batches. Acceptance must be idempotent, and the synced order must keep its original `created_at` and payment intent. Third, refunds after settlement: a refund should create a new payment transaction with a reference to the original capture, not edit the capture row. If the original row is overwritten, online booking and counter reconciliation both lose their audit trail.\n\nGate check-ins need the same treatment. In the observed workload, the peak event had 994 tickets and 937 gate check-ins. The gap between 994 peak tickets and 937 gate check-ins is an operational signal, not an automatic payment adjustment. A ticket can be re-scanned, voided, transferred, or simply not scanned at entry. Join gate scans to tickets, then tickets to bookings or counter orders, instead of matching scans directly to payment transactions. The [Evidence Registry](/evidence) documents the observation scope and cautions against summing the ledgers.\n\n## What to require in a venue ticketing POS software India evaluation\n\nUse a short evaluation script on the demo data:\n\n- Can the system show separate counts for online bookings, counter POS orders, and settled payment transactions without a combined total?\n- Does every counter order carry a terminal ID and shift ID, and does every payment transaction carry a provider reference?\n- Does a retried payment callback fail safely without creating a second transaction?\n- Can an operator trace a scanned ticket back to a booking or counter order in one query?\n- Are refunds and void tickets append-only records with a link to the original document?\n- Does the daily close view show inventory, sales, payment, and gate counts side by side without implying they must match?\n\nIf a vendor cannot answer those questions, the demo is only a billing screen. For Indian venues, the real requirement is controlled separation: online bookings, counter POS orders, payment transactions, and gate entries each get a ledger, a join path, and a close procedure. The [venue ticketing POS solution](/solutions/venue-ticketing-pos) and [Venue OS case study](/work/venue-os) show the architecture I use at Adelev8. No ledger should be forced to pretend it is another.",
+  "faqs": [
+    {
+      "question": "Why should online bookings and counter POS orders be tracked separately in a venue ledger?",
+      "answer": "They represent different commitments and fulfillment paths. Adelev8 Venue OS observed 3,526 online bookings and 7,116 counter POS orders, tracked separately from 10,238 settled payment transactions. Summing those counts loses refunds, split payments, and shift accountability."
+    },
+    {
+      "question": "What is the difference between a counter POS order and a payment transaction?",
+      "answer": "A counter POS order is a sales document tied to a terminal and shift. A payment transaction is a settled money movement with a provider reference. One order can have retries, split captures, or refunds, so the counts rarely match."
+    },
+    {
+      "question": "How should gate check-ins reconcile against tickets?",
+      "answer": "Join gate scans to ticket IDs, then to the booking or counter order that issued the ticket. At peak, Venue OS observed 994 tickets and 937 gate check-ins, so the gap should be reviewed as an operational signal, not forced into a payment total."
+    },
+    {
+      "question": "What should buyers check in venue ticketing POS software India evaluations?",
+      "answer": "Ask for separate ledger views, immutable IDs, idempotent retry handling, shift and terminal IDs, append-only refunds, and a daily close screen that shows inventory, sales, payment, and gate counts without a single combined total."
+    }
+  ],
+  "citations": [
+    {
+      "title": "Adelev8 Venue OS Ops Sandbox",
+      "url": "https://panel.adelev8.com/ops/sandbox"
+    },
+    {
+      "title": "PostgreSQL Documentation: Constraints",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    },
+    {
+      "title": "Stripe API Reference: Idempotent Requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests"
+    }
+  ]
+}
