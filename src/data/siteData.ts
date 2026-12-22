@@ -170,7 +170,7 @@ export const SITE_META = {
   elevenLabsVoice1Url: "https://elevenlabs.io/app/voice-library?voiceId=nlfCCF4tMv8BmJx9arPO",
   elevenLabsVoice2Url: "https://elevenlabs.io/app/voice-library?voiceId=AMYtAh0F0P3iH1uImfZh",
   agensiUrl: "https://www.agensi.io",
-  metricsDate: "Counts updated 2026-12-07 via GitHub, npm, YouTube, and App Store APIs",
+  metricsDate: "Counts updated 2026-12-22 via GitHub, npm, YouTube, and App Store APIs",
 } as const;
 
 export const PROOF_INDEX: ProofItem[] = [
@@ -458,6 +458,18 @@ export const PRESS_FEATURES: PressItem[] = [
 
 export const CREDENTIALS_LIST: CredentialItem[] = [
   {
+    id: "mercor-human-expertise",
+    brandId: "mercor",
+    name: "Building Better AI with Human Expertise",
+    issuer: "Mercor",
+    date: "Dec 22, 2026",
+    code: "MRC-2026-CYKLUD7L",
+    image: "/certs/mercor-human-expertise.webp",
+    thumb: "/certs/thumbs/mercor-human-expertise.webp",
+    verifyUrl: "https://work.mercor.com/learn/verify/MRC-2026-CYKLUD7L",
+    verifyLabel: "Verify on Mercor",
+  },
+  {
     id: "mercor-model-mechanics",
     brandId: "mercor",
     name: "Mastering Model Mechanics",
@@ -600,7 +612,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     brandId: "mercor",
     name: "Mercor",
     handle: "AI Eval Certified",
-    stat: "Mastering Model Mechanics + Agents · Contract Writer",
+    stat: "3 Mercor AI Eval Certs · Contract Writer",
     url: "https://work.mercor.com/learn/verify/MRC-2026-NPWMX9P2",
     category: "Credentials",
   },
@@ -1146,6 +1158,12 @@ export const CLIENT_PLATFORMS = [
 ];
 
 export const CERTIFICATIONS = [
+  {
+    name: "Building Better AI with Human Expertise",
+    issuer: "Mercor (Dec 2026)",
+    code: "MRC-2026-CYKLUD7L",
+    url: "https://work.mercor.com/learn/verify/MRC-2026-CYKLUD7L",
+  },
   {
     name: "Mastering Model Mechanics",
     issuer: "Mercor (Nov 2026)",

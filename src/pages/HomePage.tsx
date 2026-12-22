@@ -194,7 +194,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-black/75 px-3.5 py-2.5 text-white backdrop-blur-md">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-300">
                   <span>VERIFIED SHIPPED WORK</span>
-                  <span>2026-12-15</span>
+                  <span>2026-12-22</span>
                 </div>
                 <p className="numeral mt-1 text-[13px] font-medium text-white">
                   49 Merged PRs · 17 npm CLIs · 7 App Store Apps
