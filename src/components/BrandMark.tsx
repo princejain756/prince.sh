@@ -8,6 +8,8 @@ import {
   siElevenlabs,
   siFastapi,
   siGithub,
+  siGoogle,
+  siGoogleads,
   siInstagram,
   siMedium,
   siNextdotjs,
@@ -84,7 +86,9 @@ export type BrandId =
   | "jayraj"
   | "mulveer"
   | "2thewall"
-  | "amazon";
+  | "amazon"
+  | "google"
+  | "googleads";
 
 interface SimpleIconDef {
   title: string;
@@ -125,6 +129,8 @@ const SIMPLE_ICONS: Partial<Record<BrandId, SimpleIconDef>> = {
   redis: siRedis,
   docker: siDocker,
   fastapi: siFastapi,
+  google: siGoogle,
+  googleads: siGoogleads,
 };
 
 const RASTER_LOGOS: Partial<Record<BrandId, RasterLogoDef>> = {
