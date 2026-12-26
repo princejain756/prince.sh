@@ -70,6 +70,26 @@ export function SolutionsPage({ slug, onNavigate }: SolutionsPageProps) {
                 <span>{active.relatedWorkLabel}</span>
                 <ArrowRight className="h-4 w-4 text-muted" aria-hidden="true" />
               </a>
+              {active.slug === "mcp-reliability-audit" && (
+                <>
+                  <a
+                    href="/diagnostic"
+                    onClick={(e) => go(e, "/diagnostic")}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-surface px-5 py-2 text-[14px] font-medium text-ink transition-colors duration-150 hover:border-control hover:bg-subtle"
+                  >
+                    <span>5-Day Diagnostic ($2,500 intro)</span>
+                    <ArrowRight className="h-4 w-4 text-muted" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="/mcp-index"
+                    onClick={(e) => go(e, "/mcp-index")}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-surface px-5 py-2 text-[14px] font-medium text-ink transition-colors duration-150 hover:border-control hover:bg-subtle"
+                  >
+                    <span>Top 25 MCP Index</span>
+                    <ArrowRight className="h-4 w-4 text-muted" aria-hidden="true" />
+                  </a>
+                </>
+              )}
             </div>
           </header>
 
@@ -186,7 +206,7 @@ export function SolutionsPage({ slug, onNavigate }: SolutionsPageProps) {
         <p className="prose-measure text-[16px] leading-[26px] text-muted">
           Scoped engineering and growth engagements backed by 20+ shipped websites, verified Google/Meta Ads and Search Console results, production venue and ERP stacks, and open-source AI developer CLIs.
         </p>
-        <div className="pt-2">
+        <div className="flex flex-wrap gap-3 pt-2">
           <a
             href="/contact"
             onClick={(e) => go(e, "/contact")}
@@ -194,6 +214,22 @@ export function SolutionsPage({ slug, onNavigate }: SolutionsPageProps) {
           >
             <span>Open project scoping builder</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href="/mcp-index"
+            onClick={(e) => go(e, "/mcp-index")}
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-line bg-surface px-5 py-2 text-[14px] font-medium text-ink transition-colors hover:border-control hover:bg-subtle"
+          >
+            <span>Top 25 MCP Index</span>
+            <ArrowRight className="h-4 w-4 text-muted" aria-hidden="true" />
+          </a>
+          <a
+            href="/diagnostic"
+            onClick={(e) => go(e, "/diagnostic")}
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-line bg-surface px-5 py-2 text-[14px] font-medium text-ink transition-colors hover:border-control hover:bg-subtle"
+          >
+            <span>5-Day MCP Diagnostic</span>
+            <ArrowRight className="h-4 w-4 text-muted" aria-hidden="true" />
           </a>
         </div>
       </header>

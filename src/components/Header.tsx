@@ -15,6 +15,7 @@ interface HeaderProps {
 const NAV_ITEMS = [
   { href: "/#selected-work", id: "#selected-work", label: "Work", isRoute: false },
   { href: "/solutions", id: "/solutions", label: "Solutions", isRoute: true },
+  { href: "/mcp-index", id: "/mcp-index", label: "MCP Index", isRoute: true },
   { href: "/insights", id: "/insights", label: "Insights", isRoute: true },
   { href: "/about", id: "/about", label: "About", isRoute: true },
   { href: "/contact", id: "/contact", label: "Contact", isRoute: true },

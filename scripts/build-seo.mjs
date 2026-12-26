@@ -93,6 +93,8 @@ const routes = [
   { route: "/about", outFile: "about.html", lastmod: today, priority: "0.9", changefreq: "monthly" },
   { route: "/evidence", outFile: "evidence.html", lastmod: today, priority: "0.9", changefreq: "weekly" },
   { route: "/contact", outFile: "contact.html", lastmod: today, priority: "0.95", changefreq: "monthly" },
+  { route: "/mcp-index", outFile: "mcp-index.html", lastmod: today, priority: "0.95", changefreq: "weekly" },
+  { route: "/diagnostic", outFile: "diagnostic.html", lastmod: today, priority: "0.95", changefreq: "weekly" },
   ...manifest.workCases.map((wc) => ({
     route: wc.route,
     outFile: `work/${wc.slug}.html`,
@@ -241,6 +243,8 @@ const llmsTxt = `# ${entity.name}
 - **Role**: ${entity.jobTitle} at ${entity.organizationName} (${entity.organizationUrl})
 - **About & Timeline**: ${BASE_URL}/about
 - **Evidence Registry**: ${BASE_URL}/evidence
+- **Top 25 Official MCP Server Index**: ${BASE_URL}/mcp-index
+- **5-Day MCP & Agent Reliability Diagnostic**: ${BASE_URL}/diagnostic
 - **Project Scoping & Contact**: ${BASE_URL}/contact
 - **Email**: ${entity.email}
 - **Phone / WhatsApp**: ${entity.phone}

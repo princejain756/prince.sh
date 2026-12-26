@@ -7,9 +7,11 @@ import { applyThemeWithoutFreeze, getInitialTheme, type ThemeMode } from "./lib/
 import { AboutPage } from "./pages/AboutPage";
 import { CaseStudyPage, type CaseStudySlug } from "./pages/CaseStudyPage";
 import { ContactPage } from "./pages/ContactPage";
+import { DiagnosticPage } from "./pages/DiagnosticPage";
 import { EvidencePage } from "./pages/EvidencePage";
 import { HomePage } from "./pages/HomePage";
 import { InsightsPage } from "./pages/InsightsPage";
+import { McpIndexPage } from "./pages/McpIndexPage";
 import { SolutionsPage } from "./pages/SolutionsPage";
 import { buildRouteGraph, normalizePathname, resolveRouteMeta } from "./seo/routeSchema";
 
@@ -18,6 +20,8 @@ type ParsedRoute =
   | { kind: "about"; route: "/about" }
   | { kind: "evidence"; route: "/evidence" }
   | { kind: "contact"; route: "/contact" }
+  | { kind: "mcp-index"; route: "/mcp-index" }
+  | { kind: "diagnostic"; route: "/diagnostic" }
   | { kind: "work"; route: string; slug: CaseStudySlug }
   | { kind: "solutions-index"; route: "/solutions" }
   | { kind: "solution"; route: string; slug: string }
@@ -31,6 +35,8 @@ function parseRoute(pathname: string): ParsedRoute {
   if (clean === "/about") return { kind: "about", route: "/about" };
   if (clean === "/evidence") return { kind: "evidence", route: "/evidence" };
   if (clean === "/contact") return { kind: "contact", route: "/contact" };
+  if (clean === "/mcp-index") return { kind: "mcp-index", route: "/mcp-index" };
+  if (clean === "/diagnostic") return { kind: "diagnostic", route: "/diagnostic" };
   if (clean === "/work/venue-os") return { kind: "work", route: clean, slug: "venue-os" };
   if (clean === "/work/reachline") return { kind: "work", route: clean, slug: "reachline" };
   if (clean === "/work/open-source") return { kind: "work", route: clean, slug: "open-source" };
@@ -159,6 +165,8 @@ export function App({ initialPathname }: AppProps) {
       {parsed.kind === "about" && <AboutPage onNavigate={handleNavigate} />}
       {parsed.kind === "evidence" && <EvidencePage onNavigate={handleNavigate} />}
       {parsed.kind === "contact" && <ContactPage onNavigate={handleNavigate} />}
+      {parsed.kind === "mcp-index" && <McpIndexPage onNavigate={handleNavigate} />}
+      {parsed.kind === "diagnostic" && <DiagnosticPage onNavigate={handleNavigate} />}
       {parsed.kind === "work" && <CaseStudyPage slug={parsed.slug} onNavigate={handleNavigate} />}
       {parsed.kind === "solutions-index" && <SolutionsPage slug={null} onNavigate={handleNavigate} />}
       {parsed.kind === "solution" && <SolutionsPage slug={parsed.slug} onNavigate={handleNavigate} />}

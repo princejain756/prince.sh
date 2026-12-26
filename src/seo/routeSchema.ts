@@ -172,6 +172,46 @@ export function resolveRouteMeta(pathname: string): RouteMeta {
     };
   }
 
+  if (clean === "/mcp-index") {
+    const title = "Top 25 Official MCP Server Token & Schema Index | Prince Jain";
+    const description =
+      "Live empirical benchmark of 25 official MCP servers: 688 tools, 1,246,594 schema bytes, and 311,658 pre-prompt tokens measured over stdio with ctxvitals and canimcp.";
+    const url = fullUrlFor("/mcp-index");
+    return {
+      route: "/mcp-index",
+      title,
+      description,
+      robots: DEFAULT_ROBOTS,
+      canonical: url,
+      ogTitle: title,
+      ogDescription: description,
+      ogType: "website",
+      ogUrl: url,
+      twitterTitle: title,
+      twitterDescription: description,
+    };
+  }
+
+  if (clean === "/diagnostic") {
+    const title = "5-Day MCP & Agent Reliability Diagnostic | Prince Jain";
+    const description =
+      "Fixed-scope 5-day engineering audit for production MCP servers and coding-agent runtimes: pre-prompt token tax, cross-client schema drops, guardrail bypasses, and PR-ready patches.";
+    const url = fullUrlFor("/diagnostic");
+    return {
+      route: "/diagnostic",
+      title,
+      description,
+      robots: DEFAULT_ROBOTS,
+      canonical: url,
+      ogTitle: title,
+      ogDescription: description,
+      ogType: "website",
+      ogUrl: url,
+      twitterTitle: title,
+      twitterDescription: description,
+    };
+  }
+
   if (clean === "/solutions") {
     const title = "Web, Marketing & AI Systems Solutions | Prince Jain";
     const description = `${SOLUTIONS_DATA.length} scoped services by Prince Jain: full-stack website & D2C development, Google/Meta Ads & SEO/GEO, MCP audits, self-hosted AI gateways, venue QR turnstile POS, ERPNext v16, Kafka telemetry, and RAG copilots.`;
@@ -532,6 +572,99 @@ export function buildRouteGraph(pathname: string): RouteGraphDocument {
           { name: "Contact", item: fullUrl },
         ]),
         buildFaqNode(fullUrl, CONTACT_PAGE_DATA.faqs),
+      ],
+    };
+  }
+
+  if (clean === "/mcp-index") {
+    const meta = resolveRouteMeta("/mcp-index");
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        ...baseNodes,
+        {
+          "@type": "WebPage",
+          "@id": `${fullUrl}#webpage`,
+          url: fullUrl,
+          name: meta.title,
+          description: meta.description,
+          isPartOf: { "@id": `${BASE_URL}/#website` },
+          about: { "@id": `${BASE_URL}/#person` },
+          mainEntity: { "@id": `${fullUrl}#dataset` },
+          inLanguage: "en",
+        },
+        {
+          "@type": "Dataset",
+          "@id": `${fullUrl}#dataset`,
+          name: "Top 25 Official MCP Server Token & Schema Tax Index",
+          description: meta.description,
+          url: fullUrl,
+          creator: { "@id": `${BASE_URL}/#person` },
+          dateModified: "2026-11-29",
+          keywords: [
+            "Model Context Protocol",
+            "MCP token overhead",
+            "ctxvitals",
+            "canimcp",
+            "mcp-tax",
+            "outputSchema",
+          ],
+        },
+        buildBreadcrumbNode(fullUrl, [
+          { name: "Home", item: `${BASE_URL}/` },
+          { name: "Top 25 MCP Index", item: fullUrl },
+        ]),
+      ],
+    };
+  }
+
+  if (clean === "/diagnostic") {
+    const meta = resolveRouteMeta("/diagnostic");
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        ...baseNodes,
+        {
+          "@type": "WebPage",
+          "@id": `${fullUrl}#webpage`,
+          url: fullUrl,
+          name: meta.title,
+          description: meta.description,
+          isPartOf: { "@id": `${BASE_URL}/#website` },
+          about: { "@id": `${BASE_URL}/#person` },
+          mainEntity: { "@id": `${fullUrl}#service` },
+          inLanguage: "en",
+        },
+        {
+          "@type": "Service",
+          "@id": `${fullUrl}#service`,
+          url: fullUrl,
+          name: "5-Day MCP & Agent Reliability Diagnostic",
+          serviceType: "MCP Server & AI Agent Reliability Audit",
+          description: meta.description,
+          provider: { "@id": `${BASE_URL}/#person` },
+          areaServed: ["IN", "US", "GB", "EU", "SG", "AE"],
+          offers: [
+            {
+              "@type": "Offer",
+              name: "5-Day MCP & Agent Diagnostic (Intro Rate, First 2 Teams)",
+              price: "2500",
+              priceCurrency: "USD",
+              url: fullUrl,
+            },
+            {
+              "@type": "Offer",
+              name: "5-Day MCP & Agent Diagnostic (Standard Rate)",
+              price: "3500",
+              priceCurrency: "USD",
+              url: fullUrl,
+            },
+          ],
+        },
+        buildBreadcrumbNode(fullUrl, [
+          { name: "Home", item: `${BASE_URL}/` },
+          { name: "5-Day MCP Diagnostic", item: fullUrl },
+        ]),
       ],
     };
   }

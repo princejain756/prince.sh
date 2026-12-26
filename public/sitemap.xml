@@ -25,6 +25,18 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://www.prince.sh/mcp-index</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.prince.sh/diagnostic</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://www.prince.sh/work/venue-os</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
