@@ -265,7 +265,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <span className="numeral font-mono text-[11.5px] text-faint">937 gate check-ins</span>
               </div>
               <p className="mt-1 text-[13.5px] leading-[20px] text-muted">
-                Live ticketing, touch kiosks, cashier POS, and QR anti-passback turnstiles (30,000 sq ft, Bengaluru).
+                Direct ticketing, touch kiosks, cashier POS, and QR anti-passback turnstiles (30,000 sq ft, Bengaluru).
               </p>
             </div>
 
@@ -404,6 +404,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         aria-labelledby="selected-work-heading"
         className="border-b border-line pb-14 pt-12 md:pb-[72px] md:pt-16"
       >
+        <span id="projects" className="block scroll-mt-24" aria-hidden="true" />
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-[12px] uppercase tracking-wider text-faint">

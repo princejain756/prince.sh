@@ -113,7 +113,7 @@ export function ClientsShowcase() {
                     rel="noopener noreferrer"
                     className="mt-2 inline-flex items-center gap-1 text-[13px] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent"
                   >
-                    <span>{client.url.replace(/^https?:\/\//, "")}</span>
+                    <span>{client.linkLabel ?? client.url.replace(/^https?:\/\//, "")}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 )}

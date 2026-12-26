@@ -151,7 +151,7 @@ export function VenueEvidenceSwitcher() {
           rel="noopener noreferrer"
           className="inline-flex min-h-[36px] items-center gap-1 text-muted underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-ink"
         >
-          <span>Bigg Bounce booking site</span>
+          <span>Event archive</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>

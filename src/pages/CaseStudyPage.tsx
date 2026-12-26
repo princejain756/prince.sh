@@ -53,7 +53,7 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
                 Adelev8 Venue OS
               </h1>
               <p className="prose-measure mt-3 text-[16px] leading-[25px] text-muted md:text-[17px] md:leading-[26px]">
-                Full-Stack Software Engineer at Adelev8. End-to-end admission, kiosk, point-of-sale, payment reconciliation, and turnstile hardware platform powering Bigg Bounce, a 30,000 sq ft entertainment venue in Bengaluru.
+                Full-Stack Software Engineer at Adelev8. End-to-end admission, kiosk, point-of-sale, payment reconciliation, and turnstile hardware platform built for Bigg Bounce, a 30,000 sq ft entertainment venue in Bengaluru.
               </p>
             </div>
 
@@ -175,7 +175,7 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-line bg-surface px-5 py-2 font-medium text-ink hover:border-control hover:bg-subtle"
               >
-                <span>Open Bigg Bounce</span>
+                <span>Event archive</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

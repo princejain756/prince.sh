@@ -80,6 +80,7 @@ export interface ClientShowcaseItem {
   credit?: string;
   deliverable: string;
   url?: string;
+  linkLabel?: string;
 }
 
 export interface CredentialItem {
@@ -310,7 +311,7 @@ export const VENUE_TABS: VenueTab[] = [
     caption:
       "Redis reserves session slot capacity while Razorpay UPI payment is pending to prevent weekend overselling.",
     proof: "3,526 online orders (Bigg Bounce)",
-    provenance: "Live production storefront (biggbounce.com)",
+    provenance: "Production booking flow (archived)",
   },
   {
     id: "pos",
@@ -378,8 +379,9 @@ export const CLIENTS_SHOWCASE: ClientShowcaseItem[] = [
     logo: "/clients/biggbounce.webp",
     sector: "Entertainment Park",
     credit: "Via Adelev8",
-    deliverable: "Venue OS ticketing, touch kiosks, cashier POS & QR anti-passback turnstiles",
+    deliverable: "Venue OS ticketing, touch kiosks, cashier POS & QR anti-passback turnstiles (event ended)",
     url: "https://biggbounce.com",
+    linkLabel: "Event archive (biggbounce.com)",
   },
   {
     name: "BMW KUN Exclusive",
@@ -1202,7 +1204,7 @@ export const ADDITIONAL_EXPERIENCE: ExperienceItem[] = [
 // APP_STORE_APPS is declared above PORTFOLIO_METRICS.
 
 export const CLIENT_PLATFORMS = [
-  { name: "Bigg Bounce", url: "https://biggbounce.com" },
+  { name: "Bigg Bounce (Event Archive)", url: "https://biggbounce.com" },
   { name: "Saroj Jain", url: "https://sarojjain.com" },
   { name: "Fastrack Karting", url: "https://fastrackkarting.com" },
   { name: "Livetree", url: "https://livetree.in" },

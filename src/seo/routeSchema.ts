@@ -59,7 +59,7 @@ export const WORK_CASE_STUDIES: WorkCaseMeta[] = [
     schemaType: "SoftwareApplication",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web, Linux POS, ESC/POS, Turnstile Hardware",
-    sameAs: ["https://panel.adelev8.com/ops/sandbox", "https://biggbounce.com"],
+    sameAs: ["https://panel.adelev8.com", "https://panel.adelev8.com/ops/sandbox"],
   },
   {
     slug: "reachline",

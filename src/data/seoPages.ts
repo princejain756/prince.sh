@@ -222,7 +222,7 @@ export const ABOUT_PAGE_DATA = {
     {
       question: "What production engineering systems has Prince Jain shipped?",
       answer:
-        "He architected Adelev8 Venue OS powering Bigg Bounce in Bengaluru (under 180 ms QR gate anti-passback, 994 peak-day tickets, 937 same-day check-ins), Dwar for Bangalore Palace, four ERPNext/Frappe stacks, Lekha multi-warehouse inventory sync, and REACHLINE Kafka telemetry (Top 10 official showcase at Configure 2026, condense-io/reachline)."
+        "He architected Adelev8 Venue OS for Bigg Bounce in Bengaluru (under 180 ms QR gate anti-passback, 994 peak-day tickets, 937 same-day check-ins), Dwar for Bangalore Palace, four ERPNext/Frappe stacks, Lekha multi-warehouse inventory sync, and REACHLINE Kafka telemetry (Top 10 official showcase at Configure 2026, condense-io/reachline)."
     },
     {
       question: "Where can teams verify Prince Jain's open-source code and credentials?",
@@ -325,7 +325,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
   {
     metric: "Client Websites & Apple App Store Apps",
     measured: "20+ live client websites · 7 public App Store apps",
-    boundary: "Production storefronts, booking portals, and B2B sites (Bigg Bounce, Saroj Jain, Livetree, Fastrack Karting, BMW KUN Bengaluru, Trusser) plus 7 public iOS/macOS apps.",
+    boundary: "Production storefronts, booking portals, and B2B sites (Saroj Jain, Livetree, Fastrack Karting, BMW KUN Bengaluru, Trusser, plus the archived Bigg Bounce booking portal) plus 7 public iOS/macOS apps.",
     sourceLabel: "Website Development Solution",
     sourceUrl: "https://www.prince.sh/solutions/website-and-ecommerce-development"
   }
@@ -778,7 +778,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
     primaryKeyword: "website development Bengaluru",
     category: "Web & E-Commerce",
     tldr:
-      "Prince Jain builds high-speed websites, D2C e-commerce storefronts, and custom web applications using Next.js 16, React 19, TypeScript, Drizzle ORM, PostgreSQL, and Shopify. Across 20+ live client websites (including Bigg Bounce, Saroj Jain, Livetree, Fastrack Karting, and BMW KUN Exclusive Bengaluru) and 7 public Apple App Store apps, every build prioritizes Core Web Vitals, direct checkout conversion, and clean ownership.",
+      "Prince Jain builds high-speed websites, D2C e-commerce storefronts, and custom web applications using Next.js 16, React 19, TypeScript, Drizzle ORM, PostgreSQL, and Shopify. Across 20+ client websites (including Saroj Jain, Livetree, Fastrack Karting, BMW KUN Exclusive Bengaluru, and the archived Bigg Bounce booking portal) and 7 public Apple App Store apps, every build prioritizes Core Web Vitals, direct checkout conversion, and clean ownership.",
     deliverables: [
       "SSR and static-prerendered Next.js 16 / React 19 websites and custom marketing architectures",
       "D2C Shopify storefronts, custom headless catalogs, and native iOS shopping companion apps",
@@ -860,7 +860,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       {
         question: "What SEO and Google Search Console scale backs this service?",
         answer:
-          "Prince Jain manages a 27-property Google Search Console portfolio, reaching 31.1k clicks, 98.2k impressions, 31.6% average CTR, and 3.2 average position on biggbounce.com plus 201k impressions on sarojjain.com."
+          "Prince Jain manages a 27-property Google Search Console portfolio, recording 31.1k clicks, 98.2k impressions, 31.6% average CTR, and 3.2 average position on biggbounce.com (event archive) plus 201k impressions on sarojjain.com."
       },
       {
         question: "What is GEO and AEO optimization on a website?",

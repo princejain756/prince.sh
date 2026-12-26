@@ -216,7 +216,7 @@ ${routes
 fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemapXml, "utf8");
 
 const verifiedClients = [
-  "Bigg Bounce (https://biggbounce.com): Adelev8 Venue OS ticketing, touch kiosks, cashier POS, sub-180 ms QR gate anti-passback, and Meta CAPI growth",
+  "Bigg Bounce (event archive: https://biggbounce.com; live sandbox: https://panel.adelev8.com/ops/sandbox): Adelev8 Venue OS ticketing, touch kiosks, cashier POS, sub-180 ms QR gate anti-passback, and Meta CAPI growth",
   "Saroj Jain (https://sarojjain.com): D2C ethnic-wear storefront architecture, iOS App Store app (v2.0), internal try-on tooling, CRM, and 201k Search Console impressions",
   "Bangalore Palace / Dwar (https://planmysore.prince.sh): Next.js 16 + Drizzle + PostgreSQL ticketing, QR gate anti-passback, HR payroll, OCR invoices, and GST ledger",
   "My Toy Tree (https://mytoytree.com): ERPNext v16 stack, Stalwart/Mail0 self-hosted mail, and Lekha <500 ms inventory sync across 9 warehouses and 1,001 SKUs",
