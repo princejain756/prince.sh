@@ -17,7 +17,7 @@ const NAV_ITEMS = [
   { href: "/solutions", id: "/solutions", label: "Solutions", isRoute: true },
   { href: "/insights", id: "/insights", label: "Insights", isRoute: true },
   { href: "/about", id: "/about", label: "About", isRoute: true },
-  { href: "/#credentials", id: "#credentials", label: "Credentials", isRoute: false },
+  { href: "/contact", id: "/contact", label: "Contact", isRoute: true },
 ] as const;
 
 export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps) {
@@ -72,16 +72,23 @@ export function Header({ route, theme, onToggleTheme, onNavigate }: HeaderProps)
           </a>
 
           <nav aria-label="Primary sections" className="hidden items-center gap-1 md:flex">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                onClick={(e) => handleSection(e, item)}
-                className="rounded-full px-3.5 py-1.5 text-[13.5px] font-medium text-muted transition-colors duration-150 hover:bg-subtle hover:text-ink"
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const active =
+                item.isRoute && (route === item.href || route.startsWith(`${item.href}/`));
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  onClick={(e) => handleSection(e, item)}
+                  aria-current={active ? "page" : undefined}
+                  className={`rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors duration-150 hover:bg-subtle hover:text-ink ${
+                    active ? "bg-subtle text-ink" : "text-muted"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">

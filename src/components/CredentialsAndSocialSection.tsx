@@ -233,7 +233,7 @@ export function CredentialsAndSocialSection() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="inline-flex items-center gap-2.5 text-[17px] font-semibold text-ink">
             <BrandMark id="amazon" size={26} />
-            <span>Published books on Amazon KDP (7 Kindle &amp; Paperback titles)</span>
+            <span>Published books on Amazon KDP ({KDP_BOOKS.length} Kindle &amp; Paperback titles)</span>
           </h3>
           <a
             href={SITE_META.mediumUrl}
@@ -307,7 +307,7 @@ export function CredentialsAndSocialSection() {
         </div>
 
         {/* 4. Writing, Research & Licensed ElevenLabs Voices */}
-        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <a
             href={SITE_META.mediumUrl}
             target="_blank"
@@ -338,25 +338,7 @@ export function CredentialsAndSocialSection() {
               </span>
               <div className="min-w-0">
                 <p className="font-medium text-ink">Dev.to</p>
-                <p className="truncate font-mono text-[12px] text-faint">22 technical articles</p>
-              </div>
-            </div>
-            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-faint" aria-hidden="true" />
-          </a>
-
-          <a
-            href={SITE_META.substackUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between gap-2 rounded-[8px] border border-line bg-surface px-3.5 py-3 text-[13px] transition-colors hover:border-control hover:bg-row-hover"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-line/70 bg-canvas text-ink">
-                <BrandMark id="substack" size={16} />
-              </span>
-              <div className="min-w-0">
-                <p className="font-medium text-ink">Substack</p>
-                <p className="truncate font-mono text-[12px] text-faint">Engineering essays</p>
+                <p className="truncate font-mono text-[12px] text-faint">24 technical articles</p>
               </div>
             </div>
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-faint" aria-hidden="true" />

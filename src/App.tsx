@@ -1,19 +1,23 @@
 import { useEffect, useState } from "react";
 import { Header } from "./components/Header";
-import { HomePage } from "./pages/HomePage";
-import { CaseStudyPage, type CaseStudySlug } from "./pages/CaseStudyPage";
-import { AboutPage } from "./pages/AboutPage";
-import { EvidencePage } from "./pages/EvidencePage";
-import { SolutionsPage } from "./pages/SolutionsPage";
-import { InsightsPage } from "./pages/InsightsPage";
-import { ABOUT_PAGE_DATA, SOLUTIONS_DATA } from "./data/seoPages";
+import { SiteFooter } from "./components/SiteFooter";
 import { INSIGHTS_LIST } from "./data/insightsIndex.generated";
+import { SOLUTIONS_DATA } from "./data/seoPages";
 import { applyThemeWithoutFreeze, getInitialTheme, type ThemeMode } from "./lib/theme";
+import { AboutPage } from "./pages/AboutPage";
+import { CaseStudyPage, type CaseStudySlug } from "./pages/CaseStudyPage";
+import { ContactPage } from "./pages/ContactPage";
+import { EvidencePage } from "./pages/EvidencePage";
+import { HomePage } from "./pages/HomePage";
+import { InsightsPage } from "./pages/InsightsPage";
+import { SolutionsPage } from "./pages/SolutionsPage";
+import { buildRouteGraph, normalizePathname, resolveRouteMeta } from "./seo/routeSchema";
 
 type ParsedRoute =
   | { kind: "home"; route: "/" }
   | { kind: "about"; route: "/about" }
   | { kind: "evidence"; route: "/evidence" }
+  | { kind: "contact"; route: "/contact" }
   | { kind: "work"; route: string; slug: CaseStudySlug }
   | { kind: "solutions-index"; route: "/solutions" }
   | { kind: "solution"; route: string; slug: string }
@@ -21,53 +25,12 @@ type ParsedRoute =
   | { kind: "insight"; route: string; slug: string }
   | { kind: "not-found"; route: string };
 
-const STATIC_HEAD_META: Record<string, { title: string; description: string }> = {
-  "/": {
-    title: "Prince Jain | Full-Stack & AI Systems Engineer",
-    description:
-      "Full-Stack & AI Systems Engineer in Bengaluru building production venue operations platforms, real-time Kafka telemetry systems, and open-source AI developer tooling.",
-  },
-  "/about": {
-    title: ABOUT_PAGE_DATA.seoTitle,
-    description: ABOUT_PAGE_DATA.description,
-  },
-  "/evidence": {
-    title: "Engineering Evidence Registry | Prince Jain",
-    description:
-      "Verified engineering benchmarks and bounded measurement scopes across Adelev8 Venue OS, REACHLINE Kafka telemetry, Lekha ERP, ctxvitals, and 49 merged upstream OSS PRs.",
-  },
-  "/work/venue-os": {
-    title: "Adelev8 Venue OS | Prince Jain",
-    description:
-      "Production ticketing, self-service kiosk, counter POS, Razorpay UPI reconciliation, and sub-180 ms QR turnstile anti-passback system in Bengaluru.",
-  },
-  "/work/reachline": {
-    title: "REACHLINE Telemetry | Prince Jain",
-    description:
-      "Top 10 Showcase at Configure 2026 (condense-io/reachline, Bosch x Zeliot): 214,976 Kafka messages processed at 11 ms p50 and 18 ms p95 with zero restart duplicates.",
-  },
-  "/work/open-source": {
-    title: "Open Source & CLIs | Prince Jain",
-    description:
-      "49 merged upstream pull requests across 23 repos (LiteLLM, Arize Phoenix, OpenAPITools, DataFusion, Arrow, LanceDB, reqwest) plus 17 published npm CLIs.",
-  },
-  "/solutions": {
-    title: "Engineering Consulting Solutions | Prince Jain",
-    description:
-      "Eight scoped systems engineering offerings: MCP audits, self-hosted AI gateways, venue QR turnstile POS, ERPNext v16, Kafka telemetry, RAG copilots, and Razorpay slot booking.",
-  },
-  "/insights": {
-    title: "Engineering Insights & Benchmarks | Prince Jain",
-    description:
-      "Primary-source technical notes and production benchmarks covering MCP context audits, LiteLLM stream resets, QR anti-passback, ERPNext sync, and Kafka telemetry.",
-  },
-};
-
 function parseRoute(pathname: string): ParsedRoute {
-  const clean = pathname.replace(/\/+$/, "") || "/";
+  const clean = normalizePathname(pathname);
   if (clean === "/") return { kind: "home", route: "/" };
   if (clean === "/about") return { kind: "about", route: "/about" };
   if (clean === "/evidence") return { kind: "evidence", route: "/evidence" };
+  if (clean === "/contact") return { kind: "contact", route: "/contact" };
   if (clean === "/work/venue-os") return { kind: "work", route: clean, slug: "venue-os" };
   if (clean === "/work/reachline") return { kind: "work", route: clean, slug: "reachline" };
   if (clean === "/work/open-source") return { kind: "work", route: clean, slug: "open-source" };
@@ -90,20 +53,14 @@ function parseRoute(pathname: string): ParsedRoute {
   return { kind: "not-found", route: clean };
 }
 
-function resolveRouteHead(parsed: ParsedRoute): { title: string; description: string; robots: string } {
-  if (parsed.kind === "solution") {
-    const sol = SOLUTIONS_DATA.find((s) => s.slug === parsed.slug);
-    if (sol) return { title: sol.seoTitle, description: sol.description, robots: "index,follow,max-image-preview:large" };
+function upsertMeta(attr: "name" | "property", key: string, content: string): void {
+  let el = document.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
   }
-  if (parsed.kind === "insight") {
-    const art = INSIGHTS_LIST.find((a) => a.slug === parsed.slug);
-    if (art) return { title: art.seoTitle, description: art.description, robots: "index,follow,max-image-preview:large" };
-  }
-  if (parsed.kind === "not-found") {
-    return { title: "Page Not Found | Prince Jain", description: "Requested page was not found on prince.sh.", robots: "noindex,follow" };
-  }
-  const base = STATIC_HEAD_META[parsed.route] || STATIC_HEAD_META["/"];
-  return { ...base, robots: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" };
+  el.setAttribute("content", content);
 }
 
 interface AppProps {
@@ -128,17 +85,46 @@ export function App({ initialPathname }: AppProps) {
   }, []);
 
   useEffect(() => {
-    const meta = resolveRouteHead(parsed);
+    const routeTarget = parsed.kind === "not-found" ? "/404" : parsed.route;
+    const meta = resolveRouteMeta(routeTarget);
+    const graph = buildRouteGraph(routeTarget);
+
     document.title = meta.title;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", meta.description);
-    const robots = document.querySelector('meta[name="robots"]');
-    if (robots) robots.setAttribute("content", meta.robots);
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical && parsed.kind !== "not-found") {
-      canonical.setAttribute("href", `https://www.prince.sh${parsed.route === "/" ? "/" : parsed.route}`);
+    upsertMeta("name", "description", meta.description);
+    upsertMeta("name", "robots", meta.robots);
+
+    const existingCanonical = document.querySelector('link[rel="canonical"]');
+    if (meta.canonical) {
+      if (existingCanonical) {
+        existingCanonical.setAttribute("href", meta.canonical);
+      } else {
+        const link = document.createElement("link");
+        link.setAttribute("rel", "canonical");
+        link.setAttribute("href", meta.canonical);
+        document.head.appendChild(link);
+      }
+    } else if (existingCanonical) {
+      existingCanonical.remove();
     }
-  }, [parsed]);
+
+    upsertMeta("property", "og:type", meta.ogType);
+    upsertMeta("property", "og:title", meta.ogTitle);
+    upsertMeta("property", "og:description", meta.ogDescription);
+    upsertMeta("property", "og:url", meta.ogUrl);
+    upsertMeta("name", "twitter:title", meta.twitterTitle);
+    upsertMeta("name", "twitter:description", meta.twitterDescription);
+
+    let schemaScript =
+      document.querySelector('script[type="application/ld+json"][data-route-schema]') ||
+      document.querySelector('script[type="application/ld+json"]');
+    if (!schemaScript) {
+      schemaScript = document.createElement("script");
+      schemaScript.setAttribute("type", "application/ld+json");
+      document.head.appendChild(schemaScript);
+    }
+    schemaScript.setAttribute("data-route-schema", "");
+    schemaScript.textContent = JSON.stringify(graph);
+  }, [parsed.kind, parsed.route]);
 
   const handleToggleTheme = () => {
     const next: ThemeMode = theme === "dark" ? "light" : "dark";
@@ -172,6 +158,7 @@ export function App({ initialPathname }: AppProps) {
       {parsed.kind === "home" && <HomePage onNavigate={handleNavigate} />}
       {parsed.kind === "about" && <AboutPage onNavigate={handleNavigate} />}
       {parsed.kind === "evidence" && <EvidencePage onNavigate={handleNavigate} />}
+      {parsed.kind === "contact" && <ContactPage onNavigate={handleNavigate} />}
       {parsed.kind === "work" && <CaseStudyPage slug={parsed.slug} onNavigate={handleNavigate} />}
       {parsed.kind === "solutions-index" && <SolutionsPage slug={null} onNavigate={handleNavigate} />}
       {parsed.kind === "solution" && <SolutionsPage slug={parsed.slug} onNavigate={handleNavigate} />}
@@ -182,7 +169,7 @@ export function App({ initialPathname }: AppProps) {
           <p className="font-mono text-[13px] text-faint">HTTP 404</p>
           <h1 className="mt-2 text-[34px] font-semibold tracking-tight text-ink">Page not found</h1>
           <p className="mt-3 text-[16px] text-muted">
-            This URL does not exist or has been retired. Explore the main engineering portfolio or active solutions below.
+            This URL does not exist or has been retired. Explore the main portfolio, active solutions, or contact page below.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a
@@ -205,9 +192,20 @@ export function App({ initialPathname }: AppProps) {
             >
               Solutions
             </a>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigate("/contact");
+              }}
+              className="rounded-full border border-line bg-surface px-5 py-2 text-[14px] font-medium text-ink"
+            >
+              Contact
+            </a>
           </div>
         </main>
       )}
+      <SiteFooter onNavigate={handleNavigate} />
     </div>
   );
 }

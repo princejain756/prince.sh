@@ -6,7 +6,7 @@ interface InsightsPageProps {
   onNavigate: (path: string) => void;
 }
 
-function renderMarkdownBlocks(markdown: string) {
+function renderMarkdownBlocks(markdown: string, onNavigate: (path: string) => void) {
   const lines = markdown.split("\n");
   const elements: React.ReactNode[] = [];
   let i = 0;
@@ -63,7 +63,7 @@ function renderMarkdownBlocks(markdown: string) {
       elements.push(
         <ul key={`ul-${i}`} className="space-y-2 pl-5 text-[15px] leading-[25px] text-muted list-disc">
           {items.map((item, idx) => (
-            <li key={idx}>{renderInlineLinks(item)}</li>
+            <li key={idx}>{renderInlineLinks(item, onNavigate)}</li>
           ))}
         </ul>
       );
@@ -72,7 +72,7 @@ function renderMarkdownBlocks(markdown: string) {
 
     elements.push(
       <p key={`p-${i}`} className="text-[16px] leading-[27px] text-muted">
-        {renderInlineLinks(line)}
+        {renderInlineLinks(line, onNavigate)}
       </p>
     );
     i += 1;
@@ -81,19 +81,29 @@ function renderMarkdownBlocks(markdown: string) {
   return elements;
 }
 
-function renderInlineLinks(text: string) {
+function renderInlineLinks(text: string, onNavigate: (path: string) => void) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g);
   return parts.map((part, idx) => {
     const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (linkMatch) {
       const href = linkMatch[2];
       const isExternal = href.startsWith("http");
+      const isInternalPath = href.startsWith("/") && !href.startsWith("//");
       return (
         <a
           key={idx}
           href={href}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
+          onClick={
+            isInternalPath
+              ? (e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  onNavigate(href);
+                }
+              : undefined
+          }
           className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
         >
           {linkMatch[1]}
@@ -183,7 +193,7 @@ export function InsightsPage({ slug, onNavigate }: InsightsPageProps) {
           )}
 
           <div className="space-y-4">
-            {renderMarkdownBlocks(article.bodyMarkdown)}
+            {renderMarkdownBlocks(article.bodyMarkdown, onNavigate)}
           </div>
 
           <section className="rounded-2xl border border-line bg-surface p-6">
@@ -203,6 +213,13 @@ export function InsightsPage({ slug, onNavigate }: InsightsPageProps) {
                 className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-line bg-canvas px-4 py-1.5 text-[13.5px] font-medium text-ink"
               >
                 <span>Production Evidence</span>
+              </a>
+              <a
+                href="/contact"
+                onClick={(e) => go(e, "/contact")}
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-line bg-canvas px-4 py-1.5 text-[13.5px] font-medium text-ink"
+              >
+                <span>Scope a Project</span>
               </a>
             </div>
           </section>

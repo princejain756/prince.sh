@@ -76,6 +76,23 @@ export function EvidencePage({ onNavigate }: EvidencePageProps) {
             </tbody>
           </table>
         </div>
+
+        <div className="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="/solutions"
+            onClick={(e) => go(e, "/solutions")}
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-surface px-5 py-2 text-[14px] font-medium text-ink transition-colors hover:border-control hover:bg-subtle"
+          >
+            <span>Explore Solutions</span>
+          </a>
+          <a
+            href="/contact"
+            onClick={(e) => go(e, "/contact")}
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-accent px-5 py-2 text-[14px] font-medium text-accent-ink transition-opacity hover:opacity-90"
+          >
+            <span>Scope a Project</span>
+          </a>
+        </div>
       </article>
     </main>
   );

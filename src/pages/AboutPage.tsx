@@ -43,10 +43,17 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <a
-                href={`mailto:${SITE_META.email}`}
+                href="/contact"
+                onClick={(e) => go(e, "/contact")}
                 className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-accent px-5 py-2 text-[14px] font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>Start a project</span>
+              </a>
+              <a
+                href={`mailto:${SITE_META.email}`}
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-line bg-surface px-5 py-2 text-[14px] font-medium text-ink transition-colors duration-150 hover:border-control hover:bg-subtle"
+              >
                 <span>{SITE_META.email}</span>
               </a>
               <a
@@ -54,7 +61,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 onClick={(e) => go(e, "/solutions")}
                 className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-surface px-5 py-2 text-[14px] font-medium text-ink transition-colors duration-150 hover:border-control hover:bg-subtle"
               >
-                <span>Engineering Solutions</span>
+                <span>Solutions</span>
                 <ArrowUpRight className="h-4 w-4 text-muted" aria-hidden="true" />
               </a>
               <a

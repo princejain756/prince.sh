@@ -86,7 +86,7 @@ Priority labels mean:
 
 11. **P1, S2. Seventeen Providers, One Gateway: Failover Rules That Do Not Multiply Outages.** Slug: `17-provider-ai-gateway-failover`. Proof anchor: `ai.prince.sh` runs a self-hosted 17-provider gateway with Kokoro TTS and Phoenix OTLP traces. Primary query: `self hosted LLM gateway consultant`.
 12. **P1, S2. Phoenix PR 17746: Why a Span Query Limit Returned the Wrong Traces.** Slug: `phoenix-17746-span-order-limit`. Proof anchor: `Arize-ai/phoenix` PR 17746 orders SpanQuery projections newest-first before applying the limit, with span ID and element position as tie breakers. Primary query: `AI gateway observability OpenTelemetry`.
-13. **P2, S2. OpenCode, vLLM, LiteLLM, Modal: A Private Coding Agent Route With a Real Fallback.** Slug: `opencode-vllm-litellm-modal-routing`. Proof anchor: the operating stack includes a self-hosted gateway, OpenCode, vLLM, and Modal GPU paths. Primary query: `self hosted coding agent gateway`.
+13. **P2, S2. Coding Agents, vLLM, LiteLLM, Modal: A Private Coding Agent Route With a Real Fallback.** Slug: `coding-agent-vllm-litellm-modal-routing`. Proof anchor: the operating stack includes a self-hosted gateway, coding-agent CLI routers, vLLM, and Modal GPU paths. Primary query: `self hosted coding agent gateway`.
 14. **P2, S2. `reqwest` PR 3118: A Read Timeout That Started One Frame Too Early.** Slug: `reqwest-3118-stream-read-timeout`. Proof anchor: `seanmonstar/reqwest` PR 3118 moves the per-frame read timeout start to the first poll of the next frame. Primary query: `LLM stream timeout debugging`.
 
 ### Pillar 3: Venue ticketing and POS
@@ -98,7 +98,7 @@ Priority labels mean:
 
 ### Pillar 4: ERP and retail inventory
 
-19. **P1, S4. Dwar Mysore Palace: A GST Booking Ledger in Next.js 16, Drizzle, and Postgres.** Slug: `dwar-drizzle-gst-booking-ledger`. Proof anchor: Dwar is a Mysore Palace ticketing, HR, and GST ERP built with Next.js 16, Drizzle, and Postgres. Primary query: `custom ERPNext implementation consultant India`.
+19. **P1, S4. Dwar Bangalore Palace: A GST Booking Ledger in Next.js 16, Drizzle, and Postgres.** Slug: `dwar-drizzle-gst-booking-ledger`. Proof anchor: Dwar is a Bangalore Palace ticketing, HR, and GST ERP built with Next.js 16, Drizzle, and Postgres. Primary query: `custom ERPNext implementation consultant India`.
 20. **P1, S4. DockPilot 409: Stopping a Voice Agent From Writing Bad ERP Stock.** Slug: `dockpilot-409-erp-stock-lock`. Proof anchor: DockPilot uses Vertex AI Gemini Live, ADK, Model Armor guardrails, and idempotent 409 conflict locks against ERPNext v16. Primary query: `ERP voice copilot development`.
 21. **P2, S4. Lekha and ERPNext v16: A Migration Decision Framework, Not a Feature Checklist.** Slug: `lekha-erpnext-v16-decision-framework`. Proof anchor: Lekha runs 1,001 SKUs across nine warehouses and the wider estate includes four ERPNext and Frappe deployments. Primary query: `ERPNext v16 implementation consultant India`.
 22. **P2, S4. Four Frappe Stacks on Five Linux Nodes: Docker, PM2, and Upgrade Isolation.** Slug: `four-frappe-stacks-five-node-fleet`. Proof anchor: the production fleet runs 51 Docker containers and 49 PM2 processes across five hosts, including four ERPNext and Frappe deployments. Primary query: `Frappe ERP integration consultant`.
@@ -130,7 +130,7 @@ Priority labels mean:
 
 37. **P1, S8. `rust-url` PR 1161: Backslashes in Ports and a Parser Edge Case.** Slug: `rust-url-1161-backslash-port`. Proof anchor: `servo/rust-url` PR 1161 restricts backslash port termination to special URL schemes so non-special parsing follows the specification. Primary query: `Rust URL parser bug`.
 38. **P1, S8. AEGIS-CBF on QNX 8.0: A 100 ms Watchdog Around a 25 mm/s Speed Cap.** Slug: `aegis-cbf-qnx-watchdog`. Proof anchor: the research safety monitor enforces a 25.00 mm/s speed cap, 2.65 mm boundary, and 100 ms hardware watchdog on QNX 8.0. Primary query: `QNX safety monitor engineering`.
-39. **P1, S8. 47 Merged Pull Requests: How Upstream Fixes Change Production Decisions.** Slug: `47-merged-prs-production-decisions`. Proof anchor: 47 merged changes across 21 external repositories, including LiteLLM, Phoenix, DataFusion, Arrow, LanceDB, reqwest, rust-url, oxc, SQLAlchemy, and ginkgo. Primary query: `senior full stack engineer for AI products`.
+39. **P1, S8. 50 Merged Pull Requests: How Upstream Fixes Change Production Decisions.** Slug: `upstream-fixes-production-decisions`. Proof anchor: 50 merged changes across 24 external repositories, including LiteLLM, Phoenix, DataFusion, Arrow, LanceDB, reqwest, rust-url, oxc, SQLAlchemy, and ginkgo. Primary query: `senior full stack engineer for AI products`.
 
 ### Reserve topics
 

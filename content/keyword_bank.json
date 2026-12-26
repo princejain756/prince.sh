@@ -416,6 +416,102 @@
       "intent": "commercial",
       "target": "/solutions/erpnext-retail-inventory",
       "proof": "erpnext-four-stacks"
+    },
+    {
+      "rank": 53,
+      "priority": "P0",
+      "query": "Prince Jain Bengaluru",
+      "intent": "identity",
+      "target": "/about",
+      "proof": "oss-merged-prs"
+    },
+    {
+      "rank": 54,
+      "priority": "P0",
+      "query": "Prince Jain Bangalore",
+      "intent": "identity",
+      "target": "/about",
+      "proof": "oss-merged-prs"
+    },
+    {
+      "rank": 55,
+      "priority": "P0",
+      "query": "princejain756",
+      "intent": "identity",
+      "target": "/work/open-source",
+      "proof": "oss-merged-prs"
+    },
+    {
+      "rank": 56,
+      "priority": "P0",
+      "query": "princejainai",
+      "intent": "identity",
+      "target": "/about",
+      "proof": "mercor-certs"
+    },
+    {
+      "rank": 57,
+      "priority": "P0",
+      "query": "princej.sh",
+      "intent": "identity",
+      "target": "/",
+      "proof": "client-websites-20-plus"
+    },
+    {
+      "rank": 58,
+      "priority": "P0",
+      "query": "website development Bengaluru",
+      "intent": "commercial",
+      "target": "/solutions/website-and-ecommerce-development",
+      "proof": "client-websites-20-plus"
+    },
+    {
+      "rank": 59,
+      "priority": "P0",
+      "query": "custom Next.js ecommerce developer India",
+      "intent": "commercial",
+      "target": "/solutions/website-and-ecommerce-development",
+      "proof": "client-websites-20-plus"
+    },
+    {
+      "rank": 60,
+      "priority": "P0",
+      "query": "D2C storefront and iOS app developer India",
+      "intent": "commercial",
+      "target": "/solutions/website-and-ecommerce-development",
+      "proof": "client-websites-20-plus"
+    },
+    {
+      "rank": 61,
+      "priority": "P0",
+      "query": "performance marketing Google Ads Meta CAPI consultant India",
+      "intent": "commercial",
+      "target": "/solutions/growth-marketing-seo-geo",
+      "proof": "meta-capi-roas"
+    },
+    {
+      "rank": 62,
+      "priority": "P0",
+      "query": "technical SEO GEO AEO consultant Bengaluru",
+      "intent": "commercial",
+      "target": "/solutions/growth-marketing-seo-geo",
+      "proof": "gsc-27-properties"
+    },
+    {
+      "rank": 63,
+      "priority": "P1",
+      "query": "Google Ads Search and Shopping certified specialist India",
+      "intent": "commercial",
+      "target": "/solutions/growth-marketing-seo-geo",
+      "proof": "google-ads-skillshop"
+    },
+    {
+      "rank": 64,
+      "priority": "P1",
+      "query": "hire Prince Jain website developer marketing consultant",
+      "intent": "hiring",
+      "target": "/contact",
+      "proof": "client-websites-20-plus"
     }
   ]
 }

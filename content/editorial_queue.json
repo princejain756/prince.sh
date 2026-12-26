@@ -163,7 +163,7 @@
       "priority": "P1",
       "pillar": "S4",
       "slug": "dwar-drizzle-gst-booking-ledger",
-      "title": "Building Dwar for Mysore Palace: Ticketing, Payroll, and GST Ledger in Next.js 16",
+      "title": "Building Dwar for Bangalore Palace: Ticketing, Payroll, and GST Ledger in Next.js 16",
       "query": "ERPNext GST POS integration India",
       "factIds": [
         "dwar-mysore-palace"
@@ -270,7 +270,7 @@
       "priority": "P1",
       "pillar": "S8",
       "slug": "upstream-fixes-production-decisions",
-      "title": "How 48 Merged Upstream Fixes Shape Production Reliability Engineering",
+      "title": "How 50 Merged Upstream Fixes Shape Production Reliability Engineering",
       "query": "AI Systems Engineer Bengaluru",
       "factIds": [
         "oss-merged-prs"
@@ -336,7 +336,7 @@
       "id": "T025",
       "priority": "P2",
       "pillar": "S2",
-      "slug": "opencode-vllm-litellm-modal-routing",
+      "slug": "coding-agent-vllm-litellm-modal-routing",
       "title": "Routing Coding Agents Across Local Proxies and Modal GPUs",
       "query": "self hosted coding agent gateway",
       "factIds": [
@@ -598,6 +598,35 @@
         "lekha-sync-500ms"
       ],
       "targetSolution": "/solutions/erpnext-retail-inventory",
+      "status": "planned"
+    },
+    {
+      "id": "T045",
+      "priority": "P0",
+      "pillar": "S9",
+      "slug": "nextjs-16-d2c-storefronts-razorpay-checkout",
+      "title": "Shipping 20+ Client Websites and Custom D2C Storefronts With Razorpay & App Store Sync",
+      "query": "website development Bengaluru",
+      "factIds": [
+        "client-websites-20-plus",
+        "venue-os-scale"
+      ],
+      "targetSolution": "/solutions/website-and-ecommerce-development",
+      "status": "planned"
+    },
+    {
+      "id": "T046",
+      "priority": "P0",
+      "pillar": "S10",
+      "slug": "meta-capi-server-attribution-google-search-seo",
+      "title": "Server-Side Meta CAPI Attribution and 27-Property Google Search Console SEO",
+      "query": "performance marketing Google Ads Meta CAPI consultant India",
+      "factIds": [
+        "meta-capi-roas",
+        "gsc-27-properties",
+        "google-ads-skillshop"
+      ],
+      "targetSolution": "/solutions/growth-marketing-seo-geo",
       "status": "planned"
     }
   ]

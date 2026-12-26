@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, FileText } from "lucide-react";
-import { ALL_VERIFIED_PRS, NPM_PACKAGES, SITE_META, VIDEO_DEMOS } from "../data/siteData";
+import { ALL_VERIFIED_PRS, NPM_PACKAGES, PORTFOLIO_METRICS, SITE_META, VIDEO_DEMOS } from "../data/siteData";
 import { BrandMark } from "../components/BrandMark";
 import { VenueEvidenceSwitcher } from "../components/VenueEvidenceSwitcher";
 import { YouTubeFacade } from "../components/YouTubeFacade";
@@ -298,26 +298,34 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
                 Open Source &amp; Developer CLIs
               </h1>
               <p className="prose-measure mt-3.5 text-[17px] leading-[27px] text-muted">
-                49 merged upstream changes across 23 external repositories (48 GitHub merges in 22 external repos plus 1 SQLAlchemy merge via Gerrit) alongside 17 published npm CLIs for AI agent evaluation, MCP policy enforcement, and static code hygiene.
+                {PORTFOLIO_METRICS.mergedPrs} merged upstream changes across {PORTFOLIO_METRICS.mergedPrsRepos} external repositories ({PORTFOLIO_METRICS.githubMergedPrs} GitHub merges in {PORTFOLIO_METRICS.githubMergedPrsRepos} external repos plus 1 SQLAlchemy merge via Gerrit) alongside {PORTFOLIO_METRICS.npmPackagesCount} published npm CLIs for AI agent evaluation, MCP policy enforcement, and static code hygiene.
               </p>
             </div>
 
             <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-line bg-surface p-4 lg:col-span-5">
               <div>
                 <dt className="text-[13px] text-faint">Merged PRs</dt>
-                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">49 (23 repos)</dd>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">
+                  {PORTFOLIO_METRICS.mergedPrs} ({PORTFOLIO_METRICS.mergedPrsRepos} repos)
+                </dd>
               </div>
               <div>
                 <dt className="text-[13px] text-faint">12m contributions</dt>
-                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">2,395</dd>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">
+                  {PORTFOLIO_METRICS.githubContributions12m.toLocaleString("en-US")}
+                </dd>
               </div>
               <div>
                 <dt className="text-[13px] text-faint">npm packages</dt>
-                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">17 CLIs</dd>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">
+                  {PORTFOLIO_METRICS.npmPackagesCount} CLIs
+                </dd>
               </div>
               <div>
                 <dt className="text-[13px] text-faint">npm 30d window</dt>
-                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">1,774 downloads</dd>
+                <dd className="numeral mt-0.5 font-mono text-[16px] font-semibold text-ink">
+                  {PORTFOLIO_METRICS.npmDownloads30d.toLocaleString("en-US")} downloads
+                </dd>
               </div>
             </dl>
           </header>
@@ -366,7 +374,7 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 id="npm-heading" className="inline-flex items-center gap-2.5 text-[24px] font-semibold tracking-[-0.025em] text-ink">
                 <BrandMark id="npm" size={24} />
-                <span>Published npm CLI suite (17 packages)</span>
+                <span>Published npm CLI suite ({PORTFOLIO_METRICS.npmPackagesCount} packages)</span>
               </h2>
               <a
                 href={SITE_META.npmUrl}
@@ -379,7 +387,7 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
               </a>
             </div>
             <p className="mt-1 text-[14px] text-muted">
-              Measured download window: 2026-11-05 through 2026-12-04 (3,812 total downloads).
+              Measured download window: {PORTFOLIO_METRICS.npmWindow} ({PORTFOLIO_METRICS.npmDownloads30d.toLocaleString("en-US")} total downloads).
             </p>
 
             <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface p-4">
@@ -422,8 +430,19 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
       )}
 
       {/* Next project & Hiring CTA bar */}
-      <footer className="mt-14 flex flex-col justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
+      <nav
+        aria-label="Case study pagination"
+        className="mt-14 flex flex-col justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center"
+      >
         <div className="flex flex-wrap items-center gap-3">
+          <a
+            href="/contact"
+            onClick={(e) => go(e, "/contact")}
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-accent px-5 py-2 text-[14px] font-medium text-accent-ink transition-opacity hover:opacity-90"
+          >
+            <span>Start a project</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
           <a
             href={SITE_META.resumePath}
             target="_blank"
@@ -473,7 +492,7 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
             </a>
           )}
         </div>
-      </footer>
+      </nav>
     </main>
   );
 }

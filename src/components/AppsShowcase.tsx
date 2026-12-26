@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { APP_STORE_APPS, SITE_META } from "../data/siteData";
+import { APP_STORE_APPS, PORTFOLIO_METRICS, SITE_META } from "../data/siteData";
 import { BrandMark } from "./BrandMark";
 import { Reveal, SpotlightCard } from "./MotionPrimitives";
 
@@ -31,7 +31,10 @@ export function AppsShowcase() {
             className="inline-flex min-h-[38px] items-center gap-2 rounded-md border border-control/70 bg-surface px-3.5 py-1.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-row-hover"
           >
             <BrandMark id="apple" size={16} />
-            <span>Developer page (6 public apps)</span>
+            <span>
+              Developer page ({PORTFOLIO_METRICS.appStorePublicCount} public apps ·{" "}
+              {PORTFOLIO_METRICS.appStoreFeaturedCount} featured below)
+            </span>
             <ArrowUpRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
           </a>
         </div>

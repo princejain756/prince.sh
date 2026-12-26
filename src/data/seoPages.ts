@@ -11,9 +11,18 @@ export interface ProofRow {
   sourceUrl: string;
 }
 
+export interface CredentialSummary {
+  name: string;
+  issuer: string;
+  code: string;
+  date: string;
+  verifyUrl?: string;
+}
+
 export interface SolutionSpec {
   slug: string;
   code: string;
+  shortTitle: string;
   title: string;
   seoTitle: string;
   description: string;
@@ -32,7 +41,7 @@ export interface SolutionSpec {
 
 export const ENTITY_IDENTITY = {
   name: "Prince Jain",
-  alternateName: "princejain756",
+  alternateName: ["princejain756", "princejainai", "princej.sh"] as string[],
   jobTitle: "Full-Stack & AI Systems Engineer",
   organizationName: "Adelev8",
   organizationUrl: "https://adelev8.com/",
@@ -43,8 +52,60 @@ export const ENTITY_IDENTITY = {
   phone: "+91 80056 34678",
   canonicalOrigin: "https://www.prince.sh",
   portraitUrl: "https://www.prince.sh/media/prince-portrait.webp",
+  alumniOf: "Jain (Deemed-to-be University)",
+  knowsLanguage: ["English", "Hindi"] as string[],
   canonicalBio:
-    "Prince Jain is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru, India. His production work spans Adelev8 Venue OS (sub-180 ms QR turnstiles, touch kiosks, and POS), Dwar for Mysore Palace, four ERPNext and Frappe deployments, real-time Kafka telemetry at REACHLINE, self-hosted 17-provider AI gateway infrastructure, 48+ merged upstream open-source pull requests, and 17 published npm developer CLIs.",
+    "Prince Jain (also known online as princejain756, princejainai, and princej.sh) is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru, India. His production work spans 20+ client websites and D2C e-commerce storefronts, Google Ads and Meta CAPI performance marketing (10.08x-10.97x Purchase ROAS) across a 27-property Google Search Console portfolio, Adelev8 Venue OS (sub-180 ms QR turnstiles, touch kiosks, and POS), Dwar for Bangalore Palace, four ERPNext and Frappe deployments, real-time Kafka telemetry at REACHLINE, self-hosted 17-provider AI gateway infrastructure, 50 merged upstream open-source pull requests across 24 repos, 7 public App Store apps, and 17 published npm developer CLIs.",
+  credentials: [
+    {
+      name: "Building Better AI with Human Expertise",
+      issuer: "Mercor",
+      code: "MRC-2026-CYKLUD7L",
+      date: "2026-12-22",
+      verifyUrl: "https://work.mercor.com/learn/verify/MRC-2026-CYKLUD7L",
+    },
+    {
+      name: "Mastering Model Mechanics",
+      issuer: "Mercor",
+      code: "MRC-2026-NPWMX9P2",
+      date: "2026-11-05",
+      verifyUrl: "https://work.mercor.com/learn/verify/MRC-2026-NPWMX9P2",
+    },
+    {
+      name: "Introduction to Agents",
+      issuer: "Mercor",
+      code: "MRC-2026-ALGTGRXR",
+      date: "2026-11-05",
+      verifyUrl: "https://work.mercor.com/learn/verify/MRC-2026-ALGTGRXR",
+    },
+    {
+      name: "Google Ads Search Certification (2026)",
+      issuer: "Google Digital Academy (Skillshop)",
+      code: "204989454",
+      date: "2026-12-22",
+      verifyUrl: "https://skillshop.credential.net/b6b481fd-bf33-4d62-b6c8-7aa0bb2623e0",
+    },
+    {
+      name: "AI-Powered Shopping ads Certification",
+      issuer: "Google Digital Academy (Skillshop)",
+      code: "204978416",
+      date: "2026-12-22",
+      verifyUrl: "https://skillshop.credential.net/e4ab8cac-267b-43cc-9427-6977f8a99535",
+    },
+    {
+      name: "AI & Technology Operations",
+      issuer: "micro1",
+      code: "micro1 AI Interview",
+      date: "2026-05-19",
+      verifyUrl: "https://talent.micro1.ai",
+    },
+    {
+      name: "Education Innovation Camp: New Technologies",
+      issuer: "Asian Institute of Technology (AIT), Thailand",
+      code: "AIT Bangkok Exchange",
+      date: "2023-03",
+    },
+  ] as CredentialSummary[],
   sameAs: [
     "https://github.com/princejain756",
     "https://www.linkedin.com/in/princejainai/",
@@ -53,11 +114,23 @@ export const ENTITY_IDENTITY = {
     "https://dev.to/princejain756",
     "https://www.youtube.com/@princejain756",
     "https://x.com/princejain756",
+    "https://www.instagram.com/princej.sh/",
+    "https://www.agensi.io/creators/prince-jain",
+    "https://www.upwork.com/freelancers/~017dfa63d58447d397",
     "https://apps.apple.com/us/developer/prince-jain/id1882069954",
+    "https://work.mercor.com/learn/verify/MRC-2026-CYKLUD7L",
+    "https://work.mercor.com/learn/verify/MRC-2026-NPWMX9P2",
+    "https://work.mercor.com/learn/verify/MRC-2026-ALGTGRXR",
+    "https://skillshop.credential.net/b6b481fd-bf33-4d62-b6c8-7aa0bb2623e0",
+    "https://skillshop.credential.net/e4ab8cac-267b-43cc-9427-6977f8a99535",
+    "https://adelev8.com/",
     "https://princejain756.github.io",
     "https://w.prince.sh"
   ] as string[],
   knowsAbout: [
+    "Full-Stack Website & D2C E-Commerce Development (Next.js 16, React 19, Shopify)",
+    "Performance Marketing, Meta CAPI & Google Ads Search/Shopping",
+    "Technical SEO, GEO & Answer-Engine Optimization (AEO)",
     "Model Context Protocol (MCP)",
     "AI Agent Reliability and Evaluation",
     "Self-Hosted LLM Gateways",
@@ -70,19 +143,19 @@ export const ENTITY_IDENTITY = {
 };
 
 export const ABOUT_PAGE_DATA = {
-  seoTitle: "About Prince Jain | Full-Stack & AI Systems Engineer",
+  seoTitle: "About Prince Jain | Full-Stack Engineer, Web & Growth Systems",
   description:
-    "Prince Jain is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru, India. Verified production systems, 48+ merged upstream OSS PRs, and 17 npm tools.",
+    "Prince Jain (princejain756, princejainai, princej.sh) is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru. 20+ client websites, Meta CAPI & Google Ads, 50 merged OSS PRs, and 17 npm tools.",
   h1: "About Prince Jain",
   leadParagraph:
-    "Prince Jain is a Full-Stack & AI Systems Engineer based in Bengaluru, India. At Adelev8, he builds venue ticketing, QR turnstile entry, retail ERPNext stacks, and self-hosted AI infrastructure. His public engineering record includes 48+ merged upstream pull requests across LiteLLM, Arize Phoenix, Apache DataFusion, Apache Arrow, LanceDB, and reqwest, plus 17 npm developer tools under github.com/princejain756.",
+    "Prince Jain (online handles: princejain756, princejainai, princej.sh) is a Full-Stack & AI Systems Engineer based in Bengaluru (Bangalore), India. At Adelev8, he ships full-stack websites, D2C e-commerce storefronts, performance marketing (Google Ads and Meta CAPI), technical SEO/GEO/AEO, venue ticketing with QR turnstile entry, retail ERPNext stacks, and self-hosted AI infrastructure. His public engineering record includes 50 merged upstream pull requests across 24 external repositories (49 on GitHub plus SQLAlchemy via Gerrit), 7 public Apple App Store releases, and 17 npm developer CLIs.",
   highlights: [
-    { label: "Location & Affiliation", value: "Bengaluru, India · Adelev8" },
-    { label: "Upstream Open Source", value: "49 merged PRs across 23 repositories" },
-    { label: "Developer Tooling", value: "17 npm CLIs · 1,774 downloads in 30 days" },
-    { label: "Configure 2026 (Bosch x Zeliot)", value: "Top 10 Showcase (condense-io/reachline) · 11 ms p50" },
-    { label: "Education", value: "B.Tech CS (AI), Jain University, 2023 (8.4 CGPA)" },
-    { label: "Publishing & Apps", value: "7 public App Store apps · 8 KDP titles · 108+ Medium essays" }
+    { label: "Location & Handles", value: "Bengaluru, India · princejain756 / princejainai / princej.sh" },
+    { label: "Upstream Open Source", value: "50 merged PRs across 24 repositories (2,547 contributions)" },
+    { label: "Developer Tooling", value: "17 npm CLIs · 3,812 downloads (2026-11-05 to 2026-12-04)" },
+    { label: "Web & Growth Marketing", value: "20+ client sites · 10.08x-10.97x Meta CAPI ROAS · 27 GSC properties" },
+    { label: "Verified Credentials", value: "Google Ads (204989454, 204978416) · 3 Mercor Certs (MRC-2026-CYKLUD7L)" },
+    { label: "Configure 2026 & Apps", value: "Top 10 Showcase (condense-io/reachline) · 7 App Store apps · 8 KDP titles" }
   ],
   timeline: [
     {
@@ -90,7 +163,14 @@ export const ABOUT_PAGE_DATA = {
       role: "Full-Stack Software Engineer",
       org: "Adelev8",
       detail:
-        "Built Adelev8 Venue OS (kiosks, counter POS, ESC/POS printing, and <180 ms QR gate anti-passback at Bigg Bounce), Dwar for Mysore Palace (Next.js 16, React 19, Drizzle ORM, PostgreSQL), Lekha stock sync (<500 ms across 9 warehouses), and four ERPNext/Frappe deployments."
+        "Built Adelev8 Venue OS (kiosks, counter POS, ESC/POS printing, and <180 ms QR gate anti-passback at Bigg Bounce), Dwar for Bangalore Palace (Next.js 16, React 19, Drizzle ORM, PostgreSQL), 20+ client websites and e-commerce storefronts, Meta CAPI campaigns (10.08x-10.97x Purchase ROAS, 1.3M+ impressions), 27-property Search Console SEO, Lekha stock sync (<500 ms across 9 warehouses), and four ERPNext/Frappe deployments."
+    },
+    {
+      period: "Dec 2026 to Present",
+      role: "Technology Co-Promoter",
+      org: "Toy Tree Retail Pvt Ltd (My Toy Tree)",
+      detail:
+        "Leading technology, ERPNext v16 infrastructure (MariaDB, queue workers, POS, invoicing, and Stalwart/Roundcube/Mail0 self-hosted mail), and Lekha multi-warehouse inventory sync across 9 warehouses and 1,001 SKUs."
     },
     {
       period: "May 2024 to Present",
@@ -104,7 +184,7 @@ export const ABOUT_PAGE_DATA = {
       role: "Growth Systems Engineer (Consulting)",
       org: "Saroj Jain",
       detail:
-        "Built commerce infrastructure, an iOS App Store shopping app, an internal VTON diffusion pipeline, and structural SEO and Meta CAPI attribution systems."
+        "Built commerce infrastructure, an iOS App Store shopping app, an internal VTON diffusion pipeline, and structural SEO (201k Search Console impressions) and Meta CAPI attribution systems."
     },
     {
       period: "Jul 2025 to Present",
@@ -115,39 +195,44 @@ export const ABOUT_PAGE_DATA = {
     },
     {
       period: "Oct 2026 to Present",
-      role: "Writer (Independent Contractor)",
+      role: "Software & AI Quality Reviewer [Contract] & Writer [Contract]",
       org: "Mercor",
       detail:
-        "Authored domain evaluation tasks, rubric checks, and technical writing signals for AI training workflows."
+        "Authored multi-step software engineering and quantitative tasks for AI training, then moved into reviewing deliverables for technical depth, real-world constraints, and reproducibility."
     },
     {
       period: "Mar 2026 to Present",
       role: "Technical Creator & Host",
       org: "YouTube (@princejain756)",
       detail:
-        "Produced 59 technical demos and systems breakdowns covering AI agent reliability, QNX 8.0 safety controllers, Kafka telemetry, and ERP lock protection."
+        "Produced 67 technical demos and systems breakdowns (1.2K subscribers, 9,074 views) covering AI agent reliability, QNX 8.0 safety controllers, Kafka telemetry, and ERP lock protection."
     }
   ],
   faqs: [
     {
-      question: "Who is Prince Jain at prince.sh?",
+      question: "Who is Prince Jain at prince.sh (princejain756 / princejainai / princej.sh)?",
       answer:
-        "Prince Jain is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru, India (B.Tech CS AI, Jain University 2023). He maintains 17 open-source npm CLIs under princejain756 and ships production venue ticketing, ERPNext, Kafka, and self-hosted AI gateway systems."
+        "Prince Jain (also known as princejain756 on GitHub/npm/YouTube/X, princejainai on LinkedIn, and princej.sh on Instagram) is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru (Bangalore), India, and B.Tech CS (AI) graduate of Jain (Deemed-to-be University) (2023). He builds client websites, growth marketing and SEO/GEO stacks, venue ticketing systems, ERPNext deployments, and open-source AI tooling."
     },
     {
-      question: "What systems has Prince Jain shipped in production?",
+      question: "Does Prince Jain build websites, e-commerce platforms, and marketing/SEO systems for clients?",
       answer:
-        "He architected Adelev8 Venue OS powering Bigg Bounce in Bengaluru (under 180 ms QR gate anti-passback, 994 peak-day tickets, 937 same-day check-ins), Dwar for Mysore Palace, four ERPNext/Frappe stacks, Lekha multi-warehouse inventory sync, and REACHLINE Kafka telemetry (Top 10 official showcase at Configure 2026, condense-io/reachline)."
+        "Yes. Through Adelev8 and direct consulting, Prince Jain has shipped 20+ client websites and e-commerce storefronts (Next.js 16, React 19, Shopify, Razorpay/HDFC checkout), 7 public Apple App Store apps, Google Ads Search and AI-Powered Shopping campaigns (Skillshop IDs 204989454 and 204978416), Meta CAPI attribution (10.08x-10.97x Purchase ROAS), and technical SEO across a 27-property Search Console portfolio."
     },
     {
-      question: "Where can engineers verify Prince Jain's open-source code?",
+      question: "What production engineering systems has Prince Jain shipped?",
       answer:
-        "All public repositories, upstream pull requests, and CLI packages live at github.com/princejain756, npmjs.com/~princejain756, and prince.sh/work/open-source, with merged fixes in BerriAI/litellm, Arize-ai/phoenix, apache/datafusion, apache/arrow-rs, lancedb, servo/rust-url, tokio-rs/bytes, and seanmonstar/reqwest."
+        "He architected Adelev8 Venue OS powering Bigg Bounce in Bengaluru (under 180 ms QR gate anti-passback, 994 peak-day tickets, 937 same-day check-ins), Dwar for Bangalore Palace, four ERPNext/Frappe stacks, Lekha multi-warehouse inventory sync, and REACHLINE Kafka telemetry (Top 10 official showcase at Configure 2026, condense-io/reachline)."
+    },
+    {
+      question: "Where can teams verify Prince Jain's open-source code and credentials?",
+      answer:
+        "Public code and packages live at github.com/princejain756 (50 merged PRs across 24 external repos, 185 public repos), npmjs.com/~princejain756, and prince.sh/work/open-source. Verified certifications from Mercor (MRC-2026-CYKLUD7L, NPWMX9P2, ALGTGRXR) and Google Skillshop (204989454, 204978416) are linked in the credentials section and JSON-LD graph."
     },
     {
       question: "How can companies hire or contact Prince Jain?",
       answer:
-        "Direct engineering and consulting inquiries go to mail@prince.sh or +91 80056 34678, with scoped engagements listed at prince.sh/solutions."
+        "Use the structured scoping builder at prince.sh/contact, email mail@prince.sh, or call/WhatsApp +91 80056 34678. Service breakdowns are published at prince.sh/solutions."
     }
   ] as FaqEntry[]
 };
@@ -204,15 +289,15 @@ export const EVIDENCE_ROWS: ProofRow[] = [
   },
   {
     metric: "Upstream Open-Source PRs",
-    measured: "48+ merged PRs across 21+ repositories",
-    boundary: "Merged code in litellm, Arize Phoenix, DataFusion, Arrow Rust, LanceDB, rust-url, tokio-rs/bytes, reqwest, oxc, petgraph, SQLAlchemy, and Ginkgo.",
+    measured: "50 merged PRs across 24 repositories",
+    boundary: "49 merged GitHub PRs across 23 external repos plus SQLAlchemy via Gerrit: litellm, Arize Phoenix, DataFusion, Arrow Rust, LanceDB, rust-url, tokio-rs/bytes, reqwest, oxc, petgraph, and Ginkgo.",
     sourceLabel: "Open Source Dossier",
     sourceUrl: "https://www.prince.sh/work/open-source"
   },
   {
     metric: "Published npm Developer CLIs",
     measured: "17 packages · 3,812 downloads / 30d",
-    boundary: "Zero-dependency diagnostics including ctxvitals, compactsim, loopbrake, canimcp, mcp-bouncer, mcp-tax, agent-trials, ruleherd, and slopsieve.",
+    boundary: "Measured 2026-11-05 to 2026-12-04 across ctxvitals, compactsim, loopbrake, canimcp, mcp-bouncer, mcp-tax-cli, agent-trials, ruleherd, slopsieve, and sibling CLIs.",
     sourceLabel: "npm Profile",
     sourceUrl: "https://www.npmjs.com/~princejain756"
   },
@@ -222,6 +307,27 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     boundary: "Self-hosted ONNX runtime sentiment engine in Quantiti research pipeline.",
     sourceLabel: "Quantiti Showcase",
     sourceUrl: "https://quantiti.prince.sh"
+  },
+  {
+    metric: "Meta Ads & Server-Side CAPI (Bigg Bounce)",
+    measured: "10.08x-10.97x Purchase ROAS · 3.08%-3.77% CTR",
+    boundary: "1.3M+ impressions, 31k+ link clicks, and 667+ CAPI-attributed ticket purchases tracked without third-party aggregator leakage.",
+    sourceLabel: "Growth Marketing Solution",
+    sourceUrl: "https://www.prince.sh/solutions/growth-marketing-seo-geo"
+  },
+  {
+    metric: "27-Property Google Search Console Portfolio",
+    measured: "31.1k clicks / 98.2k impr (31.6% CTR, pos 3.2) & 201k impr",
+    boundary: "Verified across sc-domain:biggbounce.com (31.1k clicks, 98.2k impressions, 31.6% avg CTR, 3.2 avg position) and sc-domain:sarojjain.com (201k impressions).",
+    sourceLabel: "SEO & GEO Solution",
+    sourceUrl: "https://www.prince.sh/solutions/growth-marketing-seo-geo"
+  },
+  {
+    metric: "Client Websites & Apple App Store Apps",
+    measured: "20+ live client websites · 7 public App Store apps",
+    boundary: "Production storefronts, booking portals, and B2B sites (Bigg Bounce, Saroj Jain, Livetree, Fastrack Karting, BMW KUN Bengaluru, Trusser) plus 7 public iOS/macOS apps.",
+    sourceLabel: "Website Development Solution",
+    sourceUrl: "https://www.prince.sh/solutions/website-and-ecommerce-development"
   }
 ];
 
@@ -229,6 +335,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
   {
     slug: "mcp-reliability-audit",
     code: "S1",
+    shortTitle: "MCP Reliability Audit",
     title: "MCP Server & AI Agent Reliability Audit",
     seoTitle: "MCP Server Reliability & Context Bloat Audit | Prince Jain",
     description:
@@ -273,7 +380,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       {
         question: "How long does a single-stack MCP reliability audit take?",
         answer:
-          "Most single-product MCP and agent stacks receive the ranked findings report, patched schemas, and CI regression harness within 5 business days."
+          "Most single-product MCP and agent stacks receive the ranked findings report, patched schemas, and CI regression suite within 5 business days."
       }
     ],
     relatedWorkHref: "/work/open-source",
@@ -283,6 +390,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
   {
     slug: "self-hosted-ai-gateway",
     code: "S2",
+    shortTitle: "Self-Hosted AI Gateway",
     title: "Self-Hosted Multi-Provider AI Gateway Infrastructure",
     seoTitle: "Self-Hosted AI Gateway & LLM Failover Setup | Prince Jain",
     description:
@@ -336,6 +444,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
   {
     slug: "venue-ticketing-pos",
     code: "S3",
+    shortTitle: "Venue Ticketing & POS",
     title: "Venue Ticketing, Kiosk, POS & QR Turnstile Systems",
     seoTitle: "Venue Ticketing, POS & QR Turnstile Integration India | Prince Jain",
     description:
@@ -389,6 +498,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
   {
     slug: "erpnext-retail-inventory",
     code: "S4",
+    shortTitle: "ERPNext & Inventory",
     title: "ERPNext v16 & Multi-Warehouse Retail Inventory Systems",
     seoTitle: "ERPNext v16 Deployment & Multi-Warehouse Inventory India | Prince Jain",
     description:
@@ -442,6 +552,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
   {
     slug: "kafka-telemetry-pipelines",
     code: "S5",
+    shortTitle: "Kafka Telemetry",
     title: "Real-Time Kafka & Telemetry Pipeline Engineering",
     seoTitle: "Real-Time Kafka Telemetry Pipeline Consultant | Prince Jain",
     description:
@@ -495,6 +606,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
   {
     slug: "production-rag-voice-copilots",
     code: "S6",
+    shortTitle: "RAG & Voice Copilots",
     title: "Production RAG, Search & Voice ERP Copilots",
     seoTitle: "Production RAG & Voice ERP Copilot Development | Prince Jain",
     description:
@@ -549,6 +661,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
   {
     slug: "atomic-booking-razorpay",
     code: "S7",
+    shortTitle: "Atomic Booking & UPI",
     title: "High-Concurrency Atomic Booking & Razorpay UPI Reconciliation",
     seoTitle: "Atomic Slot Booking & Razorpay UPI Reconciliation | Prince Jain",
     description:
@@ -602,6 +715,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
   {
     slug: "fractional-ai-systems-engineer",
     code: "S8",
+    shortTitle: "Fractional AI Engineer",
     title: "Fractional & Contract Senior AI Systems Engineering",
     seoTitle: "Hire Fractional AI & Full-Stack Systems Engineer | Prince Jain",
     description:
@@ -609,7 +723,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
     primaryKeyword: "hire fractional AI systems engineer",
     category: "Engineering Advisory",
     tldr:
-      "Teams engage Prince Jain as a fractional or contract Full-Stack & AI Systems Engineer to ship production systems directly rather than produce slide decks. Based in Bengaluru and working across global timezones, he brings verified production delivery across Venue OS, ERPNext, Kafka telemetry, self-hosted AI gateways, and 48+ merged upstream OSS PRs.",
+      "Teams engage Prince Jain as a fractional or contract Full-Stack & AI Systems Engineer to ship production systems directly rather than produce slide decks. Based in Bengaluru and working across global timezones, he brings verified production delivery across Venue OS, ERPNext, Kafka telemetry, self-hosted AI gateways, and 50 merged upstream OSS PRs across 24 repos.",
     deliverables: [
       "Hands-on system architecture and production code in TypeScript, Python, Rust, and SQL",
       "Production hardening of LLM agents, MCP servers, RAG pipelines, and observability",
@@ -652,5 +766,169 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
     relatedWorkHref: "/work/open-source",
     relatedWorkLabel: "Verified OSS & Production Record",
     relatedInsightSlugs: ["litellm-50657-bedrock-stream-reset", "reachline-214976-kafka-benchmark"]
+  },
+  {
+    slug: "website-and-ecommerce-development",
+    code: "S9",
+    shortTitle: "Website & E-Commerce",
+    title: "Full-Stack Website & D2C E-Commerce Development",
+    seoTitle: "Website Development & D2C E-Commerce Engineering | Prince Jain",
+    description:
+      "Custom Next.js 16, React 19, and Shopify websites, booking portals, Razorpay/HDFC payment integrations, and iOS/macOS companion apps built in Bengaluru for global clients.",
+    primaryKeyword: "website development Bengaluru",
+    category: "Web & E-Commerce",
+    tldr:
+      "Prince Jain builds high-speed websites, D2C e-commerce storefronts, and custom web applications using Next.js 16, React 19, TypeScript, Drizzle ORM, PostgreSQL, and Shopify. Across 20+ live client websites (including Bigg Bounce, Saroj Jain, Livetree, Fastrack Karting, and BMW KUN Exclusive Bengaluru) and 7 public Apple App Store apps, every build prioritizes Core Web Vitals, direct checkout conversion, and clean ownership.",
+    deliverables: [
+      "SSR and static-prerendered Next.js 16 / React 19 websites and custom marketing architectures",
+      "D2C Shopify storefronts, custom headless catalogs, and native iOS shopping companion apps",
+      "Direct Razorpay UPI, HDFC Bank, and webhook-reconciled checkout flows with zero aggregator tax",
+      "ERPNext/Lekha inventory sync, WhatsApp order notifications, and full source-code handover"
+    ],
+    architectureSummary:
+      "Slow, template-bloated sites drop mobile conversions and leak ad spend. Our builds ship clean semantic HTML, SSR/prerendered metadata, optimized WebP assets, and strict backend reconciliation across PostgreSQL, Redis, and Shopify APIs so pages load fast under paid social and search bursts.",
+    tradeoffs: [
+      "Custom Next.js + Drizzle/PostgreSQL stacks give full control over booking rules, GST invoicing, and Core Web Vitals, whereas Shopify fits rapid D2C catalog management with custom app extensions.",
+      "Prerendering core commercial and product routes eliminates client-side hydration stalls for crawlers and mobile shoppers on 4G connections."
+    ],
+    proofRows: [
+      EVIDENCE_ROWS[12],
+      EVIDENCE_ROWS[1],
+      EVIDENCE_ROWS[4]
+    ],
+    faqs: [
+      {
+        question: "What kind of websites and web applications does Prince Jain build?",
+        answer:
+          "Prince Jain builds custom marketing websites, D2C e-commerce storefronts, timed booking portals, B2B product catalogs, and full-stack SaaS dashboards across Next.js 16, React 19, TypeScript, PostgreSQL, and Shopify, with 20+ live client sites shipped."
+      },
+      {
+        question: "Can you integrate Indian payment gateways and shipping or ERP stacks?",
+        answer:
+          "Yes. Production builds include Razorpay UPI QR and Checkout, HDFC payment gateways, GST invoicing, Shopify APIs, ERPNext v16, and multi-warehouse inventory sync."
+      },
+      {
+        question: "Do clients receive mobile apps alongside their web storefront?",
+        answer:
+          "When needed, native SwiftUI iOS and macOS apps can sync with your storefront or operations backend, backed by 7 publicly listed apps on the Apple App Store."
+      },
+      {
+        question: "Do clients own the repository, domain, and hosting infrastructure?",
+        answer:
+          "Yes. Everything deploys on your own Vercel, AWS, GCP, or Linux VPS accounts with full Git repository and documentation handover."
+      }
+    ],
+    relatedWorkHref: "/work/venue-os",
+    relatedWorkLabel: "Venue OS & Live Client Platforms",
+    relatedInsightSlugs: ["lekha-nine-warehouse-sync-500ms", "booking-pos-gate-ledger-reconciliation"]
+  },
+  {
+    slug: "growth-marketing-seo-geo",
+    code: "S10",
+    shortTitle: "Marketing, Ads & SEO/GEO",
+    title: "Performance Marketing, Google/Meta Ads & Technical SEO/GEO",
+    seoTitle: "Performance Marketing, Meta CAPI & SEO/GEO Services | Prince Jain",
+    description:
+      "Google Skillshop certified Search & Shopping ads, server-side Meta CAPI attribution (10.08x-10.97x ROAS), and technical SEO, GEO, and AEO engineering across 27 GSC properties.",
+    primaryKeyword: "performance marketing Google Ads Meta CAPI consultant India",
+    category: "Growth & Search",
+    tldr:
+      "Prince Jain engineers full-funnel acquisition combining Google Ads Search and AI-Powered Shopping campaigns (Skillshop IDs 204989454 and 204978416), server-side Meta Conversions API (CAPI) tracking (10.08x-10.97x Purchase ROAS, 3.08%-3.77% CTR, 1.3M+ impressions, 31k+ link clicks, and 667+ CAPI purchases), and technical SEO/GEO/AEO proven across a 27-property Google Search Console portfolio.",
+    deliverables: [
+      "Server-side Meta Conversions API (CAPI) deduplication paired with pixel events for clean ROAS attribution",
+      "Google Ads Search and AI-Powered Shopping campaign architecture, feed hygiene, and negative-keyword pruning",
+      "Technical SEO, GEO (Generative Engine Optimization), and AEO (JSON-LD graphs, SSR HTML, llms.txt, sitemaps)",
+      "Google Search Console audit, crawl-budget cleanup, and internal-link topology optimization"
+    ],
+    architectureSummary:
+      "Browser-only ad pixels drop 20% to 40% of mobile conversions due to iOS privacy restrictions and redirect delays, starving ad bidding algorithms of purchase signals. Wiring server-side Meta CAPI and Google Enhanced Conversions directly into backend payment webhooks fixes attribution, while SSR prerendering and verified schema graphs compound organic rankings across Google and AI search.",
+    tradeoffs: [
+      "Server-side CAPI requires clean backend event_id deduplication and webhook latency discipline, eliminating client-side pixel drops in return.",
+      "Technical SEO and GEO/AEO compounding takes weeks of indexation discipline rather than instant paid clicks, so pairing both channels protects unit economics."
+    ],
+    proofRows: [
+      EVIDENCE_ROWS[10],
+      EVIDENCE_ROWS[11],
+      EVIDENCE_ROWS[12]
+    ],
+    faqs: [
+      {
+        question: "What results has Prince Jain achieved with Meta Ads and server-side CAPI?",
+        answer:
+          "On Bigg Bounce campaigns, server-side Meta CAPI attribution recorded 10.08x to 10.97x Purchase ROAS, 3.08% to 3.77% CTR, 1.3M+ impressions, 31k+ link clicks, and 667+ CAPI-attributed ticket purchases."
+      },
+      {
+        question: "What SEO and Google Search Console scale backs this service?",
+        answer:
+          "Prince Jain manages a 27-property Google Search Console portfolio, reaching 31.1k clicks, 98.2k impressions, 31.6% average CTR, and 3.2 average position on biggbounce.com plus 201k impressions on sarojjain.com."
+      },
+      {
+        question: "What is GEO and AEO optimization on a website?",
+        answer:
+          "Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) combine static SSR HTML, verified Schema.org JSON-LD entity graphs, FAQ blocks, clean canonicals, and machine-readable endpoints like llms.txt so search engines and AI assistants cite accurate facts."
+      },
+      {
+        question: "Does Prince Jain hold verified Google Ads certifications?",
+        answer:
+          "Yes. He holds current Google Digital Academy (Skillshop) certifications for Google Ads Search (ID 204989454) and AI-Powered Shopping ads (ID 204978416), valid Dec 2026 to Dec 2027."
+      }
+    ],
+    relatedWorkHref: "/work/venue-os",
+    relatedWorkLabel: "Bigg Bounce Funnel & Venue OS",
+    relatedInsightSlugs: ["booking-pos-gate-ledger-reconciliation"]
   }
 ];
+
+export const HOME_FAQS: FaqEntry[] = [
+  {
+    question: "Who is Prince Jain (princejain756 / princejainai / princej.sh)?",
+    answer:
+      "Prince Jain is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru (Bangalore), India. He is known online as princejain756 on GitHub, npm, YouTube, and X, princejainai on LinkedIn, and princej.sh on Instagram."
+  },
+  {
+    question: "Can I hire Prince Jain for website development or e-commerce builds?",
+    answer:
+      "Yes. Prince Jain has shipped 20+ client websites, D2C Shopify storefronts, custom Next.js 16 + PostgreSQL booking systems, Razorpay UPI integrations, and 7 public Apple App Store apps. See /solutions/website-and-ecommerce-development or /contact."
+  },
+  {
+    question: "Does Prince Jain handle Google Ads, Meta Ads, and SEO/GEO/AEO marketing?",
+    answer:
+      "Yes. He holds Google Ads Search (204989454) and AI-Powered Shopping (204978416) certifications, engineered server-side Meta CAPI campaigns delivering 10.08x-10.97x Purchase ROAS (1.3M+ impressions, 667+ CAPI purchases), and manages a 27-property Google Search Console portfolio."
+  },
+  {
+    question: "What AI infrastructure and backend engineering systems has Prince Jain built?",
+    answer:
+      "Production work includes Adelev8 Venue OS (<180 ms QR gate anti-passback), Dwar for Bangalore Palace, four ERPNext v16 / Frappe stacks, REACHLINE Kafka telemetry (Top 10 Showcase at Configure 2026), 17 npm AI/MCP CLIs, and 50 merged upstream PRs across 24 external repositories."
+  },
+  {
+    question: "How do I contact or scope a project with Prince Jain?",
+    answer:
+      "Visit /contact to build a structured project brief, email mail@prince.sh, or reach out by phone or WhatsApp at +91 80056 34678."
+  }
+];
+
+export const CONTACT_PAGE_DATA = {
+  seoTitle: "Contact & Hire Prince Jain | Websites, Growth Marketing & AI Systems",
+  description:
+    "Contact Prince Jain in Bengaluru for website development, D2C e-commerce, Google/Meta Ads, technical SEO/GEO/AEO, AI infrastructure, or senior contract engineering.",
+  h1: "Contact & Hire Prince Jain",
+  leadParagraph:
+    "Scope a website build, D2C e-commerce platform, Google/Meta Ads and SEO/GEO engagement, venue ticketing or ERPNext system, or senior AI/full-stack engineering sprint directly with Prince Jain in Bengaluru (serving global remote teams).",
+  faqs: [
+    {
+      question: "What project scopes can we start via /contact?",
+      answer:
+        "You can scope full-stack websites and D2C storefronts, Google/Meta Ads and technical SEO/GEO, MCP/AI agent reliability audits, self-hosted AI gateways, venue ticketing/POS/ERPNext systems, or fractional senior engineering."
+    },
+    {
+      question: "How fast does Prince Jain respond to project inquiries?",
+      answer:
+        "Direct inquiries sent to mail@prince.sh or +91 80056 34678 typically receive a scoping reply within one business day across IST, UK/EU, US, and Singapore timezones."
+    },
+    {
+      question: "Are engagements available on Upwork or direct contract?",
+      answer:
+        "Yes. Both direct contracting via Adelev8/Prince Jain and verified Upwork project catalogs are supported."
+    }
+  ] as FaqEntry[]
+};

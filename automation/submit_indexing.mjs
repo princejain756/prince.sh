@@ -39,6 +39,7 @@ if (allPillars || urls.length === 0) {
     `${BASE_URL}/`,
     `${BASE_URL}/about`,
     `${BASE_URL}/evidence`,
+    `${BASE_URL}/contact`,
     `${BASE_URL}/solutions`,
     `${BASE_URL}/insights`,
     `${BASE_URL}/work/venue-os`,
@@ -52,6 +53,8 @@ if (allPillars || urls.length === 0) {
     `${BASE_URL}/solutions/production-rag-voice-copilots`,
     `${BASE_URL}/solutions/atomic-booking-razorpay`,
     `${BASE_URL}/solutions/fractional-ai-systems-engineer`,
+    `${BASE_URL}/solutions/website-and-ecommerce-development`,
+    `${BASE_URL}/solutions/growth-marketing-seo-geo`,
   ];
   const insightsDir = path.join(process.cwd(), "content/insights");
   if (fs.existsSync(insightsDir)) {

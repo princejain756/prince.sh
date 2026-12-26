@@ -49,11 +49,18 @@ export function SolutionsPage({ slug, onNavigate }: SolutionsPageProps) {
             </div>
             <div className="flex flex-wrap gap-3 pt-1">
               <a
-                href={`mailto:${SITE_META.email}?subject=${encodeURIComponent(`Scope inquiry: ${active.title}`)}`}
+                href="/contact"
+                onClick={(e) => go(e, "/contact")}
                 className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-accent px-5 py-2 text-[14px] font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>Scope via {SITE_META.email}</span>
+                <span>Scope this solution</span>
+              </a>
+              <a
+                href={`mailto:${SITE_META.email}?subject=${encodeURIComponent(`Scope inquiry: ${active.title}`)}`}
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-line bg-surface px-5 py-2 text-[14px] font-medium text-ink transition-colors duration-150 hover:border-control hover:bg-subtle"
+              >
+                <span>Email {SITE_META.email}</span>
               </a>
               <a
                 href={active.relatedWorkHref}
@@ -164,19 +171,31 @@ export function SolutionsPage({ slug, onNavigate }: SolutionsPageProps) {
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to portfolio</span>
         </a>
-        <span className="font-mono text-[13px] text-faint">8 Productized Engineering Offerings</span>
+        <span className="font-mono text-[13px] text-faint">
+          {SOLUTIONS_DATA.length} Scoped Engineering &amp; Growth Offerings
+        </span>
       </div>
 
       <header className="space-y-3 border-b border-line pb-8">
         <p className="font-mono text-[12px] uppercase tracking-wider text-faint">
-          Prince Jain · Engineering Solutions
+          Prince Jain · Web, Growth &amp; Systems Solutions
         </p>
         <h1 className="text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] text-ink md:text-[48px]">
-          Systems Engineering &amp; AI Infrastructure Solutions
+          Website Development, Marketing &amp; AI Systems Solutions
         </h1>
         <p className="prose-measure text-[16px] leading-[26px] text-muted">
-          Scoped engineering engagements backed by live production systems, open-source developer CLIs, and self-hosted infrastructure operated in Bengaluru for teams worldwide.
+          Scoped engineering and growth engagements backed by 20+ shipped websites, verified Google/Meta Ads and Search Console results, production venue and ERP stacks, and open-source AI developer CLIs.
         </p>
+        <div className="pt-2">
+          <a
+            href="/contact"
+            onClick={(e) => go(e, "/contact")}
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-accent px-5 py-2 text-[14px] font-medium text-accent-ink transition-opacity hover:opacity-90"
+          >
+            <span>Open project scoping builder</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </header>
 
       <section className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">

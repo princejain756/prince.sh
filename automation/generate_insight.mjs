@@ -155,6 +155,8 @@ const targetWorkMap = {
   S6: "/work/open-source",
   S7: "/work/venue-os",
   S8: "/work/open-source",
+  S9: "/work/venue-os",
+  S10: "/work/venue-os",
 };
 
 const targetWork = targetWorkMap[topic.pillar] || "/work/open-source";

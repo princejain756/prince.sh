@@ -1,16 +1,20 @@
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, ChevronRight, Copy, FileText, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronRight, Copy, FileText } from "lucide-react";
 import {
   ADDITIONAL_EXPERIENCE,
   FEATURED_PRS,
   NPM_PACKAGES,
+  PLATFORM_LINKS,
+  PORTFOLIO_METRICS,
   PRIMARY_EXPERIENCE,
   SITE_META,
 } from "../data/siteData";
+import { HOME_FAQS, SOLUTIONS_DATA } from "../data/seoPages";
 import { AppsShowcase } from "../components/AppsShowcase";
 import { BrandMark } from "../components/BrandMark";
 import { ClientsShowcase } from "../components/ClientsShowcase";
 import { CredentialsAndSocialSection } from "../components/CredentialsAndSocialSection";
+import { InquiryBuilder } from "../components/InquiryBuilder";
 import { CountUpNumber, Reveal, SpotlightCard } from "../components/MotionPrimitives";
 import { PlatformsDirectory } from "../components/PlatformsDirectory";
 import { TalksAndDemosSection } from "../components/TalksAndDemosSection";
@@ -51,8 +55,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <div className="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3 py-1 text-[12px] font-medium text-muted">
                   <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
-                  <span className="sm:hidden">Bengaluru · Senior &amp; Staff Engineer</span>
-                  <span className="hidden sm:inline">Bengaluru, India · Open to Senior &amp; Staff Engineering Roles</span>
+                  <span className="sm:hidden">Bengaluru · Websites, Marketing &amp; AI Systems</span>
+                  <span className="hidden sm:inline">Bengaluru, India · Client Systems, Growth &amp; Senior Engineering</span>
                 </div>
                 <BrandMark id="adelev8" size={30} framed />
               </div>
@@ -79,6 +83,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 >
                   <span>View selected work</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+
+                <a
+                  href="/solutions"
+                  onClick={(e) => handleRoute(e, "/solutions")}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-canvas px-4 py-2 text-[13.5px] font-medium text-ink transition-colors duration-150 hover:border-control hover:bg-subtle sm:min-h-[42px] sm:text-[14px]"
+                >
+                  <span>Explore solutions</span>
+                </a>
+
+                <a
+                  href="/contact"
+                  onClick={(e) => handleRoute(e, "/contact")}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-canvas px-4 py-2 text-[13.5px] font-medium text-ink transition-colors duration-150 hover:border-control hover:bg-subtle sm:min-h-[42px] sm:text-[14px]"
+                >
+                  <span>Start a project</span>
                 </a>
 
                 <button
@@ -109,7 +129,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <span aria-hidden="true">·</span>
               <a href={SITE_META.mercorUrl} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-line underline-offset-4">Mercor</a>
               <span aria-hidden="true">·</span>
-              <a href="#profiles" className="text-ink underline decoration-line underline-offset-4">All 16 profiles</a>
+              <a href="#profiles" className="text-ink underline decoration-line underline-offset-4">All {PLATFORM_LINKS.length} profiles</a>
             </div>
 
             <div className="mt-7 hidden flex-wrap items-center gap-2 border-t border-line pt-5 sm:flex">
@@ -194,10 +214,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-black/75 px-3.5 py-2.5 text-white backdrop-blur-md">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-300">
                   <span>VERIFIED SHIPPED WORK</span>
-                  <span>2026-12-22</span>
+                  <span>{PORTFOLIO_METRICS.metricsUpdatedDate}</span>
                 </div>
                 <p className="numeral mt-1 text-[13px] font-medium text-white">
-                  49 Merged PRs · 17 npm CLIs · 7 App Store Apps
+                  {PORTFOLIO_METRICS.mergedPrs} Merged PRs · {PORTFOLIO_METRICS.npmPackagesCount} npm CLIs · {PORTFOLIO_METRICS.appStorePublicCount} App Store Apps
                 </p>
               </div>
             </div>
@@ -317,7 +337,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </SpotlightCard>
 
-          {/* Proof 3: Open Source & Ecosystem Metrics */}
+          {/* Proof 3: Open Source & Tooling Metrics */}
           <SpotlightCard className="flex flex-col justify-between rounded-2xl border border-line bg-surface p-4">
             <div>
               <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-faint">
@@ -335,26 +355,32 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <dl className="mt-4 grid grid-cols-2 gap-3 border-y border-line py-3.5">
                 <div>
                   <dt className="text-[11.5px] text-faint">Merged PRs</dt>
-                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">49</dd>
+                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">
+                    {PORTFOLIO_METRICS.mergedPrs}
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-[11.5px] text-faint">12m GitHub</dt>
                   <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">
-                    <CountUpNumber target={2395} />
+                    <CountUpNumber target={PORTFOLIO_METRICS.githubContributions12m} />
                   </dd>
                 </div>
                 <div>
                   <dt className="text-[11.5px] text-faint">npm 30d</dt>
-                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">1,774</dd>
+                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">
+                    {PORTFOLIO_METRICS.npmDownloads30d.toLocaleString("en-US")}
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-[11.5px] text-faint">Agensi skills</dt>
-                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">12 live</dd>
+                  <dd className="numeral mt-0.5 font-mono text-[17px] font-semibold text-ink">
+                    {PORTFOLIO_METRICS.agensiPackagesCount} live
+                  </dd>
                 </div>
               </dl>
 
               <p className="mt-3 text-[13px] leading-[19px] text-muted">
-                Upstream fixes across 23 repos (including SQLAlchemy Gerrit), 17 npm CLIs, and 12 paid agent skills.
+                Upstream fixes across {PORTFOLIO_METRICS.mergedPrsRepos} repos ({PORTFOLIO_METRICS.githubMergedPrs} GitHub + 1 SQLAlchemy Gerrit), {PORTFOLIO_METRICS.npmPackagesCount} npm CLIs, and {PORTFOLIO_METRICS.agensiPackagesCount} agent skill packages.
               </p>
             </div>
 
@@ -600,15 +626,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     onClick={(e) => handleRoute(e, "/work/open-source")}
                     className="hover:underline"
                   >
-                    49 merged upstream changes across 23 repositories
+                    {PORTFOLIO_METRICS.mergedPrs} merged upstream changes across {PORTFOLIO_METRICS.mergedPrsRepos} repositories
                   </a>
                 </h3>
               </div>
 
               <div className="numeral flex flex-wrap gap-x-5 gap-y-1 font-mono text-[13px] text-muted">
-                <span>48 GitHub + 1 Gerrit (SQLAlchemy)</span>
-                <span>17 npm CLIs (1,774 / 30d)</span>
-                <span>2,395 contributions (12m)</span>
+                <span>{PORTFOLIO_METRICS.githubMergedPrs} GitHub + 1 Gerrit (SQLAlchemy)</span>
+                <span>
+                  {PORTFOLIO_METRICS.npmPackagesCount} npm CLIs ({PORTFOLIO_METRICS.npmDownloads30d.toLocaleString("en-US")} / 30d)
+                </span>
+                <span>{PORTFOLIO_METRICS.githubContributions12m.toLocaleString("en-US")} contributions (12m)</span>
               </div>
             </div>
 
@@ -646,7 +674,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 onClick={(e) => handleRoute(e, "/work/open-source")}
                 className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-ink underline decoration-control underline-offset-4 hover:decoration-ink"
               >
-                <span>Inspect all upstream PRs and 17 npm CLIs</span>
+                <span>Inspect all upstream PRs and {PORTFOLIO_METRICS.npmPackagesCount} npm CLIs</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
@@ -656,7 +684,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 className="inline-flex min-h-[40px] items-center gap-2 text-muted underline decoration-line underline-offset-4 hover:text-ink"
               >
                 <BrandMark id="agensi" size={20} framed />
-                <span>Agensi creator storefront (12 live skill packages)</span>
+                <span>Agensi creator storefront ({PORTFOLIO_METRICS.agensiPackagesCount} live skill packages)</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <a
@@ -785,7 +813,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   >
                     erp.mytoytree.com
                   </a>{" "}
-                  (1,001 active SKUs synced across 9 warehouses under 500 ms, 1,826 catalog items, accounting, stock, CRM, and 14 MyToyTree operational departments), Dwar ticketing, and 27 verified web properties (~23K organic clicks in trailing 3m Search Console).
+                  (1,001 active SKUs synced across 9 warehouses under 500 ms, 1,826 catalog items, accounting, stock, CRM, and 14 MyToyTree operational departments), Dwar ticketing (Next.js 16) for Bangalore Palace, and {PORTFOLIO_METRICS.gscPropertiesCount} verified Google Search Console properties (31.1k clicks / 98.2k impressions at 31.6% CTR on biggbounce.com; 201k impressions on sarojjain.com).
                 </p>
 
                 <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-line py-4 sm:grid-cols-3">
@@ -893,6 +921,92 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </article>
         </Reveal>
+      </section>
+
+      {/* 2B. SERVICES & CLIENT SOLUTIONS STRIP */}
+      <section
+        id="services"
+        aria-labelledby="services-heading"
+        className="border-b border-line py-14 md:py-[72px]"
+      >
+        <Reveal>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[13px] font-medium text-accent">
+                Client builds, growth marketing &amp; systems architecture
+              </p>
+              <h2
+                id="services-heading"
+                className="mt-1.5 text-[28px] font-semibold leading-[32px] tracking-[-0.03em] text-ink md:text-[36px] md:leading-[40px]"
+              >
+                Solutions &amp; client engagements
+              </h2>
+              <p className="prose-measure mt-2 text-[15px] leading-[24px] text-muted">
+                Scoped engineering and growth engagements backed by {PORTFOLIO_METRICS.clientWebsitesCount} shipped client websites, Google Ads &amp; Meta CAPI attribution, ERPNext v16 stacks, and self-hosted AI infrastructure.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="/solutions"
+                onClick={(e) => handleRoute(e, "/solutions")}
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-control hover:bg-subtle"
+              >
+                <span>All {SOLUTIONS_DATA.length} solutions</span>
+                <ArrowRight className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+              </a>
+              <a
+                href="/contact"
+                onClick={(e) => handleRoute(e, "/contact")}
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-[13px] font-medium text-accent-ink transition-opacity hover:opacity-90"
+              >
+                <span>Scope a project</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {[
+            SOLUTIONS_DATA.find((s) => s.slug === "website-and-ecommerce-development"),
+            SOLUTIONS_DATA.find((s) => s.slug === "growth-marketing-seo-geo"),
+            SOLUTIONS_DATA.find((s) => s.slug === "mcp-reliability-audit"),
+            SOLUTIONS_DATA.find((s) => s.slug === "venue-ticketing-pos"),
+          ]
+            .filter((s): s is (typeof SOLUTIONS_DATA)[number] => Boolean(s))
+            .map((sol) => (
+              <a
+                key={sol.slug}
+                href={`/solutions/${sol.slug}`}
+                onClick={(e) => handleRoute(e, `/solutions/${sol.slug}`)}
+                className="block h-full"
+              >
+                <SpotlightCard className="group flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-5 hover:border-control">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11.5px] uppercase tracking-wider text-faint">
+                        {sol.code} · {sol.category}
+                      </span>
+                      <ArrowRight
+                        className="h-4 w-4 text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="mt-2.5 text-[17px] font-semibold leading-[23px] text-ink">
+                      {sol.shortTitle}
+                    </h3>
+                    <p className="mt-2 text-[13.5px] leading-[21px] text-muted">
+                      {sol.description}
+                    </p>
+                  </div>
+                  <p className="mt-4 font-mono text-[11.5px] text-faint">
+                    {sol.primaryKeyword}
+                  </p>
+                </SpotlightCard>
+              </a>
+            ))}
+        </div>
       </section>
 
       {/* 3. CLIENTS & DEPLOYED PLATFORMS */}
@@ -1008,7 +1122,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <summary className="flex min-h-[48px] cursor-pointer items-center justify-between px-4 py-3 text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-row-hover">
                 <span className="inline-flex items-center gap-2">
                   <BrandMark id="npm" size={18} />
-                  <span>Full npm CLI catalog (17 packages) &amp; Agensi listings</span>
+                  <span>Full npm CLI catalog ({PORTFOLIO_METRICS.npmPackagesCount} packages) &amp; Agensi listings</span>
                 </span>
                 <ChevronRight
                   className="h-4 w-4 text-muted transition-transform duration-150 group-open:rotate-90"
@@ -1113,15 +1227,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     Product, Mobile &amp; Fleet
                   </p>
                   <p className="mt-1 text-muted">
-                    React 19, Next.js 15, Node.js, FastAPI, SwiftUI, PostgreSQL, Redis, Docker, nginx
+                    React 19, Next.js 16, Shopify, Node.js, FastAPI, SwiftUI, PostgreSQL, Redis, Docker, nginx
                   </p>
                 </div>
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-wider text-faint">
-                    AI, Hardware &amp; Payments
+                    Growth, AI &amp; Payments
                   </p>
                   <p className="mt-1 text-muted">
-                    MCP tooling, FinBERT ONNX, Optuna, ESC/POS, Razorpay UPI, QR turnstiles, Zerodha Kite
+                    Google Ads, Meta CAPI, SEO/GEO, MCP tooling, FinBERT ONNX, ESC/POS, Razorpay UPI, QR turnstiles
                   </p>
                 </div>
               </div>
@@ -1143,139 +1257,63 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 8. EVERY VERIFIED PROFILE & STOREFRONT */}
       <PlatformsDirectory />
 
-      {/* 9. CONTACT & FOOTER */}
-      <footer id="contact" className="pt-14 md:pt-16">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+      {/* 9. VERIFIED Q&A */}
+      <section id="faq" aria-labelledby="home-faq-heading" className="border-b border-line py-14 md:py-[72px]">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <img
-              src="/media/prince-wordmark-dark.webp"
-              alt="Prince Jain"
-              width={136}
-              height={32}
-              className="h-7 w-auto object-contain dark:hidden"
-            />
-            <img
-              src="/media/prince-wordmark-light.webp"
-              alt="Prince Jain"
-              width={136}
-              height={32}
-              className="hidden h-7 w-auto object-contain dark:block"
-            />
-            <h2 className="mt-3 text-[28px] font-semibold leading-[32px] tracking-[-0.03em] text-ink md:text-[34px] md:leading-[38px]">
-              Get in touch
+            <p className="text-[13px] font-medium text-accent">Entity, services &amp; verification</p>
+            <h2
+              id="home-faq-heading"
+              className="mt-1.5 text-[28px] font-semibold leading-[32px] tracking-[-0.03em] text-ink md:text-[36px] md:leading-[40px]"
+            >
+              Frequently asked questions
             </h2>
-            <p className="prose-measure mt-2 text-[15px] leading-[24px] text-muted">
-              Open to Senior Full-Stack &amp; AI Systems engineering roles and high-ownership infrastructure contracts.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${SITE_META.email}`}
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-accent px-5 py-2 text-[14px] font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90"
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>Email Prince</span>
-              </a>
-              <a
-                href={SITE_META.resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-line bg-surface px-5 py-2 text-[14px] font-medium text-ink transition-colors duration-150 hover:border-control hover:bg-subtle"
-              >
-                <FileText className="h-4 w-4 text-muted" aria-hidden="true" />
-                <span>Resume PDF</span>
-              </a>
-              <span className="numeral font-mono text-[13px] text-muted">
-                {SITE_META.phone}
-              </span>
-            </div>
           </div>
-
-          <div className="flex flex-wrap gap-x-5 gap-y-2.5 text-[14px]">
-            <a href={SITE_META.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted underline decoration-line underline-offset-4 hover:text-ink">
-              <BrandMark id="linkedin" size={14} />
-              <span>LinkedIn</span>
-            </a>
-            <a href={SITE_META.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted underline decoration-line underline-offset-4 hover:text-ink">
-              <BrandMark id="github" size={14} />
-              <span>GitHub</span>
-            </a>
-            <a href={SITE_META.mercorUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted underline decoration-line underline-offset-4 hover:text-ink">
-              <BrandMark id="mercor" size={14} framed />
-              <span>Mercor</span>
-            </a>
-            <a href={SITE_META.instagramPersonalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted underline decoration-line underline-offset-4 hover:text-ink">
-              <BrandMark id="instagram" size={14} />
-              <span>Instagram</span>
-            </a>
-            <a href={SITE_META.youtubeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted underline decoration-line underline-offset-4 hover:text-ink">
-              <BrandMark id="youtube" size={14} branded />
-              <span>YouTube</span>
-            </a>
-            <a href={SITE_META.agensiCreatorUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted underline decoration-line underline-offset-4 hover:text-ink">
-              <BrandMark id="agensi" size={14} framed />
-              <span>Agensi</span>
-            </a>
-            <a href={SITE_META.upworkUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted underline decoration-line underline-offset-4 hover:text-ink">
-              <BrandMark id="upwork" size={14} />
-              <span>Upwork</span>
-            </a>
-            <a href={SITE_META.xUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted underline decoration-line underline-offset-4 hover:text-ink">
-              <BrandMark id="x" size={14} />
-              <span>X</span>
-            </a>
-          </div>
+          <a
+            href="/evidence"
+            onClick={(e) => handleRoute(e, "/evidence")}
+            className="text-[13px] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+          >
+            Inspect evidence registry
+          </a>
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-line pt-6 text-[13px] text-faint sm:flex-row sm:items-center">
-          <p>Prince Jain · Bengaluru, India</p>
-          <div className="flex flex-wrap gap-5">
-            <a
-              href="/about"
-              onClick={(e) => handleRoute(e, "/about")}
-              className="underline decoration-line underline-offset-4 hover:text-ink"
-            >
-              About
-            </a>
-            <a
-              href="/solutions"
-              onClick={(e) => handleRoute(e, "/solutions")}
-              className="underline decoration-line underline-offset-4 hover:text-ink"
-            >
-              Solutions
-            </a>
-            <a
-              href="/evidence"
-              onClick={(e) => handleRoute(e, "/evidence")}
-              className="underline decoration-line underline-offset-4 hover:text-ink"
-            >
-              Evidence
-            </a>
-            <a
-              href="/insights"
-              onClick={(e) => handleRoute(e, "/insights")}
-              className="underline decoration-line underline-offset-4 hover:text-ink"
-            >
-              Insights
-            </a>
-            <a
-              href={SITE_META.dossierUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-line underline-offset-4 hover:text-ink"
-            >
-              Engineering dossier (princejain756.github.io)
-            </a>
-            <a
-              href={SITE_META.legacyPortfolioUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-line underline-offset-4 hover:text-ink"
-            >
-              Earlier OS portfolio (w.prince.sh)
-            </a>
-          </div>
+        <div className="mt-6 space-y-3">
+          {HOME_FAQS.map((faq) => (
+            <details key={faq.question} open className="rounded-2xl border border-line bg-surface p-5">
+              <summary className="cursor-pointer text-[16px] font-semibold text-ink">
+                {faq.question}
+              </summary>
+              <p className="mt-2 text-[15px] leading-[24px] text-muted">{faq.answer}</p>
+            </details>
+          ))}
         </div>
-      </footer>
+      </section>
+
+      {/* 10. CLIENT INQUIRY BUILDER */}
+      <section id="contact" aria-labelledby="home-contact-heading" className="pt-14 md:pt-16">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-[13px] font-medium text-accent">Direct scoping &amp; engineering roles</p>
+            <h2
+              id="home-contact-heading"
+              className="mt-1.5 text-[28px] font-semibold leading-[32px] tracking-[-0.03em] text-ink md:text-[36px] md:leading-[40px]"
+            >
+              Start a project or engineering sprint
+            </h2>
+          </div>
+          <a
+            href="/contact"
+            onClick={(e) => handleRoute(e, "/contact")}
+            className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+          >
+            <span>Open full /contact page</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
+
+        <InquiryBuilder />
+      </section>
     </main>
   );
 }

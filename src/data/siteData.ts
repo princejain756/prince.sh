@@ -139,14 +139,106 @@ export interface AppStoreItem {
   url: string;
 }
 
+export const NPM_PACKAGES: NpmPackageItem[] = [
+  { name: "repotrap", version: "0.1.0", downloads30d: 469, summary: "Scans repositories and agent configs for prompt injection, invisible Unicode, and execution traps.", url: "https://www.npmjs.com/package/repotrap" },
+  { name: "agentblast", version: "0.1.0", downloads30d: 464, summary: "Audits agent permissions from configs and transcripts and suggests narrower policies.", url: "https://www.npmjs.com/package/agentblast" },
+  { name: "uislop", version: "0.1.0", downloads30d: 456, summary: "Flags recurring AI-template interface patterns in generated frontend source.", url: "https://www.npmjs.com/package/uislop" },
+  { name: "compactsim", version: "0.1.0", downloads30d: 416, summary: "Profiles session logs and replays context compaction policies offline.", url: "https://www.npmjs.com/package/compactsim" },
+  { name: "loopbrake", version: "0.1.0", downloads30d: 416, summary: "Detects repeated agent edits and tool errors and emits hooks to break loops.", url: "https://www.npmjs.com/package/loopbrake" },
+  { name: "clonesieve", version: "0.1.0", downloads30d: 402, summary: "Finds duplicate helpers and unused exports across JS, TS, and Python.", url: "https://www.npmjs.com/package/clonesieve" },
+  { name: "egressleak", version: "0.1.0", downloads30d: 374, summary: "Audits outbound HTTP egress and personal data exposure in agent setups.", url: "https://www.npmjs.com/package/egressleak" },
+  { name: "ctxvitals", version: "0.4.0", downloads30d: 152, summary: "Measures token cost across MCP servers, skills, and rule files (grades A to F).", url: "https://www.npmjs.com/package/ctxvitals" },
+  { name: "agent-trials", version: "1.2.1", downloads30d: 121, summary: "Runs the same coding task suite across agent CLIs in clean copies and compares scores.", url: "https://www.npmjs.com/package/agent-trials" },
+  { name: "slopsieve", version: "0.2.2", downloads30d: 115, summary: "Scores git diffs for weakened tests, debug leftovers, and dead exports.", url: "https://www.npmjs.com/package/slopsieve" },
+  { name: "coldstart-cli", version: "0.2.3", downloads30d: 94, summary: "Replays README setup steps in a clean checkout and flags broken instructions.", url: "https://www.npmjs.com/package/coldstart-cli" },
+  { name: "canimcp", version: "0.1.0", downloads30d: 66, summary: "Checks MCP server schemas against known client compatibility quirks.", url: "https://www.npmjs.com/package/canimcp" },
+  { name: "ruleherd", version: "0.1.3", downloads30d: 64, summary: "Finds contradictions, duplicate rules, and dead file links in agent instructions.", url: "https://www.npmjs.com/package/ruleherd" },
+  { name: "mcp-bouncer", version: "0.1.1", downloads30d: 60, summary: "Enforces per-tool allowlists, SSRF guards, and rate limits for stdio MCP servers.", url: "https://www.npmjs.com/package/mcp-bouncer" },
+  { name: "mcp-tax-cli", version: "1.0.1", downloads30d: 57, summary: "Counts context tokens consumed by configured MCP servers before the first turn.", url: "https://www.npmjs.com/package/mcp-tax-cli" },
+  { name: "dep-census", version: "1.0.0", downloads30d: 53, summary: "Maps the maintainers and concentration risk inside installed npm dependencies.", url: "https://www.npmjs.com/package/dep-census" },
+  { name: "readmeroast", version: "1.0.0", downloads30d: 33, summary: "Scores GitHub README files out of 100 and reports missing setup details.", url: "https://www.npmjs.com/package/readmeroast" },
+];
+
+export const APP_STORE_APPS: AppStoreItem[] = [
+  {
+    name: "Saroj Jain: Indian Ethnic Wear",
+    version: "v2.0",
+    platform: "iOS",
+    icon: "/apps/saroj-jain.webp",
+    summary: "Native ethnic-wear commerce app synced directly with the Shopify storefront.",
+    url: "https://apps.apple.com/us/app/saroj-jain-indian-ethnic-wear/id6762641871",
+  },
+  {
+    name: "File Converter: PDF Image Video",
+    version: "v1.1",
+    platform: "iOS",
+    icon: "/apps/file-converter.webp",
+    summary: "On-device media, PDF, and image format converter with share-extension workflow.",
+    url: "https://apps.apple.com/us/app/file-converter-pdf-image-video/id6764447378",
+  },
+  {
+    name: "Stress Ninja: Slice & Relax",
+    version: "v1.1",
+    platform: "iOS",
+    icon: "/apps/stress-ninja.webp",
+    summary: "Haptic arcade stress-relief app engineered with smooth 60 fps slicing physics.",
+    url: "https://apps.apple.com/us/app/stress-ninja-slice-relax/id6821326075",
+  },
+  {
+    name: "FocusPing",
+    version: "v1.0",
+    platform: "iOS",
+    icon: "/apps/focusping.webp",
+    summary: "Minimalist focus interval timer and session cadence tracker for iOS.",
+    url: "https://apps.apple.com/us/app/focusping/id6780233586",
+  },
+  {
+    name: "Zero-Power Player",
+    version: "v1.0",
+    platform: "macOS & iOS",
+    icon: "/apps/zero-power-player.webp",
+    summary: "Low-overhead local media player built to minimize battery and CPU wakeups.",
+    url: "https://apps.apple.com/us/app/zero-power-player/id6816212859?mt=12",
+  },
+  {
+    name: "DeSpot",
+    version: "v0.1.0",
+    platform: "macOS",
+    icon: "/apps/despot.webp",
+    summary: "Lightweight macOS utility crafted natively with SwiftUI for daily workflow speed.",
+    url: "https://apps.apple.com/us/app/despot/id6822864997?mt=12",
+  },
+];
+
+export const PORTFOLIO_METRICS = {
+  mergedPrs: 50,
+  mergedPrsRepos: 24,
+  githubMergedPrs: 49,
+  githubMergedPrsRepos: 23,
+  githubContributions12m: 2547,
+  publicRepos: 185,
+  npmPackagesCount: NPM_PACKAGES.length,
+  npmDownloads30d: NPM_PACKAGES.reduce((sum, p) => sum + p.downloads30d, 0),
+  npmWindow: "2026-11-05 to 2026-12-04",
+  appStorePublicCount: 7,
+  appStoreFeaturedCount: APP_STORE_APPS.length,
+  youtubeSubscribers: "1.2K",
+  youtubeVideos: 67,
+  youtubeViews: 9074,
+  agensiPackagesCount: 12,
+  clientWebsitesCount: "20+",
+  gscPropertiesCount: 27,
+  metricsUpdatedDate: "2026-12-24",
+} as const;
+
 export const SITE_META = {
   name: "Prince Jain",
   role: "Full-Stack & AI Systems Engineer",
   context: "Adelev8 · Bengaluru, India",
   pitch:
-    "I build high-concurrency venue ticketing, QR turnstile entry, real-time Kafka telemetry pipelines, and open-source developer tooling.",
-  youtubeSubs: "1.2K subscribers",
-  youtubeSummary: "1.2K subscribers · 49 videos · 7,049 views",
+    "I build full-stack websites, D2C e-commerce platforms, performance marketing and SEO/GEO systems, venue ticketing with QR turnstile entry, real-time Kafka pipelines, and open-source AI tooling.",
+  youtubeSubs: `${PORTFOLIO_METRICS.youtubeSubscribers} subscribers`,
+  youtubeSummary: `${PORTFOLIO_METRICS.youtubeSubscribers} subscribers · ${PORTFOLIO_METRICS.youtubeVideos} videos · ${PORTFOLIO_METRICS.youtubeViews.toLocaleString("en-US")} views`,
   email: "mail@prince.sh",
   phone: "+91 80056 34678",
   resumePath: "/Prince-Jain-Resume.pdf",
@@ -158,11 +250,12 @@ export const SITE_META = {
   youtubeUrl: "https://www.youtube.com/@princejain756",
   mediumUrl: "https://medium.com/@prince.sh",
   devtoUrl: "https://dev.to/princejain756",
-  substackUrl: "https://princejain756.substack.com/",
+  /** @deprecated Removed from public profile; kept as empty string until M2 removes card from CredentialsAndSocialSection */
+  substackUrl: "",
   npmUrl: "https://www.npmjs.com/~princejain756",
   agensiCreatorUrl: "https://www.agensi.io/creators/prince-jain",
   upworkUrl: "https://www.upwork.com/freelancers/~017dfa63d58447d397",
-  mercorUrl: "https://work.mercor.com/learn/verify/MRC-2026-NPWMX9P2",
+  mercorUrl: "https://work.mercor.com/learn/verify/MRC-2026-CYKLUD7L",
   dossierUrl: "https://princejain756.github.io",
   legacyPortfolioUrl: "https://w.prince.sh",
   operatingSiteUrl: "https://w.prince.sh",
@@ -170,7 +263,7 @@ export const SITE_META = {
   elevenLabsVoice1Url: "https://elevenlabs.io/app/voice-library?voiceId=nlfCCF4tMv8BmJx9arPO",
   elevenLabsVoice2Url: "https://elevenlabs.io/app/voice-library?voiceId=AMYtAh0F0P3iH1uImfZh",
   agensiUrl: "https://www.agensi.io",
-  metricsDate: "Counts updated 2026-12-22 via GitHub, npm, YouTube, and App Store APIs",
+  metricsDate: `Counts updated ${PORTFOLIO_METRICS.metricsUpdatedDate} via GitHub, npm, YouTube, and App Store APIs`,
 } as const;
 
 export const PROOF_INDEX: ProofItem[] = [
@@ -192,8 +285,8 @@ export const PROOF_INDEX: ProofItem[] = [
   {
     number: "03",
     label: "Upstream Open Source",
-    metricTarget: 49,
-    proof: "49 merged PRs across 23 external repositories",
+    metricTarget: PORTFOLIO_METRICS.mergedPrs,
+    proof: `${PORTFOLIO_METRICS.mergedPrs} merged PRs across ${PORTFOLIO_METRICS.mergedPrsRepos} external repositories`,
     href: "/work/open-source",
   },
 ];
@@ -618,7 +711,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     brandId: "github",
     name: "GitHub",
     handle: "@princejain756",
-    stat: "2,395 contributions (12m) · 49 merged PRs · 182 repos",
+    stat: `${PORTFOLIO_METRICS.githubContributions12m.toLocaleString("en-US")} contributions (12m) · ${PORTFOLIO_METRICS.mergedPrs} merged PRs · ${PORTFOLIO_METRICS.publicRepos} repos`,
     url: "https://github.com/princejain756",
     category: "Engineering",
   },
@@ -636,8 +729,17 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     brandId: "mercor",
     name: "Mercor",
     handle: "AI Eval Certified",
-    stat: "3 Mercor AI Eval Certs · Contract Writer",
-    url: "https://work.mercor.com/learn/verify/MRC-2026-NPWMX9P2",
+    stat: "3 Mercor AI Eval Certs · Contract Reviewer & Writer",
+    url: "https://work.mercor.com/learn/verify/MRC-2026-CYKLUD7L",
+    category: "Credentials",
+  },
+  {
+    id: "google-ads",
+    brandId: "googleads",
+    name: "Google Skillshop",
+    handle: "Search & AI Shopping Ads",
+    stat: "IDs 204989454 & 204978416 · Certified Dec 2026",
+    url: "https://skillshop.credential.net/b6b481fd-bf33-4d62-b6c8-7aa0bb2623e0",
     category: "Credentials",
   },
   {
@@ -654,7 +756,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     brandId: "youtube",
     name: "YouTube",
     handle: "@princejain756",
-    stat: "1.2K subscribers · 49 videos · 7,049 views",
+    stat: `${PORTFOLIO_METRICS.youtubeSubscribers} subscribers · ${PORTFOLIO_METRICS.youtubeVideos} videos · ${PORTFOLIO_METRICS.youtubeViews.toLocaleString("en-US")} views`,
     url: "https://www.youtube.com/@princejain756",
     category: "Social",
   },
@@ -672,7 +774,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     brandId: "npm",
     name: "npm Registry",
     handle: "~princejain756",
-    stat: "17 published CLIs · 3,812 downloads (30d)",
+    stat: `${PORTFOLIO_METRICS.npmPackagesCount} published CLIs · ${PORTFOLIO_METRICS.npmDownloads30d.toLocaleString("en-US")} downloads (30d)`,
     url: "https://www.npmjs.com/~princejain756",
     category: "Engineering",
   },
@@ -681,7 +783,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     brandId: "agensi",
     name: "Agensi Storefront",
     handle: "creators/prince-jain",
-    stat: "12 agent skill packages live",
+    stat: `${PORTFOLIO_METRICS.agensiPackagesCount} agent skill packages`,
     url: "https://www.agensi.io/creators/prince-jain",
     category: "Engineering",
   },
@@ -690,7 +792,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     brandId: "apple",
     name: "Apple App Store",
     handle: "Prince Jain Developer",
-    stat: "6 shipped iOS & macOS releases",
+    stat: `${PORTFOLIO_METRICS.appStorePublicCount} public iOS & macOS releases`,
     url: "https://apps.apple.com/us/developer/prince-jain/id1882069954",
     category: "Engineering",
   },
@@ -726,17 +828,8 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     brandId: "devto",
     name: "Dev.to",
     handle: "princejain756",
-    stat: "22 articles published",
+    stat: "24 articles published",
     url: "https://dev.to/princejain756",
-    category: "Publishing",
-  },
-  {
-    id: "substack",
-    brandId: "substack",
-    name: "Substack",
-    handle: "princejain756.substack.com",
-    stat: "Long-form engineering essays",
-    url: "https://princejain756.substack.com/",
     category: "Publishing",
   },
   {
@@ -931,25 +1024,7 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
   },
 ];
 
-export const NPM_PACKAGES: NpmPackageItem[] = [
-  { name: "repotrap", version: "0.1.0", downloads30d: 469, summary: "Scans repositories and agent configs for prompt injection, invisible Unicode, and execution traps.", url: "https://www.npmjs.com/package/repotrap" },
-  { name: "agentblast", version: "0.1.0", downloads30d: 464, summary: "Audits agent permissions from configs and transcripts and suggests narrower policies.", url: "https://www.npmjs.com/package/agentblast" },
-  { name: "uislop", version: "0.1.0", downloads30d: 456, summary: "Flags recurring AI-template interface patterns in generated frontend source.", url: "https://www.npmjs.com/package/uislop" },
-  { name: "compactsim", version: "0.1.0", downloads30d: 416, summary: "Profiles session logs and replays context compaction policies offline.", url: "https://www.npmjs.com/package/compactsim" },
-  { name: "loopbrake", version: "0.1.0", downloads30d: 416, summary: "Detects repeated agent edits and tool errors and emits hooks to break loops.", url: "https://www.npmjs.com/package/loopbrake" },
-  { name: "clonesieve", version: "0.1.0", downloads30d: 402, summary: "Finds duplicate helpers and unused exports across JS, TS, and Python.", url: "https://www.npmjs.com/package/clonesieve" },
-  { name: "egressleak", version: "0.1.0", downloads30d: 374, summary: "Audits outbound HTTP egress and personal data exposure in agent setups.", url: "https://www.npmjs.com/package/egressleak" },
-  { name: "ctxvitals", version: "0.4.0", downloads30d: 152, summary: "Measures token cost across MCP servers, skills, and rule files (grades A to F).", url: "https://www.npmjs.com/package/ctxvitals" },
-  { name: "agent-trials", version: "1.2.1", downloads30d: 121, summary: "Runs the same coding task suite across agent CLIs in clean copies and compares scores.", url: "https://www.npmjs.com/package/agent-trials" },
-  { name: "slopsieve", version: "0.2.2", downloads30d: 115, summary: "Scores git diffs for weakened tests, debug leftovers, and dead exports.", url: "https://www.npmjs.com/package/slopsieve" },
-  { name: "coldstart-cli", version: "0.2.3", downloads30d: 94, summary: "Replays README setup steps in a clean checkout and flags broken instructions.", url: "https://www.npmjs.com/package/coldstart-cli" },
-  { name: "canimcp", version: "0.1.0", downloads30d: 66, summary: "Checks MCP server schemas against known client compatibility quirks.", url: "https://www.npmjs.com/package/canimcp" },
-  { name: "ruleherd", version: "0.1.3", downloads30d: 64, summary: "Finds contradictions, duplicate rules, and dead file links in agent instructions.", url: "https://www.npmjs.com/package/ruleherd" },
-  { name: "mcp-bouncer", version: "0.1.1", downloads30d: 60, summary: "Enforces per-tool allowlists, SSRF guards, and rate limits for stdio MCP servers.", url: "https://www.npmjs.com/package/mcp-bouncer" },
-  { name: "mcp-tax-cli", version: "1.0.1", downloads30d: 57, summary: "Counts context tokens consumed by configured MCP servers before the first turn.", url: "https://www.npmjs.com/package/mcp-tax-cli" },
-  { name: "dep-census", version: "1.0.0", downloads30d: 53, summary: "Maps the maintainers and concentration risk inside installed npm dependencies.", url: "https://www.npmjs.com/package/dep-census" },
-  { name: "readmeroast", version: "1.0.0", downloads30d: 33, summary: "Scores GitHub README files out of 100 and reports missing setup details.", url: "https://www.npmjs.com/package/readmeroast" },
-];
+// NPM_PACKAGES and APP_STORE_APPS are declared above PORTFOLIO_METRICS.
 
 export const VIDEO_DEMOS: VideoDemo[] = [
   {
@@ -1040,7 +1115,7 @@ export const PRIMARY_EXPERIENCE: ExperienceItem[] = [
     period: "Jul 2025 to Present",
     location: "Bengaluru, India",
     summary:
-      "Architected Adelev8 Venue OS (direct ticketing, touch kiosks, cashier POS, ESC/POS printing, and <180 ms QR anti-passback turnstiles at Bigg Bounce), building the Dwar Mysore Palace booking and operations platform, and operating a five-node Linux server fleet.",
+      "Architected Adelev8 Venue OS (direct ticketing, touch kiosks, cashier POS, ESC/POS printing, and <180 ms QR anti-passback turnstiles at Bigg Bounce), building the Dwar Bangalore Palace booking and operations platform (Next.js 16), shipping 20+ client websites, running Meta CAPI attribution (10.08x-10.97x Purchase ROAS) and 27-property Search Console SEO, and operating a five-node Linux server fleet.",
   },
   {
     role: "Quantitative Software Engineer",
@@ -1056,7 +1131,7 @@ export const PRIMARY_EXPERIENCE: ExperienceItem[] = [
     brandId: "sarojjain",
     period: "Jun 2025 to Present",
     summary:
-      "Built the D2C commerce stack, shipped the Saroj Jain iOS app on the Apple App Store, and deployed an eight-service self-hosted CRM plus internal diffusion try-on tooling.",
+      "Built the D2C commerce stack, shipped the Saroj Jain iOS app on the Apple App Store, grew Search Console impressions to 201k, and deployed an eight-service self-hosted CRM plus internal diffusion try-on tooling.",
   },
   {
     role: "Software Engineer & Platform Consultant",
@@ -1070,11 +1145,20 @@ export const PRIMARY_EXPERIENCE: ExperienceItem[] = [
 
 export const ADDITIONAL_EXPERIENCE: ExperienceItem[] = [
   {
-    role: "Writer (Contract)",
+    role: "Technology Co-Promoter",
+    organization: "Toy Tree Retail Pvt Ltd (My Toy Tree)",
+    brandId: "mytoytree",
+    period: "Dec 2026 to Present",
+    summary:
+      "Leading technology, ERPNext v16 stack operations (MariaDB, POS, invoicing, Stalwart mail), and Lekha multi-warehouse sync (<500 ms across 9 warehouses and 1,001 SKUs).",
+  },
+  {
+    role: "Software & AI Quality Reviewer [Contract] & Writer [Contract]",
     organization: "Mercor",
     brandId: "mercor",
     period: "Oct 2026 to Present",
-    summary: "Contributed structured writing and evaluation signals for AI model training.",
+    summary:
+      "Authored multi-step software engineering and quantitative tasks for AI training, then moved into reviewing deliverables for technical depth and reproducibility.",
   },
   {
     role: "Technical Creator & Host",
@@ -1082,7 +1166,7 @@ export const ADDITIONAL_EXPERIENCE: ExperienceItem[] = [
     brandId: "youtube",
     period: "Mar 2026 to Present",
     summary:
-      "Published 59 technical walkthroughs (1.2K subscribers, 8,762 views) covering distributed systems, QNX safety monitors, Kafka telemetry, and agent reliability.",
+      `Published ${PORTFOLIO_METRICS.youtubeVideos} technical walkthroughs (${PORTFOLIO_METRICS.youtubeSubscribers} subscribers, ${PORTFOLIO_METRICS.youtubeViews.toLocaleString("en-US")} views) covering distributed systems, QNX safety monitors, Kafka telemetry, and agent reliability.`,
   },
   {
     role: "AI & Operations Manager",
@@ -1115,56 +1199,7 @@ export const ADDITIONAL_EXPERIENCE: ExperienceItem[] = [
   },
 ];
 
-export const APP_STORE_APPS: AppStoreItem[] = [
-  {
-    name: "Saroj Jain: Indian Ethnic Wear",
-    version: "v2.0",
-    platform: "iOS",
-    icon: "/apps/saroj-jain.webp",
-    summary: "Native ethnic-wear commerce app synced directly with the Shopify storefront.",
-    url: "https://apps.apple.com/us/app/saroj-jain-indian-ethnic-wear/id6762641871",
-  },
-  {
-    name: "File Converter: PDF Image Video",
-    version: "v1.1",
-    platform: "iOS",
-    icon: "/apps/file-converter.webp",
-    summary: "On-device media, PDF, and image format converter with share-extension workflow.",
-    url: "https://apps.apple.com/us/app/file-converter-pdf-image-video/id6764447378",
-  },
-  {
-    name: "Stress Ninja: Slice & Relax",
-    version: "v1.1",
-    platform: "iOS",
-    icon: "/apps/stress-ninja.webp",
-    summary: "Haptic arcade stress-relief app engineered with smooth 60 fps slicing physics.",
-    url: "https://apps.apple.com/us/app/stress-ninja-slice-relax/id6821326075",
-  },
-  {
-    name: "FocusPing",
-    version: "v1.0",
-    platform: "iOS",
-    icon: "/apps/focusping.webp",
-    summary: "Minimalist focus interval timer and session cadence tracker for iOS.",
-    url: "https://apps.apple.com/us/app/focusping/id6780233586",
-  },
-  {
-    name: "Zero-Power Player",
-    version: "v1.0",
-    platform: "macOS & iOS",
-    icon: "/apps/zero-power-player.webp",
-    summary: "Low-overhead local media player built to minimize battery and CPU wakeups.",
-    url: "https://apps.apple.com/us/app/zero-power-player/id6816212859?mt=12",
-  },
-  {
-    name: "DeSpot",
-    version: "v0.1.0",
-    platform: "macOS",
-    icon: "/apps/despot.webp",
-    summary: "Lightweight macOS utility crafted natively with SwiftUI for daily workflow speed.",
-    url: "https://apps.apple.com/us/app/despot/id6822864997?mt=12",
-  },
-];
+// APP_STORE_APPS is declared above PORTFOLIO_METRICS.
 
 export const CLIENT_PLATFORMS = [
   { name: "Bigg Bounce", url: "https://biggbounce.com" },

@@ -41,7 +41,7 @@
       ]
     },
     {
-      "source": "/(llms\\.txt|llms-full\\.txt)",
+      "source": "/(llms\\.txt|llms-full\\.txt|robots\\.txt|3155974b6c140bc962474f1cd7978d88\\.txt)",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=600, s-maxage=3600" }
