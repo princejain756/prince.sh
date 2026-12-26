@@ -40,7 +40,7 @@ Status: Ready for review. No external profile edits, third-party posts, director
 | Medium | `https://medium.com/@prince.sh` | `@prince.sh` | Primary writing channel (108 stories); external newsletter mirror excluded |
 | Dev.to | `https://dev.to/princejain756` | `princejain756` | Website field `https://www.prince.sh/`, canonical URLs on cross-posts |
 | YouTube | `https://www.youtube.com/@princejain756` | `@princejain756` | Channel link #1 points to `https://www.prince.sh/` |
-| X (Twitter) | `https://x.com/princejain756` | `@princejain756` | Bio URL points to `https://www.prince.sh/` |
+| X (Twitter) | `https://x.com/princejainai` | `@princejainai` | Bio URL points to `https://www.prince.sh/` |
 | Instagram | `https://www.instagram.com/princej.sh/` | `@princej.sh` | Bio link points to `https://www.prince.sh/` |
 | Agensi Storefront | `https://www.agensi.io/creators/prince-jain` | `creators/prince-jain` | Creator bio links back to `https://www.prince.sh/solutions/mcp-reliability-audit` |
 | Upwork | `https://www.upwork.com/freelancers/~017dfa63d58447d397` | Verified Freelancer Profile | Portfolio items reference live `prince.sh` / client proof |
@@ -96,7 +96,7 @@ Every block below uses verified figures from `PORTFOLIO_METRICS` and `verified_c
 - **Services Listed on LinkedIn**:
   `Web Development, Search Engine Optimization (SEO), Performance Marketing, Custom Software Development, Artificial Intelligence (AI), E-Commerce Development`
 
-### X / Twitter (`https://x.com/princejain756`)
+### X / Twitter (`https://x.com/princejainai`)
 
 - **Display Name**: `Prince Jain`
 - **Bio (160 chars max)**:
@@ -145,7 +145,7 @@ Every block below uses verified figures from `PORTFOLIO_METRICS` and `verified_c
 - **Profile Name**: `Prince Jain`
 - **Homepage**: `https://www.prince.sh/`
 - **GitHub**: `princejain756`
-- **X**: `princejain756`
+- **X**: `princejainai`
 - **Package `package.json` Author Standard**:
   `Prince Jain <mail@prince.sh> (https://www.prince.sh/)`
 - **Verified Summary**:

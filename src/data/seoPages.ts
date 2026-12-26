@@ -113,7 +113,7 @@ export const ENTITY_IDENTITY = {
     "https://medium.com/@prince.sh",
     "https://dev.to/princejain756",
     "https://www.youtube.com/@princejain756",
-    "https://x.com/princejain756",
+    "https://x.com/princejainai",
     "https://www.instagram.com/princej.sh/",
     "https://www.agensi.io/creators/prince-jain",
     "https://www.upwork.com/freelancers/~017dfa63d58447d397",

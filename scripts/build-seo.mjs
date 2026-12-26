@@ -74,7 +74,7 @@ function buildHeadBlock(routePath) {
     `  <meta property="og:image:alt" content="${escapeHtml(meta.ogTitle)}" />`,
     `  <meta property="og:locale" content="en_IN" />`,
     `  <meta name="twitter:card" content="summary_large_image" />`,
-    `  <meta name="twitter:creator" content="@princejain756" />`,
+    `  <meta name="twitter:creator" content="@princejainai" />`,
     `  <meta name="twitter:title" content="${escapeHtml(meta.twitterTitle)}" />`,
     `  <meta name="twitter:description" content="${escapeHtml(meta.twitterDescription)}" />`,
     `  <meta name="twitter:image" content="${BASE_URL}/og-image.png" />`,
