@@ -554,6 +554,10 @@ for (const page of renderedPages) {
 
   validateJsonLdBlocks(html, route);
 
+  if (!html.includes("G-XBDJV73CRW") || !html.includes("100biclehdu")) {
+    assertionErrors.push(`${route}: missing GA4 (G-XBDJV73CRW) or Clarity (100biclehdu) analytics tag`);
+  }
+
   const hrefRegex = /<a\b[^>]*\bhref=["'](\/[^"']*)["']/gi;
   let linkMatch;
   while ((linkMatch = hrefRegex.exec(html)) !== null) {
