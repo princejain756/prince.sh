@@ -40,6 +40,94 @@ export interface InsightArticleRecord {
 export const INSIGHTS_LIST: InsightArticleRecord[] = [
   {
     "schemaVersion": 1,
+    "slug": "nextjs-16-d2c-storefronts-razorpay-checkout",
+    "title": "Shipping 20+ Client Websites and Custom D2C Storefronts With Razorpay & App Store Sync",
+    "seoTitle": "Next.js D2C Storefronts, Razorpay & App Sync | Prince Jain",
+    "description": "Field notes from shipping 20+ client websites and D2C storefronts from Bengaluru: Next.js rendering, Razorpay webhook idempotency, and App Store sync.",
+    "primaryKeyword": "website development Bengaluru",
+    "pillar": "S9",
+    "targetSolution": "/solutions/website-and-ecommerce-development",
+    "targetWork": "/work/venue-os",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "readingMinutes": 7,
+    "status": "published",
+    "tldr": "Website development in Bengaluru is mostly order-state engineering. I ship Next.js 16 storefronts with server-side cart totals, Razorpay checkout confirmed by signed webhooks and unique event ids, and a shared catalog API that keeps iOS apps in step. The record covers 20+ live client sites, 7 public App Store apps, and Venue OS volumes of 3,526 online bookings and 7,116 counter POS orders tracked separately from 10,238 settled payment transactions.",
+    "table": {
+      "caption": "Verified production figures from the Bengaluru practice. The 3,526 online bookings and 7,116 counter POS orders are tracked separately from the 10,238 settled payment transactions and are never summed.",
+      "headers": [
+        "Surface",
+        "How state is owned",
+        "Verified volume"
+      ],
+      "rows": [
+        [
+          "Client websites and storefronts",
+          "Next.js 16 App Router, server actions, tagged cache revalidation",
+          "20+ live client sites"
+        ],
+        [
+          "Razorpay checkout",
+          "Raw-body HMAC check, unique event id, payment API lookup",
+          "10,238 settled payment transactions (Venue OS record)"
+        ],
+        [
+          "Online bookings",
+          "Booking table kept separate from POS orders",
+          "3,526 online bookings"
+        ],
+        [
+          "Counter POS",
+          "Separate order table with client-generated idempotency key",
+          "7,116 counter POS orders"
+        ],
+        [
+          "iOS and macOS apps",
+          "Shared catalog API with remote config version gate",
+          "7 public App Store apps (developer ID 1882069954)"
+        ]
+      ]
+    },
+    "bodyMarkdown": "Website development in Bengaluru is usually sold as a design retainer. The risk sits elsewhere: payment webhooks, order state, inventory races, and the second surface that has to agree with the first. I have shipped 20+ live client sites and storefronts from Bengaluru and 7 public iOS and macOS apps on the Apple App Store (developer ID 1882069954). What follows is the engineering shape behind that delivery, with Next.js 16 and Razorpay as the reference stack. Scope details live on the [website and ecommerce development](/solutions/website-and-ecommerce-development) page, and the order-state example is in the [Venue OS case study](/work/venue-os).\n\n## Where Bengaluru storefront projects actually break\n\nThree failure modes show up again and again when I review a storefront build that someone else started.\n\n1. The browser is trusted to confirm payment. A redirect or callback handler marks the order paid because the script returned success. Callbacks are attacker-controlled. The server-to-server webhook is the only event that should flip an order to paid, and even then the handler should confirm the capture through the payments API before releasing inventory.\n2. JSON parsing breaks the signature. A middleware parses the request body and re-serializes it. The HMAC is then computed over different bytes than Razorpay signed, and every webhook returns 400. Keep the raw body, or verify before any parser touches it.\n3. The webhook arrives before the order row exists. Both the browser redirect and the webhook are racing the same database write. Create a pending order, keyed by the Razorpay order id, before checkout opens, and make the webhook an upsert rather than an insert.\n\nNone of these are framework problems. They are state-ownership problems, and they get worse as soon as a mobile app and a counter POS read the same tables.\n\n## The Next.js 16 storefront shape\n\nI keep the App Router, server components by default, and client components only where interaction requires them: the cart drawer, quantity steppers, address picker. Product pages stream with Suspense while the catalog query runs. The catalog is read with a cache tag, and an admin publish action calls revalidateTag after the row is committed, so a price edit does not wait for a deploy.\n\nCart mutations run through server actions. The server recalculates line totals from the database and ignores any amount posted by the browser. Currency is stored as an integer in paise end to end, including in the Razorpay order payload, because floating point totals eventually produce a one-paisa mismatch that blocks capture. Checkout routes run on the Node runtime rather than the edge so that node:crypto and the database client behave the same in development and production.\n\n## Razorpay checkout: signature, idempotency, and replay\n\nThe flow I use is short on purpose. The server creates a Razorpay order and returns only the order id and public key. The browser opens checkout and treats the callback purely as UI feedback. Fulfillment happens in the webhook handler:\n\n```ts\n// app/api/razorpay/webhook/route.ts\nimport crypto from \"node:crypto\";\nimport { NextRequest } from \"next/server\";\n\nexport async function POST(req: NextRequest) {\n  const raw = await req.text(); // read raw bytes before any JSON.parse\n  const sig = req.headers.get(\"x-razorpay-signature\") ?? \"\";\n  const expected = crypto\n    .createHmac(\"sha256\", process.env.RAZORPAY_WEBHOOK_SECRET!)\n    .update(raw)\n    .digest(\"hex\");\n\n  const same =\n    sig.length === expected.length &&\n    crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));\n  if (!same) return new Response(\"bad signature\", { status: 400 });\n\n  const event = JSON.parse(raw);\n  await db.webhookEvent.upsert({\n    where: { eventId: event.id },\n    create: { eventId: event.id, type: event.event, payload: raw },\n    update: {}, // retry delivery is a no-op\n  });\n  return Response.json({ ok: true });\n}\n```\n\nThe unique index on eventId is the idempotency guard. Retries and duplicate deliveries collapse into one row, and downstream work runs once. After storing, the handler fetches the payment by id from the Razorpay API and checks amount, currency, and status before a conditional update such as `UPDATE orders SET status = 'paid' WHERE id = $1 AND status = 'pending'`. Conditional updates make out-of-order events harmless: payment.captured can land before order.paid, and only one transition wins.\n\nTwo more details matter in production. Refunds get stored as their own rows and reporting reads gross and refunded amounts separately, never a mutated total. And the webhook secret lives in the deployment environment, not in a repo or an admin panel, with a rotation path documented before launch.\n\n## Keeping the App Store apps in sync with the web catalog\n\nThe 7 public App Store apps I have shipped follow one rule: no second price table. The iOS client decodes a catalog JSON payload built by the same backend that serves the storefront, caches the last good copy, and shows a version gate when the schema changes. Promo modules and new checkout entry points sit behind a remote config flag, so a web release can hide a module until the App Store build that supports it clears review.\n\nThat matters because review latency is real and it is not something an engineer can schedule around. For physical goods, the app can call the same server-side Razorpay order endpoint and open the same checkout. For digital goods, check current App Store rules before adding an alternative payment path inside the app. A shared catalog is fine; a shared checkout assumption is not.\n\n## One order ledger, separate counters\n\nVenue OS is the clearest example I have of this pattern. A single observed event peaked at 994 tickets and 937 gate check-ins. The same record holds 3,526 online bookings and 7,116 counter POS orders tracked separately from 10,238 settled payment transactions. Those figures are not summed, because they answer different questions: bookings and POS orders are order intents, transactions are settled money movement, and tickets and check-ins are inventory and access.\n\nThe architectural consequence is visible. Counter POS queues locally when venue wifi drops and syncs with a client-generated idempotency key, so a retry never creates a second order. Gate check-in reads an index built for scan speed and never waits on a payment write. Reporting reads a payments ledger, while the booking and POS tables stay distinct. The [Venue OS case study](/work/venue-os) walks through that split, and the raw numbers are listed in the [evidence registry](/evidence).\n\n## What I would ask before signing\n\n- Who owns the Razorpay account, webhook secret, domain, DNS, and Apple developer account?\n- Where is the unique idempotency key stored, and what happens when Razorpay retries a delivery over several hours?\n- What is the refund and partial-refund path, and who triggers it?\n- Does the mobile app read the live catalog or carry its own copy of prices?\n- Which tests fail if the webhook handler is disabled entirely? Those are the tests that matter.\n\nIf a proposal cannot answer the first two, the storefront is a mockup with a payment button. The rest is [website and ecommerce development](/solutions/website-and-ecommerce-development) work I do from Bengaluru, and the numbers above are the ones I can defend.",
+    "faqs": [
+      {
+        "question": "What does a custom D2C storefront include beyond the frontend?",
+        "answer": "Server-created Razorpay orders, verified webhook handling with a unique event id, a payment API lookup before fulfillment, integer paise totals, refund rows, and a catalog endpoint that both the website and mobile apps can read."
+      },
+      {
+        "question": "How do you stop duplicate Razorpay orders when webhooks retry?",
+        "answer": "Every webhook event id is written to a table with a unique index before any side effect runs. Retries hit the same row and become no-ops, and order status changes use a conditional update so only one transition to paid succeeds."
+      },
+      {
+        "question": "Can one backend serve both the website and the App Store apps?",
+        "answer": "Yes. I have 7 public App Store apps built against shared catalog endpoints, with a remote config flag to gate newer modules until the reviewed build is live. The iOS clients do not carry a second price table."
+      },
+      {
+        "question": "Why does Venue OS report online bookings and POS orders separately?",
+        "answer": "They answer different questions. A single observed event recorded 994 tickets and 937 gate check-ins, with 3,526 online bookings and 7,116 counter POS orders tracked separately from 10,238 settled payment transactions. Those figures are never added together."
+      }
+    ],
+    "citations": [
+      {
+        "title": "Razorpay Webhooks documentation",
+        "url": "https://razorpay.com/docs/webhooks/"
+      },
+      {
+        "title": "Next.js App Router documentation",
+        "url": "https://nextjs.org/docs/app"
+      },
+      {
+        "title": "Next.js Server Actions and Mutations",
+        "url": "https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations"
+      },
+      {
+        "title": "Prince Jain Evidence Registry",
+        "url": "https://www.prince.sh/evidence"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
     "slug": "booking-pos-gate-ledger-reconciliation",
     "title": "Separating Bookings, Counter POS Orders, and Payment Transactions in Venue Ledgers",
     "seoTitle": "Venue Ticketing POS Software India: Ledger Split | Prince Jain",
