@@ -125,7 +125,10 @@ export const ENTITY_IDENTITY = {
     "https://skillshop.credential.net/e4ab8cac-267b-43cc-9427-6977f8a99535",
     "https://adelev8.com/",
     "https://princejain756.github.io",
-    "https://w.prince.sh"
+    "https://w.prince.sh",
+    "https://doi.org/10.5281/zenodo.25742816",
+    "https://zenodo.org/records/25742816",
+    "https://hashnode.com/@princejainai"
   ] as string[],
   knowsAbout: [
     "Full-Stack Website & D2C E-Commerce Development (Next.js 16, React 19, Shopify)",
