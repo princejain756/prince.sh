@@ -628,7 +628,8 @@
         "google-ads-skillshop"
       ],
       "targetSolution": "/solutions/growth-marketing-seo-geo",
-      "status": "planned"
+      "status": "published",
+      "publishedAt": "2026-12-30"
     }
   ]
 }
