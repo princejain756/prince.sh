@@ -5,14 +5,12 @@ import {
   siBosch,
   siDevdotto,
   siDocker,
-  siEdx,
   siElevenlabs,
   siFastapi,
   siGithub,
   siGoogle,
   siGoogleads,
   siGoogleanalytics,
-  siGooglecloud,
   siHuggingface,
   siInstagram,
   siMedium,
@@ -94,9 +92,7 @@ export type BrandId =
   | "google"
   | "googleads"
   | "googleanalytics"
-  | "googlecloud"
-  | "huggingface"
-  | "edx";
+  | "huggingface";
 
 interface SimpleIconDef {
   title: string;
@@ -140,9 +136,7 @@ const SIMPLE_ICONS: Partial<Record<BrandId, SimpleIconDef>> = {
   google: siGoogle,
   googleads: siGoogleads,
   googleanalytics: siGoogleanalytics,
-  googlecloud: siGooglecloud,
   huggingface: siHuggingface,
-  edx: siEdx,
 };
 
 const RASTER_LOGOS: Partial<Record<BrandId, RasterLogoDef>> = {

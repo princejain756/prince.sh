@@ -114,20 +114,6 @@ export const ENTITY_IDENTITY = {
       verifyUrl: "https://skillshop.credential.net/a49973eb-03ed-4e19-b141-c5468199536d",
     },
     {
-      name: "Create Your First Gemini Application (Skill Badge)",
-      issuer: "Google Cloud (Google Skills)",
-      code: "492f8117-9c9d-43de-b4e3-69f8671c4b76",
-      date: "2026-12-29",
-      verifyUrl: "https://www.credly.com/badges/492f8117-9c9d-43de-b4e3-69f8671c4b76",
-    },
-    {
-      name: "VSFO01: Verizon Skill Forward Orientation Course",
-      issuer: "edX (Verizon Skill Forward)",
-      code: "db76deccd25f43c28733e488dcaddbbc",
-      date: "2026-12-31",
-      verifyUrl: "https://courses.edx.org/certificates/db76deccd25f43c28733e488dcaddbbc",
-    },
-    {
       name: "Certificate of Excellence (Hugging Face Agents Course)",
       issuer: "Hugging Face",
       code: "princejain756",
