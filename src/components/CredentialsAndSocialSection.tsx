@@ -99,14 +99,16 @@ export function CredentialsAndSocialSection() {
               </p>
 
               <div className="mt-3 flex flex-wrap items-center gap-4 text-[13px]">
-                <button
-                  type="button"
-                  onClick={() => setActiveCert(cert)}
-                  className="inline-flex items-center gap-1 font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent"
-                >
-                  <ZoomIn className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
-                  <span>Inspect certificate</span>
-                </button>
+                {(cert.image || cert.thumb) && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveCert(cert)}
+                    className="inline-flex items-center gap-1 font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent"
+                  >
+                    <ZoomIn className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+                    <span>Inspect certificate</span>
+                  </button>
+                )}
                 {cert.verifyUrl && (
                   <a
                     href={cert.verifyUrl}
