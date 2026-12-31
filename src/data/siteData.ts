@@ -212,24 +212,25 @@ export const APP_STORE_APPS: AppStoreItem[] = [
 ];
 
 export const PORTFOLIO_METRICS = {
-  mergedPrs: 50,
+  mergedPrs: 51,
   mergedPrsRepos: 24,
-  githubMergedPrs: 49,
+  githubMergedPrs: 50,
   githubMergedPrsRepos: 23,
-  githubContributions12m: 2547,
-  publicRepos: 185,
-  npmPackagesCount: NPM_PACKAGES.length,
-  npmDownloads30d: NPM_PACKAGES.reduce((sum, p) => sum + p.downloads30d, 0),
-  npmWindow: "2026-11-05 to 2026-12-04",
+  githubContributions12m: 2658,
+  publicRepos: 191,
+  npmPackagesCount: 26,
+  npmDownloads30d: 5568,
+  npmWindow: "30d rolling (as of 2026-12-31)",
   appStorePublicCount: 7,
   appStoreFeaturedCount: APP_STORE_APPS.length,
   youtubeSubscribers: "1.2K",
   youtubeVideos: 67,
-  youtubeViews: 9074,
+  youtubeViews: 10845,
+  devtoArticlesCount: 26,
   agensiPackagesCount: 12,
   clientWebsitesCount: "20+",
   gscPropertiesCount: 27,
-  metricsUpdatedDate: "2026-12-24",
+  metricsUpdatedDate: "2026-12-31",
 } as const;
 
 export const SITE_META = {

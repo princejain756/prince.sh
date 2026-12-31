@@ -7,6 +7,8 @@ import {
   ENTITY_IDENTITY,
   EVIDENCE_ROWS,
   HOME_FAQS,
+  OFFICIAL_PHOTOS,
+  PHOTOS_PAGE_DATA,
   SOLUTIONS_DATA,
 } from "./data/seoPages";
 import { PORTFOLIO_METRICS } from "./data/siteData";
@@ -22,6 +24,8 @@ export function getSeoManifest() {
   return {
     entity: ENTITY_IDENTITY,
     about: ABOUT_PAGE_DATA,
+    photos: PHOTOS_PAGE_DATA,
+    officialPhotos: OFFICIAL_PHOTOS,
     contact: CONTACT_PAGE_DATA,
     homeFaqs: HOME_FAQS,
     metrics: PORTFOLIO_METRICS,

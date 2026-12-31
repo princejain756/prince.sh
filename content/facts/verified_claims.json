@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-31",
   "identity": {
     "name": "Prince Jain",
     "role": "Full-Stack & AI Systems Engineer",
@@ -103,18 +103,18 @@
     {
       "id": "oss-merged-prs",
       "title": "Upstream Open-Source Contributions",
-      "value": "50 merged PRs across 24 external repos",
+      "value": "51 merged PRs across 24 external repos",
       "unit": "contributions",
-      "boundary": "49 GitHub PRs across 23 external repos plus SQLAlchemy via Gerrit: BerriAI/litellm, Arize-ai/phoenix (7), apache/datafusion, apache/arrow-rs, lancedb, servo/rust-url, tokio-rs/bytes, seanmonstar/reqwest, oxc-project/oxc, petgraph, sqlalchemy, onsi/ginkgo.",
+      "boundary": "50 GitHub PRs across 23 external repos plus SQLAlchemy via Gerrit: BerriAI/litellm, Arize-ai/phoenix (7), apache/datafusion, apache/arrow-rs, lancedb, servo/rust-url, tokio-rs/bytes, seanmonstar/reqwest, oxc-project/oxc, petgraph, sqlalchemy, onsi/ginkgo.",
       "sourceUrl": "https://www.prince.sh/work/open-source",
       "pillar": "S8"
     },
     {
       "id": "npm-17-packages",
       "title": "Published Open-Source Developer CLIs",
-      "value": "17 packages (3,812 downloads / 30d)",
+      "value": "26 packages (5,568 downloads / 30d)",
       "unit": "npm",
-      "boundary": "Zero-dependency diagnostic and MCP/agent safety CLIs including ctxvitals, compactsim, loopbrake, canimcp, mcp-bouncer, mcp-tax, agent-trials, ruleherd, slopsieve.",
+      "boundary": "Zero-dependency diagnostic and MCP/agent safety CLIs including ctxvitals, compactsim, loopbrake, canimcp, mcp-bouncer, mcp-tax, agent-trials, ruleherd, slopsieve, schemadiff, shimcheck, moltbin, ttybell, tarstop, ruleburn, and bustlog.",
       "sourceUrl": "https://www.npmjs.com/~princejain756",
       "pillar": "S1"
     },
@@ -171,6 +171,33 @@
       "boundary": "Production storefronts, booking portals, and B2B sites across India plus 7 public iOS/macOS apps on Apple App Store (developer ID 1882069954).",
       "sourceUrl": "https://www.prince.sh/solutions/website-and-ecommerce-development",
       "pillar": "S9"
+    },
+    {
+      "id": "app-store-7-apps",
+      "title": "Public Apple App Store iOS & macOS Releases",
+      "value": "7 public apps",
+      "unit": "apps",
+      "boundary": "Developer ID 1882069954: Saroj Jain: Indian Ethnic Wear (v2.0), File Converter: PDF Image Video (v1.1), FocusPing (v1.0), Zero-Power Player (v1.0), Stress Ninja: Slice & Relax (v1.1), DeSpot (v0.1.0), and BLANK Truth: Food & Nutrition (v1.0).",
+      "sourceUrl": "https://apps.apple.com/us/developer/prince-jain/id1882069954",
+      "pillar": "S11"
+    },
+    {
+      "id": "creative-700-assets",
+      "title": "Commercial Brand Creative & 4K Launch Films Archive",
+      "value": "700+ creative assets & 4K films",
+      "unit": "assets",
+      "boundary": "Published via adelev8.com/creatives covering BMW KUN Exclusive Bengaluru, Mulveer Jewellers, Saroj Jain, and Bigg Bounce performance creative.",
+      "sourceUrl": "https://adelev8.com/creatives",
+      "pillar": "S12"
+    },
+    {
+      "id": "huggingface-agents-cert",
+      "title": "Hugging Face Agents Course Certificate of Excellence",
+      "value": "princejain756 (60% GAIA, 12/20)",
+      "unit": "credential",
+      "boundary": "Issued 2026-12-22 by Hugging Face with live verification URL and public GAIA agent Space.",
+      "sourceUrl": "https://huggingface.co/datasets/agents-course/final-certificates/resolve/main/certificates/princejain756/2026-12-22.png",
+      "pillar": "S8"
     }
   ]
 }

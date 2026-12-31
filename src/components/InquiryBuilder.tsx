@@ -7,12 +7,27 @@ export const INQUIRY_TRACKS = [
   {
     id: "web-d2c",
     label: "Website & D2C Development",
-    hint: "Next.js 16, React 19, Shopify, Razorpay UPI, booking portals, iOS companion apps",
+    hint: "Next.js 16, React 19, Shopify, Razorpay UPI, booking portals",
+  },
+  {
+    id: "mobile-apps",
+    label: "Mobile App Development (iOS & Android)",
+    hint: "SwiftUI iOS/macOS, React Native, IAP, App Store & Play Store shipping",
   },
   {
     id: "growth-marketing",
     label: "Marketing, Google/Meta Ads & SEO/GEO",
     hint: "Google Search & Shopping ads, server-side Meta CAPI, technical SEO, GEO/AEO",
+  },
+  {
+    id: "brand-creative",
+    label: "Brand, Social Media & Creative Production",
+    hint: "4K launch films, paid-social ad creatives, Instagram/YouTube/LinkedIn growth",
+  },
+  {
+    id: "full-service",
+    label: "Full-Service Web + App + Marketing Contract",
+    hint: "Unified end-to-end engineering, ads, SEO/GEO, creative, and analytics team",
   },
   {
     id: "ai-systems",
@@ -40,6 +55,13 @@ const TIMELINES = [
   "Ongoing retainer",
 ] as const;
 
+const CONTRACT_MODELS = [
+  "Fixed-Scope Sprint",
+  "Full Product Build",
+  "Monthly Growth & Engineering Retainer",
+  "Custom / Enterprise RFP",
+] as const;
+
 interface InquiryBuilderProps {
   defaultTrack?: InquiryTrackId;
   heading?: string;
@@ -52,6 +74,7 @@ export function InquiryBuilder({
   subheading = "Select a track and timeline to generate a pre-filled email brief or copy it to your clipboard. Direct calls and WhatsApp go straight to Prince Jain in Bengaluru.",
 }: InquiryBuilderProps) {
   const [selectedTrackId, setSelectedTrackId] = useState<InquiryTrackId>(defaultTrack);
+  const [contractModel, setContractModel] = useState<string>(CONTRACT_MODELS[1]);
   const [timeline, setTimeline] = useState<string>(TIMELINES[1]);
   const [scopeNote, setScopeNote] = useState<string>("");
   const [copiedBrief, setCopiedBrief] = useState(false);
@@ -59,11 +82,12 @@ export function InquiryBuilder({
   const selectedTrack =
     INQUIRY_TRACKS.find((t) => t.id === selectedTrackId) ?? INQUIRY_TRACKS[0];
 
-  const subject = `[prince.sh] ${selectedTrack.label} (${timeline})`;
+  const subject = `[prince.sh] ${selectedTrack.label} - ${contractModel} (${timeline})`;
   const bodyLines = [
     `Hi Prince,`,
     ``,
     `Track: ${selectedTrack.label}`,
+    `Contract Model: ${contractModel}`,
     `Timeline: ${timeline}`,
     `Scope / Goal:`,
     scopeNote.trim() || "(Add your site URL, stack, or target outcome here.)",
@@ -73,7 +97,7 @@ export function InquiryBuilder({
   const formattedBrief = `Subject: ${subject}\n\n${bodyLines.join("\n")}`;
   const mailtoHref = `mailto:${SITE_META.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
   const whatsappHref = `https://wa.me/918005634678?text=${encodeURIComponent(
-    `Hi Prince, reaching out regarding ${selectedTrack.label} (${timeline}).${
+    `Hi Prince, reaching out regarding ${selectedTrack.label} (${contractModel}, ${timeline}).${
       scopeNote.trim() ? ` Scope: ${scopeNote.trim()}` : ""
     }`
   )}`;
@@ -164,7 +188,34 @@ export function InquiryBuilder({
 
           <div>
             <p className="font-mono text-[12px] font-medium uppercase tracking-wider text-faint">
-              2. Target timeline
+              2. Contract model
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Contract model">
+              {CONTRACT_MODELS.map((model) => {
+                const active = model === contractModel;
+                return (
+                  <button
+                    key={model}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setContractModel(model)}
+                    className={`rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                      active
+                        ? "border-accent bg-accent text-accent-ink"
+                        : "border-line bg-canvas text-muted hover:border-control hover:text-ink"
+                    }`}
+                  >
+                    {model}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <p className="font-mono text-[12px] font-medium uppercase tracking-wider text-faint">
+              3. Target timeline
             </p>
             <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Target timeline">
               {TIMELINES.map((option) => {
@@ -194,7 +245,7 @@ export function InquiryBuilder({
               htmlFor="inquiry-scope-note"
               className="block font-mono text-[12px] font-medium uppercase tracking-wider text-faint"
             >
-              3. Brief scope, website URL, or bottleneck
+              4. Brief scope, website URL, or bottleneck
             </label>
             <textarea
               id="inquiry-scope-note"

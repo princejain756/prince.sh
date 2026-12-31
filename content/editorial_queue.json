@@ -630,6 +630,92 @@
       "targetSolution": "/solutions/growth-marketing-seo-geo",
       "status": "published",
       "publishedAt": "2026-12-30"
+    },
+    {
+      "id": "T047",
+      "priority": "P0",
+      "pillar": "S11",
+      "slug": "native-swiftui-ios-app-store-shipping-checklist",
+      "title": "Native SwiftUI and App Store Shipping Checklist From Seven Public Releases",
+      "query": "iOS app development agency Bengaluru SwiftUI checklist",
+      "factIds": [
+        "app-store-7-apps",
+        "client-websites-20-plus"
+      ],
+      "targetSolution": "/solutions/mobile-app-development",
+      "status": "planned"
+    },
+    {
+      "id": "T048",
+      "priority": "P0",
+      "pillar": "S9",
+      "slug": "nextjs-16-vs-shopify-headless-indian-d2c",
+      "title": "Next.js 16 vs Headless Shopify for Indian D2C Brands With Razorpay UPI",
+      "query": "Next.js vs Shopify headless ecommerce India",
+      "factIds": [
+        "client-websites-20-plus",
+        "lekha-sync-500ms"
+      ],
+      "targetSolution": "/solutions/website-and-ecommerce-development",
+      "status": "planned"
+    },
+    {
+      "id": "T049",
+      "priority": "P0",
+      "pillar": "S13",
+      "slug": "unified-web-app-meta-capi-growth-stack",
+      "title": "Running Website, Mobile App, and Meta CAPI Acquisition Under One Engineering Team",
+      "query": "full service web app development and marketing agency Bengaluru",
+      "factIds": [
+        "client-websites-20-plus",
+        "meta-capi-roas",
+        "gsc-27-properties"
+      ],
+      "targetSolution": "/solutions/full-service-web-app-marketing",
+      "status": "planned"
+    },
+    {
+      "id": "T050",
+      "priority": "P0",
+      "pillar": "S10",
+      "slug": "technical-seo-geo-aeo-blueprint-2026",
+      "title": "Technical SEO, GEO, and AEO Blueprint for ChatGPT, Claude, Perplexity, and Google AI Overviews",
+      "query": "technical SEO GEO AEO agency India",
+      "factIds": [
+        "gsc-27-properties",
+        "google-ads-skillshop"
+      ],
+      "targetSolution": "/solutions/growth-marketing-seo-geo",
+      "status": "planned"
+    },
+    {
+      "id": "T051",
+      "priority": "P1",
+      "pillar": "S12",
+      "slug": "brand-creative-production-paid-social-testing",
+      "title": "Connecting Brand Creative Production to Paid Social ROAS Testing",
+      "query": "brand creative production and performance marketing agency Bengaluru",
+      "factIds": [
+        "creative-700-assets",
+        "meta-capi-roas"
+      ],
+      "targetSolution": "/solutions/brand-creative-social-growth",
+      "status": "planned"
+    },
+    {
+      "id": "T052",
+      "priority": "P1",
+      "pillar": "S11",
+      "slug": "mobile-app-erpnext-multi-warehouse-retail",
+      "title": "Pairing iOS and Android Retail Apps With ERPNext Multi-Warehouse Inventory",
+      "query": "mobile app ERPNext inventory integration India",
+      "factIds": [
+        "app-store-7-apps",
+        "lekha-sync-500ms",
+        "erpnext-four-stacks"
+      ],
+      "targetSolution": "/solutions/mobile-app-development",
+      "status": "planned"
     }
   ]
 }

@@ -12,12 +12,14 @@ import { EvidencePage } from "./pages/EvidencePage";
 import { HomePage } from "./pages/HomePage";
 import { InsightsPage } from "./pages/InsightsPage";
 import { McpIndexPage } from "./pages/McpIndexPage";
+import { PhotosPage } from "./pages/PhotosPage";
 import { SolutionsPage } from "./pages/SolutionsPage";
 import { buildRouteGraph, normalizePathname, resolveRouteMeta } from "./seo/routeSchema";
 
 type ParsedRoute =
   | { kind: "home"; route: "/" }
   | { kind: "about"; route: "/about" }
+  | { kind: "photos"; route: "/photos" }
   | { kind: "evidence"; route: "/evidence" }
   | { kind: "contact"; route: "/contact" }
   | { kind: "mcp-index"; route: "/mcp-index" }
@@ -33,6 +35,7 @@ function parseRoute(pathname: string): ParsedRoute {
   const clean = normalizePathname(pathname);
   if (clean === "/") return { kind: "home", route: "/" };
   if (clean === "/about") return { kind: "about", route: "/about" };
+  if (clean === "/photos") return { kind: "photos", route: "/photos" };
   if (clean === "/evidence") return { kind: "evidence", route: "/evidence" };
   if (clean === "/contact") return { kind: "contact", route: "/contact" };
   if (clean === "/mcp-index") return { kind: "mcp-index", route: "/mcp-index" };
@@ -163,6 +166,7 @@ export function App({ initialPathname }: AppProps) {
       />
       {parsed.kind === "home" && <HomePage onNavigate={handleNavigate} />}
       {parsed.kind === "about" && <AboutPage onNavigate={handleNavigate} />}
+      {parsed.kind === "photos" && <PhotosPage onNavigate={handleNavigate} />}
       {parsed.kind === "evidence" && <EvidencePage onNavigate={handleNavigate} />}
       {parsed.kind === "contact" && <ContactPage onNavigate={handleNavigate} />}
       {parsed.kind === "mcp-index" && <McpIndexPage onNavigate={handleNavigate} />}

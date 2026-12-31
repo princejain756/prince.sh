@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { AuthorCard } from "../components/AuthorCard";
 import { SOLUTIONS_DATA, type SolutionSpec } from "../data/seoPages";
 import { SITE_META } from "../data/siteData";
 
@@ -175,6 +176,8 @@ export function SolutionsPage({ slug, onNavigate }: SolutionsPageProps) {
               ))}
             </div>
           </section>
+
+          <AuthorCard onNavigate={onNavigate} />
         </article>
       </main>
     );

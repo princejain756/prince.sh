@@ -71,17 +71,34 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               >
                 <span>Evidence Registry</span>
               </a>
+              <a
+                href="/photos"
+                onClick={(e) => go(e, "/photos")}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-surface px-5 py-2 text-[14px] font-medium text-ink transition-colors duration-150 hover:border-control hover:bg-subtle"
+              >
+                <span>Official photos &amp; press kit</span>
+              </a>
             </div>
           </div>
-          <div className="lg:col-span-4">
+          <figure className="lg:col-span-4">
             <img
-              src="/media/prince-portrait.webp"
-              alt="Prince Jain, Full-Stack and AI Systems Engineer in Bengaluru"
+              src="/media/prince-jain-full-stack-ai-engineer-bengaluru.webp"
+              alt="Prince Jain, Full-Stack and AI Systems Engineer at Adelev8 in Bengaluru, India"
               width={480}
               height={480}
               className="aspect-square w-full max-w-[320px] rounded-2xl border border-line bg-media object-cover object-top"
             />
-          </div>
+            <figcaption className="mt-2 max-w-[320px] text-[12.5px] text-faint">
+              Official portrait ·{" "}
+              <a
+                href="/photos"
+                onClick={(e) => go(e, "/photos")}
+                className="underline decoration-line underline-offset-4 hover:text-ink"
+              >
+                Download press kit
+              </a>
+            </figcaption>
+          </figure>
         </header>
 
         <section aria-labelledby="highlights-heading">

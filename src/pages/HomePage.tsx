@@ -200,18 +200,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           {/* Executive Studio Portrait Bento Panel */}
-          <div className="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface lg:col-span-4">
+          <figure className="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface lg:col-span-4">
             <div className="relative aspect-[5/4] w-full overflow-hidden bg-media sm:aspect-square lg:aspect-auto lg:h-full lg:min-h-[380px]">
               <img
-                src="/media/prince-portrait.webp"
-                alt="Prince Jain studio headshot in charcoal blazer"
+                src="/media/prince-jain-full-stack-ai-engineer-bengaluru.webp"
+                alt="Prince Jain, Full-Stack and AI Systems Engineer at Adelev8 in Bengaluru, India"
                 width={1000}
                 height={1000}
                 loading="eager"
                 decoding="sync"
                 className="h-full w-full object-cover object-[50%_15%] lg:object-top"
               />
-              <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-black/75 px-3.5 py-2.5 text-white backdrop-blur-md">
+              <figcaption className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-black/75 px-3.5 py-2.5 text-white backdrop-blur-md">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-300">
                   <span>VERIFIED SHIPPED WORK</span>
                   <span>{PORTFOLIO_METRICS.metricsUpdatedDate}</span>
@@ -219,9 +219,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <p className="numeral mt-1 text-[13px] font-medium text-white">
                   {PORTFOLIO_METRICS.mergedPrs} Merged PRs · {PORTFOLIO_METRICS.npmPackagesCount} npm CLIs · {PORTFOLIO_METRICS.appStorePublicCount} App Store Apps
                 </p>
-              </div>
+              </figcaption>
             </div>
-          </div>
+          </figure>
         </div>
 
         {/* Hero Row 2: 3-Column Live Proof Strip */}

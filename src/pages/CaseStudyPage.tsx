@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, FileText } from "lucide-react";
+import { AuthorCard } from "../components/AuthorCard";
 import { ALL_VERIFIED_PRS, NPM_PACKAGES, PORTFOLIO_METRICS, SITE_META, VIDEO_DEMOS } from "../data/siteData";
 import { BrandMark } from "../components/BrandMark";
 import { VenueEvidenceSwitcher } from "../components/VenueEvidenceSwitcher";
@@ -493,6 +494,8 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
           )}
         </div>
       </nav>
+
+      <AuthorCard onNavigate={onNavigate} />
     </main>
   );
 }

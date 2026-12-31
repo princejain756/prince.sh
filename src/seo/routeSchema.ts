@@ -5,6 +5,8 @@ import {
   ENTITY_IDENTITY,
   EVIDENCE_ROWS,
   HOME_FAQS,
+  OFFICIAL_PHOTOS,
+  PHOTOS_PAGE_DATA,
   SOLUTIONS_DATA,
   type FaqEntry,
 } from "../data/seoPages";
@@ -100,9 +102,9 @@ export function resolveRouteMeta(pathname: string): RouteMeta {
   const clean = normalizePathname(pathname);
 
   if (clean === "/") {
-    const title = "Prince Jain | Full-Stack Engineer, Web & AI Systems";
+    const title = "Prince Jain | Websites, Mobile Apps, Marketing & AI Systems";
     const description =
-      "Prince Jain (princejain756, princejainai, princej.sh): Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru. Website & D2C development, Google/Meta Ads & SEO/GEO, venue ticketing POS, ERPNext, Kafka pipelines, and 50 merged OSS PRs.";
+      "Prince Jain (princejain756, princejainai, princej.sh): Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru. Websites, D2C e-commerce, iOS/Android apps, Google/Meta Ads, SEO/GEO, venue POS, ERPNext, and 51 merged OSS PRs.";
     const url = fullUrlFor("/");
     return {
       route: "/",
@@ -133,6 +135,23 @@ export function resolveRouteMeta(pathname: string): RouteMeta {
       ogUrl: url,
       twitterTitle: ABOUT_PAGE_DATA.seoTitle,
       twitterDescription: ABOUT_PAGE_DATA.description,
+    };
+  }
+
+  if (clean === "/photos") {
+    const url = fullUrlFor("/photos");
+    return {
+      route: "/photos",
+      title: PHOTOS_PAGE_DATA.seoTitle,
+      description: PHOTOS_PAGE_DATA.description,
+      robots: DEFAULT_ROBOTS,
+      canonical: url,
+      ogTitle: PHOTOS_PAGE_DATA.seoTitle,
+      ogDescription: PHOTOS_PAGE_DATA.description,
+      ogType: "profile",
+      ogUrl: url,
+      twitterTitle: PHOTOS_PAGE_DATA.seoTitle,
+      twitterDescription: PHOTOS_PAGE_DATA.description,
     };
   }
 
@@ -213,8 +232,8 @@ export function resolveRouteMeta(pathname: string): RouteMeta {
   }
 
   if (clean === "/solutions") {
-    const title = "Web, Marketing & AI Systems Solutions | Prince Jain";
-    const description = `${SOLUTIONS_DATA.length} scoped services by Prince Jain: full-stack website & D2C development, Google/Meta Ads & SEO/GEO, MCP audits, self-hosted AI gateways, venue QR turnstile POS, ERPNext v16, Kafka telemetry, and RAG copilots.`;
+    const title = "Websites, Mobile Apps, Marketing & AI Solutions | Prince Jain";
+    const description = `${SOLUTIONS_DATA.length} scoped services by Prince Jain: full-stack website & D2C development, iOS/Android mobile apps, Google/Meta Ads & SEO/GEO, brand creative, full-service retainers, MCP audits, AI gateways, venue POS, ERPNext v16, and Kafka telemetry.`;
     const url = fullUrlFor("/solutions");
     return {
       route: "/solutions",
@@ -347,6 +366,33 @@ function buildWebSiteNode(): JsonLdNode {
   };
 }
 
+function buildPortraitImageNode(): JsonLdNode {
+  return {
+    "@type": "ImageObject",
+    "@id": `${BASE_URL}/#portrait`,
+    url: ENTITY_IDENTITY.portraitUrl,
+    contentUrl: ENTITY_IDENTITY.portraitJpgUrl,
+    width: 1000,
+    height: 1000,
+    encodingFormat: "image/jpeg",
+    name: "Prince Jain - Full-Stack and AI Systems Engineer in Bengaluru",
+    caption:
+      "Official studio headshot of Prince Jain, Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru, India.",
+    creditText: "Prince Jain",
+    copyrightNotice: "Copyright 2026 Prince Jain",
+    creator: { "@id": `${BASE_URL}/#person` },
+    acquireLicensePage: `${BASE_URL}/photos`,
+    representativeOfPage: true,
+  };
+}
+
+function buildSpeakableSpec(): JsonLdNode {
+  return {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", "h2", "main p"],
+  };
+}
+
 function buildPersonNode(): JsonLdNode {
   return {
     "@type": "Person",
@@ -365,7 +411,7 @@ function buildPersonNode(): JsonLdNode {
       name: ENTITY_IDENTITY.alumniOf,
     },
     description: ENTITY_IDENTITY.canonicalBio,
-    image: ENTITY_IDENTITY.portraitUrl,
+    image: { "@id": `${BASE_URL}/#portrait` },
     email: `mailto:${ENTITY_IDENTITY.email}`,
     telephone: ENTITY_IDENTITY.phone.replace(/\s+/g, ""),
     knowsLanguage: ENTITY_IDENTITY.knowsLanguage,
@@ -468,7 +514,7 @@ function buildFaqNode(routeUrl: string, faqs: FaqEntry[]): JsonLdNode {
 
 export function buildRouteGraph(pathname: string): RouteGraphDocument {
   const clean = normalizePathname(pathname);
-  const baseNodes: JsonLdNode[] = [buildWebSiteNode(), buildPersonNode()];
+  const baseNodes: JsonLdNode[] = [buildWebSiteNode(), buildPortraitImageNode(), buildPersonNode()];
   const fullUrl = fullUrlFor(clean);
 
   if (clean === "/") {
@@ -484,6 +530,8 @@ export function buildRouteGraph(pathname: string): RouteGraphDocument {
           description: resolveRouteMeta("/").description,
           isPartOf: { "@id": `${BASE_URL}/#website` },
           mainEntity: { "@id": `${BASE_URL}/#person` },
+          primaryImageOfPage: { "@id": `${BASE_URL}/#portrait` },
+          speakable: buildSpeakableSpec(),
           inLanguage: "en",
         },
         buildProfessionalServiceNode(),
@@ -505,6 +553,8 @@ export function buildRouteGraph(pathname: string): RouteGraphDocument {
           description: ABOUT_PAGE_DATA.description,
           isPartOf: { "@id": `${BASE_URL}/#website` },
           mainEntity: { "@id": `${BASE_URL}/#person` },
+          primaryImageOfPage: { "@id": `${BASE_URL}/#portrait` },
+          speakable: buildSpeakableSpec(),
           inLanguage: "en",
         },
         buildBreadcrumbNode(fullUrl, [
@@ -512,6 +562,55 @@ export function buildRouteGraph(pathname: string): RouteGraphDocument {
           { name: "About Prince Jain", item: fullUrl },
         ]),
         buildFaqNode(fullUrl, ABOUT_PAGE_DATA.faqs),
+      ],
+    };
+  }
+
+  if (clean === "/photos") {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        ...baseNodes,
+        {
+          "@type": "ProfilePage",
+          "@id": `${fullUrl}#webpage`,
+          url: fullUrl,
+          name: PHOTOS_PAGE_DATA.seoTitle,
+          description: PHOTOS_PAGE_DATA.description,
+          isPartOf: { "@id": `${BASE_URL}/#website` },
+          mainEntity: { "@id": `${BASE_URL}/#person` },
+          primaryImageOfPage: { "@id": `${BASE_URL}/#portrait` },
+          speakable: buildSpeakableSpec(),
+          inLanguage: "en",
+        },
+        {
+          "@type": "ImageGallery",
+          "@id": `${fullUrl}#gallery`,
+          name: "Official Photos & Press Clippings for Prince Jain",
+          url: fullUrl,
+          about: { "@id": `${BASE_URL}/#person` },
+          associatedMedia: OFFICIAL_PHOTOS.map((photo) => ({
+            "@type": "ImageObject",
+            "@id": `${fullUrl}#photo-${photo.id}`,
+            url: photo.webpUrl,
+            contentUrl: photo.jpgUrl,
+            width: photo.width,
+            height: photo.height,
+            encodingFormat: "image/jpeg",
+            name: photo.title,
+            caption: photo.caption,
+            creditText: photo.credit,
+            copyrightNotice: "Copyright 2026 Prince Jain",
+            creator: { "@id": `${BASE_URL}/#person` },
+            acquireLicensePage: fullUrl,
+          })),
+        },
+        buildBreadcrumbNode(fullUrl, [
+          { name: "Home", item: `${BASE_URL}/` },
+          { name: "About Prince Jain", item: `${BASE_URL}/about` },
+          { name: "Official Photos & Press Kit", item: fullUrl },
+        ]),
+        buildFaqNode(fullUrl, PHOTOS_PAGE_DATA.faqs),
       ],
     };
   }
@@ -564,6 +663,7 @@ export function buildRouteGraph(pathname: string): RouteGraphDocument {
           description: CONTACT_PAGE_DATA.description,
           isPartOf: { "@id": `${BASE_URL}/#website` },
           mainEntity: { "@id": `${BASE_URL}/#person` },
+          speakable: buildSpeakableSpec(),
           inLanguage: "en",
         },
         buildProfessionalServiceNode(),
@@ -693,6 +793,7 @@ export function buildRouteGraph(pathname: string): RouteGraphDocument {
               name: sol.title,
             })),
           },
+          speakable: buildSpeakableSpec(),
           inLanguage: "en",
         },
         buildProfessionalServiceNode(),
@@ -710,6 +811,17 @@ export function buildRouteGraph(pathname: string): RouteGraphDocument {
     if (sol) {
       const nodes: JsonLdNode[] = [
         ...baseNodes,
+        {
+          "@type": "WebPage",
+          "@id": `${fullUrl}#webpage`,
+          url: fullUrl,
+          name: sol.seoTitle,
+          description: sol.description,
+          isPartOf: { "@id": `${BASE_URL}/#website` },
+          mainEntity: { "@id": `${fullUrl}#service` },
+          speakable: buildSpeakableSpec(),
+          inLanguage: "en",
+        },
         {
           "@type": "Service",
           "@id": `${fullUrl}#service`,

@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Clock, Globe, Mail, MessageSquare, Phone } from "lucide-react";
 import { BrandMark } from "../components/BrandMark";
 import { InquiryBuilder } from "../components/InquiryBuilder";
-import { CONTACT_PAGE_DATA, ENTITY_IDENTITY } from "../data/seoPages";
+import { CONTACT_PAGE_DATA, ENTITY_IDENTITY, SOLUTIONS_DATA } from "../data/seoPages";
 import { SITE_META } from "../data/siteData";
 
 interface ContactPageProps {
@@ -140,8 +140,8 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             className="flex items-center justify-between rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-control hover:bg-subtle"
           >
             <div>
-              <p className="text-[15px] font-semibold text-ink">Browse all 10 service scopes</p>
-              <p className="text-[13px] text-muted">Websites, marketing/SEO, MCP, AI gateways &amp; ERP</p>
+              <p className="text-[15px] font-semibold text-ink">Browse all {SOLUTIONS_DATA.length} service scopes</p>
+              <p className="text-[13px] text-muted">Websites, mobile apps, marketing/SEO, creative, AI &amp; ERP</p>
             </div>
             <ArrowRight className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
           </a>

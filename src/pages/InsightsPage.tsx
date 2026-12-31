@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { AuthorCard } from "../components/AuthorCard";
 import { INSIGHTS_LIST, type InsightArticleRecord } from "../data/insightsIndex.generated";
 
 interface InsightsPageProps {
@@ -251,6 +252,8 @@ export function InsightsPage({ slug, onNavigate }: InsightsPageProps) {
               ))}
             </ul>
           </section>
+
+          <AuthorCard onNavigate={onNavigate} />
         </article>
       </main>
     );

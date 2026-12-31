@@ -38,8 +38,11 @@ if (allPillars || urls.length === 0) {
   const pillarRoutes = [
     `${BASE_URL}/`,
     `${BASE_URL}/about`,
+    `${BASE_URL}/photos`,
     `${BASE_URL}/evidence`,
     `${BASE_URL}/contact`,
+    `${BASE_URL}/mcp-index`,
+    `${BASE_URL}/diagnostic`,
     `${BASE_URL}/solutions`,
     `${BASE_URL}/insights`,
     `${BASE_URL}/work/venue-os`,
@@ -55,6 +58,9 @@ if (allPillars || urls.length === 0) {
     `${BASE_URL}/solutions/fractional-ai-systems-engineer`,
     `${BASE_URL}/solutions/website-and-ecommerce-development`,
     `${BASE_URL}/solutions/growth-marketing-seo-geo`,
+    `${BASE_URL}/solutions/mobile-app-development`,
+    `${BASE_URL}/solutions/brand-creative-social-growth`,
+    `${BASE_URL}/solutions/full-service-web-app-marketing`,
   ];
   const insightsDir = path.join(process.cwd(), "content/insights");
   if (fs.existsSync(insightsDir)) {

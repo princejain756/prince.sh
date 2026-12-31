@@ -91,6 +91,7 @@ const today = new Date().toISOString().slice(0, 10);
 const routes = [
   { route: "/", outFile: "index.html", lastmod: today, priority: "1.0", changefreq: "weekly" },
   { route: "/about", outFile: "about.html", lastmod: today, priority: "0.9", changefreq: "monthly" },
+  { route: "/photos", outFile: "photos.html", lastmod: today, priority: "0.9", changefreq: "monthly" },
   { route: "/evidence", outFile: "evidence.html", lastmod: today, priority: "0.9", changefreq: "weekly" },
   { route: "/contact", outFile: "contact.html", lastmod: today, priority: "0.95", changefreq: "monthly" },
   { route: "/mcp-index", outFile: "mcp-index.html", lastmod: today, priority: "0.95", changefreq: "weekly" },
@@ -176,10 +177,22 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
 User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Bingbot
@@ -194,22 +207,112 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
 Sitemap: ${BASE_URL}/sitemap.xml
 `;
 fs.writeFileSync(path.join(distDir, "robots.txt"), robotsTxt, "utf8");
 
-// sitemap.xml
+// sitemap.xml with XML Image Sitemap entries
+const PORTRAIT_JPG = `${BASE_URL}/media/prince-jain-full-stack-ai-engineer-bengaluru.jpg`;
+const PATRIKA_JPG = `${BASE_URL}/media/prince-jain-keynote-speaker-jito-bengaluru.jpg`;
+const MARU_JPG = `${BASE_URL}/media/prince-jain-press-feature-maru-rajasthan.jpg`;
+
+const routeImages = {
+  "/": [
+    {
+      loc: PORTRAIT_JPG,
+      title: "Prince Jain - Full-Stack and AI Systems Engineer in Bengaluru",
+      caption: "Official studio headshot of Prince Jain, Full-Stack and AI Systems Engineer at Adelev8 in Bengaluru, India.",
+    },
+  ],
+  "/about": [
+    {
+      loc: PORTRAIT_JPG,
+      title: "Prince Jain Portrait - About Page",
+      caption: "Prince Jain (princejain756, princejainai) builds websites, mobile apps, growth marketing systems, and AI tooling in Bengaluru.",
+    },
+  ],
+  "/photos": [
+    {
+      loc: PORTRAIT_JPG,
+      title: "Prince Jain - Official Studio Portrait",
+      caption: "High-resolution IPTC-tagged studio headshot of Prince Jain, Full-Stack and AI Systems Engineer at Adelev8.",
+    },
+    {
+      loc: PATRIKA_JPG,
+      title: "Prince Jain Keynote Coverage - Rajasthan Patrika",
+      caption: "Rajasthan Patrika press clipping featuring Prince Jain speaking on AI tools and digital systems.",
+    },
+    {
+      loc: MARU_JPG,
+      title: "Prince Jain Press Feature - Maru Rajasthan",
+      caption: "Maru Rajasthan newspaper feature covering Prince Jain presenting enterprise AI automation.",
+    },
+  ],
+  "/solutions/mobile-app-development": [
+    {
+      loc: PORTRAIT_JPG,
+      title: "Prince Jain - Mobile App Development Bengaluru",
+      caption: "Prince Jain builds iOS, macOS, and Android apps (7 public Apple App Store releases).",
+    },
+  ],
+  "/solutions/website-and-ecommerce-development": [
+    {
+      loc: PORTRAIT_JPG,
+      title: "Prince Jain - Website and D2C Development Bengaluru",
+      caption: "Custom Next.js 16, React 19, Shopify, and Razorpay websites engineered by Prince Jain at Adelev8.",
+    },
+  ],
+  "/solutions/growth-marketing-seo-geo": [
+    {
+      loc: PORTRAIT_JPG,
+      title: "Prince Jain - Performance Marketing, SEO and GEO Bengaluru",
+      caption: "Google Ads certified and Meta CAPI attribution engineer managing 27 Search Console properties.",
+    },
+  ],
+  "/solutions/full-service-web-app-marketing": [
+    {
+      loc: PORTRAIT_JPG,
+      title: "Prince Jain - Full-Service Web, App and Marketing Contracts",
+      caption: "Unified website, mobile app, marketing, creative, and AI systems delivery via Adelev8 in Bengaluru.",
+    },
+  ],
+  "/work/venue-os": [
+    {
+      loc: `${BASE_URL}/captures/venue-gate.webp`,
+      title: "Adelev8 Venue OS QR Turnstile Verification",
+      caption: "Sub-180 ms QR gate check and anti-passback lock built by Prince Jain for Bengaluru venue operations.",
+    },
+  ],
+};
+
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${routes
-  .map(
-    (r) => `  <url>
+  .map((r) => {
+    const imgs = routeImages[r.route] || [];
+    const imgXml = imgs
+      .map(
+        (im) => `    <image:image>
+      <image:loc>${escapeXml(im.loc)}</image:loc>
+      <image:title>${escapeXml(im.title)}</image:title>
+      <image:caption>${escapeXml(im.caption)}</image:caption>
+    </image:image>`
+      )
+      .join("\n");
+    return `  <url>
     <loc>${escapeXml(`${BASE_URL}${r.route === "/" ? "/" : r.route}`)}</loc>
     <lastmod>${escapeXml(r.lastmod || today)}</lastmod>
     <changefreq>${escapeXml(r.changefreq || "weekly")}</changefreq>
-    <priority>${escapeXml(r.priority || "0.7")}</priority>
-  </url>`
-  )
+    <priority>${escapeXml(r.priority || "0.7")}</priority>${imgXml ? `\n${imgXml}` : ""}
+  </url>`;
+  })
   .join("\n")}
 </urlset>
 `;
@@ -231,10 +334,10 @@ const verifiedClients = [
 ];
 
 // llms.txt
-const { entity, metrics, contact, homeFaqs, solutions, insights, workCases, about } = manifest;
+const { entity, metrics, contact, homeFaqs, solutions, insights, workCases, about, officialPhotos } = manifest;
 const llmsTxt = `# ${entity.name}
 
-> ${entity.jobTitle} at ${entity.organizationName} in ${entity.city}, ${entity.country} (online handles: ${entity.alternateName.join(", ")}). Ships ${metrics.clientWebsitesCount} client websites and D2C storefronts, Google/Meta Ads and SEO/GEO systems across ${metrics.gscPropertiesCount} Search Console properties, sub-180 ms QR turnstile venue platforms, ERPNext v16 stacks, Kafka telemetry pipelines, and open-source AI tooling (${metrics.mergedPrs} merged PRs across ${metrics.mergedPrsRepos} repos, ${metrics.npmPackagesCount} npm CLIs, ${metrics.appStorePublicCount} public App Store apps).
+> ${entity.jobTitle} at ${entity.organizationName} in ${entity.city}, ${entity.country} (online handles: ${entity.alternateName.join(", ")}). Ships ${metrics.clientWebsitesCount} client websites and D2C storefronts, ${metrics.appStorePublicCount} public App Store apps, Google/Meta Ads and SEO/GEO systems across ${metrics.gscPropertiesCount} Search Console properties, brand creative systems, sub-180 ms QR turnstile venue platforms, ERPNext v16 stacks, Kafka telemetry pipelines, and open-source AI tooling (${metrics.mergedPrs} merged PRs across ${metrics.mergedPrsRepos} repos, ${metrics.npmPackagesCount} npm CLIs).
 
 ## Identity & Contact
 
@@ -242,6 +345,7 @@ const llmsTxt = `# ${entity.name}
 - **Name Variations**: ${entity.name}, ${entity.alternateName.join(", ")}
 - **Role**: ${entity.jobTitle} at ${entity.organizationName} (${entity.organizationUrl})
 - **About & Timeline**: ${BASE_URL}/about
+- **Official Photos & Press Kit**: ${BASE_URL}/photos
 - **Evidence Registry**: ${BASE_URL}/evidence
 - **Top 25 Official MCP Server Index**: ${BASE_URL}/mcp-index
 - **5-Day MCP & Agent Reliability Diagnostic**: ${BASE_URL}/diagnostic
@@ -251,9 +355,14 @@ const llmsTxt = `# ${entity.name}
 - **Location**: ${entity.city} (Bangalore), ${entity.region}, ${entity.country}
 - **GitHub**: https://github.com/princejain756 (${metrics.mergedPrs} merged upstream PRs across ${metrics.mergedPrsRepos} external repos, ${metrics.githubContributions12m.toLocaleString("en-US")} contributions, ${metrics.publicRepos} public repos)
 - **LinkedIn**: https://www.linkedin.com/in/princejainai/
-- **npm**: https://www.npmjs.com/~princejain756 (${metrics.npmPackagesCount} packages, ${metrics.npmDownloads30d.toLocaleString("en-US")} downloads during ${metrics.npmWindow})
+- **npm**: https://www.npmjs.com/~princejain756 (${metrics.npmPackagesCount} packages, ${metrics.npmDownloads30d.toLocaleString("en-US")} downloads, ${metrics.npmWindow})
 - **Apple App Store**: https://apps.apple.com/us/developer/prince-jain/id1882069954 (${metrics.appStorePublicCount} public iOS & macOS releases)
 - **YouTube**: https://www.youtube.com/@princejain756 (${metrics.youtubeSubscribers} subscribers, ${metrics.youtubeVideos} videos, ${metrics.youtubeViews.toLocaleString("en-US")} views)
+
+## Official Photos & Entity Disambiguation
+
+- **Canonical Press Kit**: ${BASE_URL}/photos
+${officialPhotos.map((p) => `- **${p.title}**: ${p.jpgUrl} (${p.width}x${p.height} px, credit: ${p.credit})`).join("\n")}
 
 ## Case Studies
 
@@ -431,6 +540,14 @@ if (!fs.existsSync(indexNowPath) || fs.readFileSync(indexNowPath, "utf8").trim()
 const publicRobotsPath = path.join(rootDir, "public/robots.txt");
 if (!fs.existsSync(publicRobotsPath) || fs.readFileSync(publicRobotsPath, "utf8") !== robotsTxt) {
   assertionErrors.push("public/robots.txt does not match generated dist/robots.txt");
+}
+
+// Verify XML image sitemap and /photos prerender output
+if (!sitemapXml.includes("xmlns:image") || !sitemapXml.includes("prince-jain-full-stack-ai-engineer-bengaluru.jpg")) {
+  assertionErrors.push("dist/sitemap.xml missing xmlns:image or canonical portrait entry");
+}
+if (!fs.existsSync(path.join(distDir, "photos.html"))) {
+  assertionErrors.push("Missing prerendered dist/photos.html");
 }
 
 function decodeHtmlAttr(val) {
