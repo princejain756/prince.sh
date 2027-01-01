@@ -88,6 +88,13 @@ export const ENTITY_IDENTITY = {
         "https://learn.microsoft.com/en-us/users/princejain-8945/credentials/applied-skill/develop-an-agent-with-integrated-tools",
     },
     {
+      name: "Shaping Safe and Aligned AI",
+      issuer: "Mercor",
+      code: "MRC-2027-RUN486BH",
+      date: "2027-01-01",
+      verifyUrl: "https://work.mercor.com/learn/verify/MRC-2027-RUN486BH",
+    },
+    {
       name: "Building Better AI with Human Expertise",
       issuer: "Mercor",
       code: "MRC-2026-CYKLUD7L",
@@ -178,6 +185,7 @@ export const ENTITY_IDENTITY = {
     "https://www.agensi.io/creators/prince-jain",
     "https://www.upwork.com/freelancers/~017dfa63d58447d397",
     "https://apps.apple.com/us/developer/prince-jain/id1882069954",
+    "https://work.mercor.com/learn/verify/MRC-2027-RUN486BH",
     "https://work.mercor.com/learn/verify/MRC-2026-CYKLUD7L",
     "https://work.mercor.com/learn/verify/MRC-2026-NPWMX9P2",
     "https://work.mercor.com/learn/verify/MRC-2026-ALGTGRXR",

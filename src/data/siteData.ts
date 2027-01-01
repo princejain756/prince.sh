@@ -580,6 +580,16 @@ export const CREDENTIALS_LIST: CredentialItem[] = [
     verifyLabel: "Verify on Microsoft Learn",
   },
   {
+    id: "mercor-safe-aligned-ai",
+    brandId: "mercor",
+    name: "Shaping Safe and Aligned AI",
+    issuer: "Mercor",
+    date: "Jan 1, 2027",
+    code: "MRC-2027-RUN486BH",
+    verifyUrl: "https://work.mercor.com/learn/verify/MRC-2027-RUN486BH",
+    verifyLabel: "Verify on Mercor",
+  },
+  {
     id: "mercor-human-expertise",
     brandId: "mercor",
     name: "Building Better AI with Human Expertise",
