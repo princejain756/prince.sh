@@ -665,6 +665,19 @@ export const CREDENTIALS_LIST: CredentialItem[] = [
     verifyLabel: "Verify on Hugging Face",
   },
   {
+    id: "huggingface-mcp-unit1",
+    brandId: "huggingface",
+    name: "The MCP Course, Unit 1: Fundamentals of MCP",
+    issuer: "Hugging Face",
+    date: "Jan 1, 2027",
+    code: "ID princejain756 · Quiz 100%",
+    image: "/certs/huggingface-mcp-unit1.webp",
+    thumb: "/certs/thumbs/huggingface-mcp-unit1.webp",
+    verifyUrl:
+      "https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/princejain756/2027-01-01.png",
+    verifyLabel: "Verify on Hugging Face",
+  },
+  {
     id: "harvard-cs50-ai",
     brandId: "harvard-cs50",
     name: "CS50's Introduction to Artificial Intelligence with Python (CS50AI)",

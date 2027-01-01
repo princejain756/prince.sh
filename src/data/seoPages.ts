@@ -138,6 +138,14 @@ export const ENTITY_IDENTITY = {
         "https://huggingface.co/datasets/agents-course/final-certificates/resolve/main/certificates/princejain756/2026-12-22.png",
     },
     {
+      name: "The MCP Course, Unit 1: Fundamentals of MCP",
+      issuer: "Hugging Face",
+      code: "princejain756 (2027-01-01)",
+      date: "2027-01-01",
+      verifyUrl:
+        "https://huggingface.co/datasets/mcp-course/certificates/resolve/main/certificates/princejain756/2027-01-01.png",
+    },
+    {
       name: "CS50's Introduction to Artificial Intelligence with Python (CS50AI)",
       issuer: "HarvardX / CS50",
       code: "a8a6fc3a-f961-485a-a948-468fcc3e1d55",
