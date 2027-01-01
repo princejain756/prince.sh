@@ -554,6 +554,32 @@ export const PRESS_FEATURES: PressItem[] = [
 
 export const CREDENTIALS_LIST: CredentialItem[] = [
   {
+    id: "microsoft-applied-skills-postgresql-ai",
+    brandId: "microsoft",
+    name: "Microsoft Applied Skills: Build AI-powered solutions by using Microsoft Azure Database for PostgreSQL",
+    issuer: "Microsoft",
+    date: "Jan 1, 2027",
+    code: "ID 923BB3A9341C4C01 · Lab 100%",
+    image: "/certs/microsoft-applied-skills-postgresql-ai.webp",
+    thumb: "/certs/thumbs/microsoft-applied-skills-postgresql-ai.webp",
+    verifyUrl:
+      "https://learn.microsoft.com/en-us/users/princejain-8945/credentials/applied-skill/build-ai-powered-solutions-by-using-microsoft-azure-database-for-postgresql",
+    verifyLabel: "Verify on Microsoft Learn",
+  },
+  {
+    id: "microsoft-applied-skills-agent-tools",
+    brandId: "microsoft",
+    name: "Microsoft Applied Skills: Develop an agent with integrated tools",
+    issuer: "Microsoft",
+    date: "Jan 1, 2027",
+    code: "ID 89AF17BE0145F162 · Lab 81%",
+    image: "/certs/microsoft-applied-skills-agent-integrated-tools.webp",
+    thumb: "/certs/thumbs/microsoft-applied-skills-agent-integrated-tools.webp",
+    verifyUrl:
+      "https://learn.microsoft.com/en-us/users/princejain-8945/credentials/applied-skill/develop-an-agent-with-integrated-tools",
+    verifyLabel: "Verify on Microsoft Learn",
+  },
+  {
     id: "mercor-human-expertise",
     brandId: "mercor",
     name: "Building Better AI with Human Expertise",

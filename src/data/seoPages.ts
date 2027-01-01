@@ -72,6 +72,22 @@ export const ENTITY_IDENTITY = {
     "Prince Jain (also known online as princejain756, princejainai, and princej.sh) is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru, India. His production work spans 20+ client websites and D2C e-commerce storefronts, 7 public Apple App Store apps, Google Ads and Meta CAPI performance marketing (10.08x-10.97x Purchase ROAS) across a 27-property Google Search Console portfolio, commercial creative direction, Adelev8 Venue OS (sub-180 ms QR turnstiles, touch kiosks, and POS), Dwar for Bangalore Palace, four ERPNext and Frappe deployments, real-time Kafka telemetry at REACHLINE, self-hosted 17-provider AI gateway infrastructure, 51 merged upstream open-source pull requests across 24 external repos, and 26 published npm developer CLIs.",
   credentials: [
     {
+      name: "Microsoft Applied Skills: Build AI-powered solutions by using Microsoft Azure Database for PostgreSQL",
+      issuer: "Microsoft",
+      code: "923BB3A9341C4C01",
+      date: "2027-01-01",
+      verifyUrl:
+        "https://learn.microsoft.com/en-us/users/princejain-8945/credentials/applied-skill/build-ai-powered-solutions-by-using-microsoft-azure-database-for-postgresql",
+    },
+    {
+      name: "Microsoft Applied Skills: Develop an agent with integrated tools",
+      issuer: "Microsoft",
+      code: "89AF17BE0145F162",
+      date: "2027-01-01",
+      verifyUrl:
+        "https://learn.microsoft.com/en-us/users/princejain-8945/credentials/applied-skill/develop-an-agent-with-integrated-tools",
+    },
+    {
       name: "Building Better AI with Human Expertise",
       issuer: "Mercor",
       code: "MRC-2026-CYKLUD7L",

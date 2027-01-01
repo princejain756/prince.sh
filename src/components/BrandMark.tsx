@@ -92,7 +92,8 @@ export type BrandId =
   | "google"
   | "googleads"
   | "googleanalytics"
-  | "huggingface";
+  | "huggingface"
+  | "microsoft";
 
 interface SimpleIconDef {
   title: string;
@@ -152,6 +153,7 @@ const RASTER_LOGOS: Partial<Record<BrandId, RasterLogoDef>> = {
   meghdoot: { src: "/clients/meghdoot.webp", alt: "Meghdoot Textiles", aspect: "wide", padded: false },
   mercor: { src: "/logos/mercor.webp", alt: "Mercor", aspect: "square", padded: false },
   micro1: { src: "/logos/micro1.webp", alt: "micro1", aspect: "square", padded: false },
+  microsoft: { src: "/logos/microsoft.webp", alt: "Microsoft", aspect: "square", padded: true },
   agensi: { src: "/logos/agensi.svg", alt: "Agensi", aspect: "square", padded: true },
   condense: { src: "/logos/condense.webp", alt: "Zeliot Condense", aspect: "square", padded: true },
   wipro: { src: "/logos/wipro.webp", alt: "Wipro", aspect: "square", padded: true },
