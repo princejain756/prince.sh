@@ -93,7 +93,8 @@ export type BrandId =
   | "googleads"
   | "googleanalytics"
   | "huggingface"
-  | "microsoft";
+  | "microsoft"
+  | "harvard-cs50";
 
 interface SimpleIconDef {
   title: string;
@@ -154,6 +155,7 @@ const RASTER_LOGOS: Partial<Record<BrandId, RasterLogoDef>> = {
   mercor: { src: "/logos/mercor.webp", alt: "Mercor", aspect: "square", padded: false },
   micro1: { src: "/logos/micro1.webp", alt: "micro1", aspect: "square", padded: false },
   microsoft: { src: "/logos/microsoft.webp", alt: "Microsoft", aspect: "square", padded: true },
+  "harvard-cs50": { src: "/logos/harvard-cs50.webp", alt: "HarvardX CS50", aspect: "square", padded: true },
   agensi: { src: "/logos/agensi.svg", alt: "Agensi", aspect: "square", padded: true },
   condense: { src: "/logos/condense.webp", alt: "Zeliot Condense", aspect: "square", padded: true },
   wipro: { src: "/logos/wipro.webp", alt: "Wipro", aspect: "square", padded: true },

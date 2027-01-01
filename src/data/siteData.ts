@@ -665,6 +665,18 @@ export const CREDENTIALS_LIST: CredentialItem[] = [
     verifyLabel: "Verify on Hugging Face",
   },
   {
+    id: "harvard-cs50-ai",
+    brandId: "harvard-cs50",
+    name: "CS50's Introduction to Artificial Intelligence with Python (CS50AI)",
+    issuer: "HarvardX / CS50",
+    date: "Jan 1, 2027",
+    code: "ID a8a6fc3a-f961-485a-a948-468fcc3e1d55 · 12/12 Projects",
+    image: "/certs/cs50-ai.webp",
+    thumb: "/certs/thumbs/cs50-ai.webp",
+    verifyUrl: "https://cs50.harvard.edu/certificates/a8a6fc3a-f961-485a-a948-468fcc3e1d55",
+    verifyLabel: "Verify on CS50",
+  },
+  {
     id: "micro1-ai-ops",
     brandId: "micro1",
     name: "AI & Technology Operations",

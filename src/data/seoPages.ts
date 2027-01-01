@@ -138,6 +138,13 @@ export const ENTITY_IDENTITY = {
         "https://huggingface.co/datasets/agents-course/final-certificates/resolve/main/certificates/princejain756/2026-12-22.png",
     },
     {
+      name: "CS50's Introduction to Artificial Intelligence with Python (CS50AI)",
+      issuer: "HarvardX / CS50",
+      code: "a8a6fc3a-f961-485a-a948-468fcc3e1d55",
+      date: "2027-01-01",
+      verifyUrl: "https://cs50.harvard.edu/certificates/a8a6fc3a-f961-485a-a948-468fcc3e1d55",
+    },
+    {
       name: "AI & Technology Operations",
       issuer: "micro1",
       code: "micro1 AI Interview",
@@ -172,6 +179,7 @@ export const ENTITY_IDENTITY = {
     "https://learn.microsoft.com/en-us/users/princejain-8945/credentials/applied-skill/build-ai-powered-solutions-by-using-microsoft-azure-database-for-postgresql",
     "https://learn.microsoft.com/en-us/users/princejain-8945/credentials/applied-skill/develop-an-agent-with-integrated-tools",
     "https://huggingface.co/princejain756",
+    "https://cs50.harvard.edu/certificates/a8a6fc3a-f961-485a-a948-468fcc3e1d55",
     "https://adelev8.com/",
     "https://princejain756.github.io",
     "https://w.prince.sh",
