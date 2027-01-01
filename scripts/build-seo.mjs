@@ -357,7 +357,7 @@ const llmsTxt = `# ${entity.name}
 - **LinkedIn**: https://www.linkedin.com/in/princejainai/
 - **npm**: https://www.npmjs.com/~princejain756 (${metrics.npmPackagesCount} packages, ${metrics.npmDownloads30d.toLocaleString("en-US")} downloads, ${metrics.npmWindow})
 - **Apple App Store**: https://apps.apple.com/us/developer/prince-jain/id1882069954 (${metrics.appStorePublicCount} public iOS & macOS releases)
-- **YouTube**: https://www.youtube.com/@princejain756 (${metrics.youtubeSubscribers} subscribers, ${metrics.youtubeVideos} videos, ${metrics.youtubeViews.toLocaleString("en-US")} views)
+- **YouTube**: https://www.youtube.com/@princejainai (${metrics.youtubeSubscribers} subscribers, ${metrics.youtubeVideos} videos, ${metrics.youtubeViews.toLocaleString("en-US")} views)
 
 ## Official Photos & Entity Disambiguation
 

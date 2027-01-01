@@ -249,7 +249,7 @@ export const SITE_META = {
   instagramPersonalUrl: "https://www.instagram.com/princej.sh/",
   instagramCredenceUrl: "https://www.instagram.com/credencewire/",
   xUrl: "https://x.com/princejainai",
-  youtubeUrl: "https://www.youtube.com/@princejain756",
+  youtubeUrl: "https://www.youtube.com/@princejainai",
   mediumUrl: "https://medium.com/@prince.sh",
   devtoUrl: "https://dev.to/princejain756",
   /** @deprecated Removed from public profile; kept as empty string until M2 removes card from CredentialsAndSocialSection */
@@ -809,9 +809,9 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     id: "youtube",
     brandId: "youtube",
     name: "YouTube",
-    handle: "@princejain756",
+    handle: "@princejainai",
     stat: `${PORTFOLIO_METRICS.youtubeSubscribers} subscribers · ${PORTFOLIO_METRICS.youtubeVideos} videos · ${PORTFOLIO_METRICS.youtubeViews.toLocaleString("en-US")} views`,
-    url: "https://www.youtube.com/@princejain756",
+    url: "https://www.youtube.com/@princejainai",
     category: "Social",
   },
   {
@@ -1216,7 +1216,7 @@ export const ADDITIONAL_EXPERIENCE: ExperienceItem[] = [
   },
   {
     role: "Technical Creator & Host",
-    organization: "YouTube (@princejain756)",
+    organization: "YouTube (@princejainai)",
     brandId: "youtube",
     period: "Mar 2026 to Present",
     summary:

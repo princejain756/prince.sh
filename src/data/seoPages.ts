@@ -157,7 +157,7 @@ export const ENTITY_IDENTITY = {
     "https://www.npmjs.com/~princejain756",
     "https://medium.com/@prince.sh",
     "https://dev.to/princejain756",
-    "https://www.youtube.com/@princejain756",
+    "https://www.youtube.com/@princejainai",
     "https://x.com/princejainai",
     "https://www.instagram.com/princej.sh/",
     "https://www.agensi.io/creators/prince-jain",
@@ -302,7 +302,7 @@ export const ABOUT_PAGE_DATA = {
     {
       period: "Mar 2026 to Present",
       role: "Technical Creator & Host",
-      org: "YouTube (@princejain756)",
+      org: "YouTube (@princejainai)",
       detail:
         "Produced 67 technical demos and systems breakdowns (1.2K subscribers, 9,074 views) covering AI agent reliability, QNX 8.0 safety controllers, Kafka telemetry, and ERP lock protection."
     }
@@ -311,7 +311,7 @@ export const ABOUT_PAGE_DATA = {
     {
       question: "Who is Prince Jain at prince.sh (princejain756 / princejainai / princej.sh)?",
       answer:
-        "Prince Jain (princejain756 on GitHub, npm, and YouTube, princejainai on LinkedIn and X, and princej.sh on Instagram) is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru (Bangalore), India, and B.Tech CS (AI) graduate of Jain (Deemed-to-be University) (2023). He builds client websites, mobile apps, growth marketing and SEO/GEO stacks, brand creative systems, venue ticketing platforms, ERPNext deployments, and open-source AI tooling."
+        "Prince Jain (princejain756 on GitHub and npm, princejainai on LinkedIn, X, and YouTube, and princej.sh on Instagram) is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru (Bangalore), India, and B.Tech CS (AI) graduate of Jain (Deemed-to-be University) (2023). He builds client websites, mobile apps, growth marketing and SEO/GEO stacks, brand creative systems, venue ticketing platforms, ERPNext deployments, and open-source AI tooling."
     },
     {
       question: "Does Prince Jain build websites, e-commerce platforms, and marketing/SEO systems for clients?",
@@ -1152,7 +1152,7 @@ export const HOME_FAQS: FaqEntry[] = [
   {
     question: "Who is Prince Jain (princejain756 / princejainai / princej.sh)?",
     answer:
-      "Prince Jain is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru (Bangalore), India. He is known online as princejain756 on GitHub, npm, and YouTube, princejainai on LinkedIn and X, and princej.sh on Instagram."
+      "Prince Jain is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru (Bangalore), India. He is known online as princejain756 on GitHub and npm, princejainai on LinkedIn, X, and YouTube, and princej.sh on Instagram."
   },
   {
     question: "Can I hire Prince Jain for website development, mobile apps, or e-commerce builds?",
@@ -1199,7 +1199,7 @@ export const PHOTOS_PAGE_DATA = {
   ],
   disambiguation: [
     { label: "Canonical Name", value: "Prince Jain" },
-    { label: "Verified Handles", value: "princejain756 (GitHub/npm/YouTube), princejainai (LinkedIn/X/Peerlist/Hashnode), princej.sh (Instagram)" },
+    { label: "Verified Handles", value: "princejain756 (GitHub/npm), princejainai (LinkedIn/X/YouTube/Peerlist/Hashnode), princej.sh (Instagram)" },
     { label: "Current Role", value: "Full-Stack & AI Systems Engineer" },
     { label: "Organization", value: "Adelev8 (https://adelev8.com/)" },
     { label: "Location", value: "Bengaluru (Bangalore), Karnataka, India" },
