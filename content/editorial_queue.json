@@ -643,7 +643,8 @@
         "client-websites-20-plus"
       ],
       "targetSolution": "/solutions/mobile-app-development",
-      "status": "planned"
+      "status": "published",
+      "publishedAt": "2027-01-01"
     },
     {
       "id": "T048",

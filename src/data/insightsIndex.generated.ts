@@ -40,6 +40,104 @@ export interface InsightArticleRecord {
 export const INSIGHTS_LIST: InsightArticleRecord[] = [
   {
     "schemaVersion": 1,
+    "slug": "native-swiftui-ios-app-store-shipping-checklist",
+    "title": "Native SwiftUI and App Store Shipping Checklist From Seven Public Releases",
+    "seoTitle": "SwiftUI & App Store Shipping Checklist | Prince Jain",
+    "description": "A native SwiftUI shipping checklist drawn from 7 public App Store releases: pre-submit audits, privacy manifests, build configs, and review failure modes.",
+    "primaryKeyword": "iOS app development agency Bengaluru SwiftUI checklist",
+    "pillar": "S11",
+    "targetSolution": "/solutions/mobile-app-development",
+    "targetWork": "/work/open-source",
+    "datePublished": "2027-01-01",
+    "dateModified": "2027-01-01",
+    "readingMinutes": 7,
+    "status": "published",
+    "tldr": "Seven public App Store releases under developer ID 1882069954 define a repeatable SwiftUI shipping checklist: verify CFBundleShortVersionString and CFBundleVersion against App Store Connect, confirm PrivacyInfo.xcprivacy covers required reason APIs, match entitlements to the provisioning profile, write concrete usage strings, then run a table-driven TestFlight pass before archiving.",
+    "table": {
+      "caption": "Seven public App Store releases under developer ID 1882069954 and the primary shipping check each one exercises",
+      "headers": [
+        "App",
+        "Shipped Version",
+        "Primary Shipping Check"
+      ],
+      "rows": [
+        [
+          "Saroj Jain: Indian Ethnic Wear",
+          "v2.0",
+          "Asset catalog weight and product copy accuracy"
+        ],
+        [
+          "File Converter: PDF Image Video",
+          "v1.1",
+          "Document types, share sheet behavior, file access entitlements"
+        ],
+        [
+          "FocusPing",
+          "v1.0",
+          "Local notification permission string and scheduling accuracy"
+        ],
+        [
+          "Zero-Power Player",
+          "v1.0",
+          "Audio session category and declared background audio mode"
+        ],
+        [
+          "Stress Ninja: Slice & Relax",
+          "v1.1",
+          "Gesture handling, haptics, and orientation lock"
+        ],
+        [
+          "DeSpot",
+          "v0.1.0",
+          "Marketing version and build number parity with App Store Connect"
+        ],
+        [
+          "BLANK Truth: Food & Nutrition",
+          "v1.0",
+          "Nutrition attribution, cite text, and non-medical disclaimer"
+        ]
+      ]
+    },
+    "bodyMarkdown": "Seven apps are listed under Apple developer ID 1882069954. Each began as an Xcode project with a SwiftUI app lifecycle and ended as a binary that had to clear App Store review. The set is small enough to reason about manually and broad enough to expose the same failures again and again: privacy manifest gaps, missing usage strings in Info.plist, asset catalog weight, and version strings that disagree between the archived binary and the App Store Connect record.\n\nWhat follows is the shipping checklist I run before every native SwiftUI submission, drawn from those seven public releases and from co-deployed storefront and portal work described on the [website and e-commerce solutions page](/solutions/website-and-ecommerce-development). It assumes an Apple silicon Mac, Xcode with command line tools installed, and an App Store Connect record already created for the bundle identifier.\n\n## The seven-release baseline\n\nThe public list under developer ID 1882069954 doubles as a regression set. Each app exercises a different part of the review surface:\n\n- Saroj Jain: Indian Ethnic Wear (v2.0): catalog browsing and checkout, where the risk sits in asset catalog weight and product copy.\n- File Converter: PDF Image Video (v1.1): document types, share sheet behavior, and file access entitlements.\n- FocusPing (v1.0): local notifications and timing accuracy across background transitions.\n- Zero-Power Player (v1.0): audio session categories, background audio mode, and battery questions from reviewers.\n- Stress Ninja: Slice & Relax (v1.1): gesture physics, haptics, and orientation lock discipline.\n- DeSpot (v0.1.0): a pre-1.0 release where the marketing version and build number are easiest to desynchronize.\n- BLANK Truth: Food & Nutrition (v1.0): nutrition attribution, cite text, and disclaimer copy.\n\nTreating these seven as a set of test cases means nothing new gets built without an analogous check.\n\n## Pre-submit checklist: run it in this order\n\nOrder matters. Version strings first, then archive, then payload inspection, then export, because each step consumes the artifact of the previous one.\n\n```bash\n# 1. Release build into a known derived data path\nxcodebuild -scheme AppName -configuration Release clean build \\\n  -derivedDataPath ./DerivedData \\\n  CODE_SIGN_STYLE=Automatic\n\n# 2. Read the version the binary actually carries\n/usr/libexec/PlistBuddy -c \"Print :CFBundleShortVersionString\" \\\n  ./DerivedData/Build/Products/Release-iphoneos/AppName.app/Info.plist\n/usr/libexec/PlistBuddy -c \"Print :CFBundleVersion\" \\\n  ./DerivedData/Build/Products/Release-iphoneos/AppName.app/Info.plist\n\n# 3. Confirm the privacy manifest is inside the payload\nfind ./DerivedData/Build/Products/Release-iphoneos/AppName.app \\\n  -name \"PrivacyInfo.xcprivacy\"\n\n# 4. Archive, then export and read the export log\nxcodebuild archive -scheme AppName \\\n  -archivePath ./build/AppName.xcarchive\nxcodebuild -exportArchive -archivePath ./build/AppName.xcarchive \\\n  -exportOptionsPlist ./ExportOptions.plist -exportPath ./build/export\n```\n\nThree checks run before that script: `CFBundleShortVersionString` in the project must match the version in App Store Connect exactly, the build number must exceed every previously uploaded build for that version, and the export options plist must select the correct distribution method. A mismatch here is caught at upload time, which is better than at review time, but it still wastes a processing cycle.\n\n## Privacy manifests and entitlements are the usual rejection trigger\n\nSince May 1, 2024, Apple requires a `PrivacyInfo.xcprivacy` manifest for apps that use required reason APIs, and the manifest must declare reason codes for each API category you touch. The categories that appear most in my own builds are file timestamp access, user defaults, disk space, and active keyboard counters. Each needs a declared code such as `C617.1`, `CA92.1`, or `1C8F.1`, and the declaration must be honest about what the code path does.\n\nEntitlements cause the second cluster of problems. The entitlements file checked into source has to match the provisioning profile for the distribution certificate. If you add push notifications or associated domains late, the profile needs regeneration before archiving. I verify this by reading the exported archive's embedded profile rather than trusting the Xcode UI badge.\n\nFor usage descriptions, every permission the app can request needs a string in Info.plist. The strings must say what the app does with the data, not why the permission exists in the abstract. Camera, microphone, photo library, notifications, and tracking all require their own keys. Missing or vague strings show up as a Guideline 5.1.1 rejection, and the fix is a metadata edit plus a new build, not a resubmission of the same binary.\n\n## Table-driven verification before TestFlight\n\nEvery release gets a short verification table written before the build, not after. The columns are: feature, permission touched, Info.plist key, privacy manifest entry, and test path. If a row has an empty cell, the build does not go to TestFlight.\n\nThis catches the class of bug that compiles fine and fails on a device: a background audio mode declared without an audio session category configured, or a document type registered without a corresponding file access path. The DeSpot release at v0.1.0 was around the point where I started keeping the version number and the verification table in the same repository commit, so the record could not drift away from the binary.\n\n## Review failure modes that repeat\n\n- Guideline 4.2, minimum functionality: thin wrappers around a web view get rejected. Native interaction and offline states should answer the question on their own.\n- Guideline 4.8, login services: offering third party social login alongside email requires an equivalent privacy-respecting option, and Sign in with Apple is the standard answer.\n- Guideline 5.1.1(v), account deletion: any app that supports account creation must also support in-app deletion, not only a support email address.\n- Guideline 1.4.1, medical and health: a nutrition app needs cite text and clear non-medical framing. BLANK Truth and similar apps live on this line.\n- Guideline 2.3.1, hidden features: debug menus, kill switches, and test flags left visible in a release build trigger rejection. Guard them with `#if DEBUG`.\n\nWhen a rejection arrives, the response is a citation and a specific sentence, not a paragraph. I keep a running log of resolved issues in the [evidence registry](/evidence) so the same finding does not get re-debated on the next app.\n\n## The checklist in short\n\nRun the version and build check, confirm the privacy manifest and entitlements, read every usage string out loud, walk the verification table, then archive. That sequence carried all seven public releases under developer ID 1882069954, and it maps directly onto how the [mobile app development engagement](/solutions/mobile-app-development) is scoped at intake. The public code and release notes for those apps are also collected on the [open source case study](/work/open-source).",
+    "faqs": [
+      {
+        "question": "What is the minimum App Store submission checklist for a SwiftUI app?",
+        "answer": "Confirm CFBundleShortVersionString and CFBundleVersion against App Store Connect, verify PrivacyInfo.xcprivacy is inside the exported payload, match the entitlements file to the distribution provisioning profile, write concrete usage strings for every permission, then run a table-driven TestFlight pass on a device before archiving."
+      },
+      {
+        "question": "Why does App Store Connect reject a build for a version mismatch?",
+        "answer": "The marketing version in Info.plist must equal the version string on the App Store Connect record, and the build number must be higher than every build already uploaded for that version. When either condition fails, the upload or processing step stops before review, so fix both strings in the same commit."
+      },
+      {
+        "question": "Do SwiftUI apps need a PrivacyInfo.xcprivacy file?",
+        "answer": "Yes, when the app uses required reason APIs. Apple has required the manifest since May 1, 2024. Declare the reason codes for each category you use, such as file timestamp access, user defaults, disk space, and active keyboard counters, and make sure the manifest is bundled inside the app target."
+      },
+      {
+        "question": "What should I verify on TestFlight before submitting for review?",
+        "answer": "Walk the verification table: each feature, the permission it touches, its Info.plist key, its privacy manifest entry, and its test path. Pay attention to background audio mode without a configured audio session category, document types registered without a file access path, and any debug flags still visible in a release build."
+      }
+    ],
+    "citations": [
+      {
+        "title": "Prince Jain on the Apple App Store, developer ID 1882069954",
+        "url": "https://apps.apple.com/us/developer/prince-jain/id1882069954"
+      },
+      {
+        "title": "Apple App Store Review Guidelines",
+        "url": "https://developer.apple.com/app-store/review/guidelines/"
+      },
+      {
+        "title": "Apple Human Interface Guidelines",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/"
+      },
+      {
+        "title": "SwiftUI Documentation",
+        "url": "https://developer.apple.com/documentation/swiftui"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
     "slug": "meta-capi-server-attribution-google-search-seo",
     "title": "Server-Side Meta CAPI Attribution and 27-Property Google Search Console SEO",
     "seoTitle": "Meta CAPI Attribution & 27-Property GSC SEO | Prince Jain",
