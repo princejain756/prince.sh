@@ -128,12 +128,18 @@ if (liveMode) {
     { name: "adelev8.com", url: "https://adelev8.com/", mustContain: ["prince.sh", "youtube.com/@princejainai"], mustNotContain: ["youtube.com/@princejain756"] },
     { name: "princejain756.github.io", url: "https://princejain756.github.io/", mustContain: ["prince.sh", "youtube.com/@princejainai", "PayProof"], mustNotContain: ["youtube.com/@princejain756"] },
     { name: "YouTube @princejainai", url: "https://www.youtube.com/@princejainai", mustContain: ["UCxDjZw6t1SA3e7pIdYmwGiQ"], mustNotContain: [] },
-    { name: "Peerlist princejainai", url: "https://peerlist.io/princejainai", mustContain: ["Prince Jain"], mustNotContain: [] },
+    { name: "Hugging Face princejain756", url: "https://huggingface.co/princejain756", mustContain: ["Prince Jain"], mustNotContain: [] },
+    { name: "Dev.to princejain756", url: "https://dev.to/princejain756", mustContain: ["Prince Jain", "prince.sh"], mustNotContain: [] },
     { name: "Infriqa Leaderboard", url: "https://infriqa.ai/hackathon", mustContain: ["Infriqa"], mustNotContain: [] },
   ];
   for (const t of targets) {
     try {
-      const resp = await fetch(t.url, { headers: { "User-Agent": "Mozilla/5.0 PrinceEntityVerifier/1.0" } });
+      const resp = await fetch(t.url, {
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        },
+      });
       const body = await resp.text();
       check(`LIVE ${t.name} HTTP ${resp.status}`, resp.status === 200, `got HTTP ${resp.status}`);
       for (const needle of t.mustContain) {
