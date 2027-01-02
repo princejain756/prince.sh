@@ -498,6 +498,116 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </article>
 
+        {/* 01B. PAYPROOF AI (INFRIQA #2) */}
+        <Reveal>
+          <article id="payproof-work" className="mt-12 border-t border-line pt-8">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-6">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <BrandMark id="postgresql" size={20} />
+                  <BrandMark id="python" size={18} />
+                  <span className="text-[13px] font-medium text-muted">
+                    2nd Place Runner-Up (4.20/5) · Infriqa DBO Challenge Edition 1 · 900+ Participants
+                  </span>
+                </div>
+                <h3 className="mt-3 text-[24px] font-semibold leading-[30px] tracking-[-0.025em] text-ink md:text-[26px] md:leading-[32px]">
+                  <a
+                    href="/work/payproof-ai"
+                    onClick={(e) => handleRoute(e, "/work/payproof-ai")}
+                    className="hover:underline"
+                  >
+                    PayProof AI
+                  </a>
+                </h3>
+                <p className="mt-3 text-[15px] leading-[25px] text-muted md:text-[16px] md:leading-[26px]">
+                  Deterministic accounts-payable verification firewall built as a solo entry (Team princejain756). Untrusted LLMs extract structured invoice claims only, while a single row-locked PostgreSQL 16 transaction enforces bank-registry, quantity, and replay checks before authorizing payment.
+                </p>
+
+                <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-line py-4 sm:grid-cols-3">
+                  <div>
+                    <dt className="text-[13px] text-faint">Prompt tokens cut</dt>
+                    <dd className="numeral mt-0.5 font-mono text-[14px] font-medium text-ink">
+                      -96.5% / -96.7%
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[13px] text-faint">Mixed p50 latency</dt>
+                    <dd className="numeral mt-0.5 font-mono text-[14px] font-medium text-ink">
+                      321.9 ms (22.7x)
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[13px] text-faint">Security holdout</dt>
+                    <dd className="numeral mt-0.5 font-mono text-[14px] font-medium text-ink">
+                      80/80 · 0 leaks
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="mt-5 flex flex-wrap items-center gap-4 text-[14px]">
+                  <a
+                    href="/work/payproof-ai"
+                    onClick={(e) => handleRoute(e, "/work/payproof-ai")}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-ink underline decoration-control underline-offset-4 transition-colors duration-150 hover:decoration-ink"
+                  >
+                    <span>Read PayProof AI case study</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://payproof-ai-dev.infriqa.ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] items-center gap-1 text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+                  >
+                    <span>Open live app</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://infriqa.ai/hackathon"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] items-center gap-1 text-muted underline decoration-line underline-offset-4 hover:text-ink"
+                  >
+                    <span>Infriqa leaderboard</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://github.com/princejain756/payproof-ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] items-center gap-1 text-muted underline decoration-line underline-offset-4 hover:text-ink"
+                  >
+                    <span>GitHub repo</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <a
+                  href="/work/payproof-ai"
+                  onClick={(e) => handleRoute(e, "/work/payproof-ai")}
+                  className="block overflow-hidden rounded-2xl border border-line bg-media transition-opacity duration-150 hover:opacity-95"
+                >
+                  <div className="aspect-video w-full">
+                    <img
+                      src="/captures/payproof-live.webp"
+                      alt="PayProof AI accounts payable verification desk blocking a short-shipped invoice with a spoofed beneficiary bank account"
+                      width={1440}
+                      height={810}
+                      decoding="async"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                </a>
+                <p className="mt-2.5 text-[13px] text-muted">
+                  126 OTLP traces and 513 spans verified at 100% match rate on Infriqa AI Operations, backed by 290 pytest, 8/8 Node, and 7/7 Chromium E2E checks.
+                </p>
+              </div>
+            </div>
+          </article>
+        </Reveal>
+
         {/* 02. REACHLINE */}
         <Reveal>
           <article id="reachline-work" className="mt-12 border-t border-line pt-8">

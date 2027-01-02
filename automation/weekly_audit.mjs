@@ -72,6 +72,9 @@ const checks = await Promise.all([
   checkUrl(`${BASE_URL}/solutions/growth-marketing-seo-geo`, 200, {
     mustContain: ["10.08x-10.97x", "204989454"],
   }),
+  checkUrl(`${BASE_URL}/work/payproof-ai`, 200, {
+    mustContain: ["PayProof AI", "96.5%", "80/80"],
+  }),
   checkUrl(`${BASE_URL}/work/venue-os`, 200),
   checkUrl(`${BASE_URL}/work/reachline`, 200, {
     mustContain: ["Top 10 Showcase", "214,976"],

@@ -6,7 +6,7 @@ export interface ProofItem {
   metricTarget?: number;
   metricSuffix?: string;
   proof: string;
-  href: "/work/venue-os" | "/work/reachline" | "/work/open-source";
+  href: "/work/payproof-ai" | "/work/venue-os" | "/work/reachline" | "/work/open-source";
 }
 
 export interface VenueTab {

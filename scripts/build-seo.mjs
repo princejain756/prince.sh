@@ -282,6 +282,13 @@ const routeImages = {
       caption: "Unified website, mobile app, marketing, creative, and AI systems delivery via Adelev8 in Bengaluru.",
     },
   ],
+  "/work/payproof-ai": [
+    {
+      loc: `${BASE_URL}/captures/payproof-live.jpg`,
+      title: "PayProof AI - Infriqa #2 Runner-Up by Prince Jain",
+      caption: "Deterministic PostgreSQL 16 invoice and bank-registry verification desk built by Prince Jain (2nd Place Runner-Up, 4.20/5 across 900+ participants at Infriqa DBO Edition 1).",
+    },
+  ],
   "/work/venue-os": [
     {
       loc: `${BASE_URL}/captures/venue-gate.webp`,

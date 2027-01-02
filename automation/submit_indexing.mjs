@@ -45,6 +45,7 @@ if (allPillars || urls.length === 0) {
     `${BASE_URL}/diagnostic`,
     `${BASE_URL}/solutions`,
     `${BASE_URL}/insights`,
+    `${BASE_URL}/work/payproof-ai`,
     `${BASE_URL}/work/venue-os`,
     `${BASE_URL}/work/reachline`,
     `${BASE_URL}/work/open-source`,

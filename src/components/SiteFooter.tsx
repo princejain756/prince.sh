@@ -128,6 +128,9 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
             <a href="/diagnostic" onClick={(e) => go(e, "/diagnostic")} className="underline decoration-line underline-offset-4 hover:text-ink">
               5-Day Diagnostic
             </a>
+            <a href="/work/payproof-ai" onClick={(e) => go(e, "/work/payproof-ai")} className="underline decoration-line underline-offset-4 hover:text-ink">
+              PayProof AI
+            </a>
             <a href="/work/venue-os" onClick={(e) => go(e, "/work/venue-os")} className="underline decoration-line underline-offset-4 hover:text-ink">
               Venue OS
             </a>

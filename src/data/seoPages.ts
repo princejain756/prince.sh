@@ -35,7 +35,7 @@ export interface SolutionSpec {
   tradeoffs: string[];
   proofRows: ProofRow[];
   faqs: FaqEntry[];
-  relatedWorkHref: "/work/venue-os" | "/work/reachline" | "/work/open-source";
+  relatedWorkHref: "/work/payproof-ai" | "/work/venue-os" | "/work/reachline" | "/work/open-source";
   relatedWorkLabel: string;
   relatedInsightSlugs: string[];
 }
@@ -225,7 +225,13 @@ export const ENTITY_IDENTITY = {
     "https://clutch.co/profile/adelev8",
     "https://www.linkedin.com/company/adelev8foryou",
     "https://credencewire.com/",
+    "https://credencewire.com/author/prince-jain",
     "https://princejain.cv/",
+    "https://princejain.dev/",
+    "https://gravatar.com/princejain756",
+    "https://www.kaggle.com/princejain756",
+    "https://pypi.org/user/princejain756/",
+    "https://payproof.prince.sh",
     "https://www.amazon.com/dp/B0HNHL51YB"
   ] as string[],
   knowsAbout: [
@@ -389,8 +395,8 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     metric: "Infriqa DBO Challenge Edition 1 (PayProof AI)",
     measured: "2nd Place Runner-Up · 4.20 / 5",
     boundary: "Solo entry (Team princejain756) ranked #2 out of 900+ worldwide participants (93.2K reach) across 5 judges; deterministic PostgreSQL 16 invoice and bank-registry verification cutting prompt tokens by 96.5%.",
-    sourceLabel: "Official Infriqa Leaderboard",
-    sourceUrl: "https://infriqa.ai/hackathon"
+    sourceLabel: "PayProof AI Case Study",
+    sourceUrl: "https://www.prince.sh/work/payproof-ai"
   },
   {
     id: "venue-qr-gate",

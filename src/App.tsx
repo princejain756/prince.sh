@@ -40,6 +40,7 @@ function parseRoute(pathname: string): ParsedRoute {
   if (clean === "/contact") return { kind: "contact", route: "/contact" };
   if (clean === "/mcp-index") return { kind: "mcp-index", route: "/mcp-index" };
   if (clean === "/diagnostic") return { kind: "diagnostic", route: "/diagnostic" };
+  if (clean === "/work/payproof-ai") return { kind: "work", route: clean, slug: "payproof-ai" };
   if (clean === "/work/venue-os") return { kind: "work", route: clean, slug: "venue-os" };
   if (clean === "/work/reachline") return { kind: "work", route: clean, slug: "reachline" };
   if (clean === "/work/open-source") return { kind: "work", route: clean, slug: "open-source" };

@@ -5,7 +5,7 @@ import { BrandMark } from "../components/BrandMark";
 import { VenueEvidenceSwitcher } from "../components/VenueEvidenceSwitcher";
 import { YouTubeFacade } from "../components/YouTubeFacade";
 
-export type CaseStudySlug = "venue-os" | "reachline" | "open-source";
+export type CaseStudySlug = "payproof-ai" | "venue-os" | "reachline" | "open-source";
 
 interface CaseStudyPageProps {
   slug: CaseStudySlug;
@@ -19,7 +19,8 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
     onNavigate(path);
   };
 
-  const reachlineDemo = VIDEO_DEMOS[0];
+  const payproofDemo = VIDEO_DEMOS.find((v) => v.id === "asszjyEA454") ?? VIDEO_DEMOS[0];
+  const reachlineDemo = VIDEO_DEMOS.find((v) => v.id === "Goedkk9zhSo") ?? VIDEO_DEMOS[1];
 
   return (
     <main className="mx-auto max-w-[1240px] px-5 pb-20 pt-6 md:px-6 md:pt-8">
@@ -33,13 +34,173 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
           <span>Back to selected work</span>
         </a>
         <span className="font-mono text-[13px] text-faint">
-          {slug === "venue-os"
-            ? "Production venue system · Bengaluru"
-            : slug === "reachline"
-              ? "Condense Core benchmark · 2026-11-29"
-              : SITE_META.metricsDate}
+          {slug === "payproof-ai"
+            ? "Infriqa DBO Challenge Edition 1 · #2 Runner-Up (4.20/5)"
+            : slug === "venue-os"
+              ? "Production venue system · Bengaluru"
+              : slug === "reachline"
+                ? "Condense Core benchmark · 2026-11-29"
+                : SITE_META.metricsDate}
         </span>
       </div>
+
+      {slug === "payproof-ai" && (
+        <article className="space-y-10">
+          <header className="grid grid-cols-1 gap-8 border-b border-line pb-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2.5 text-[13px] font-medium text-muted">
+                <BrandMark id="postgresql" size={20} />
+                <BrandMark id="python" size={18} />
+                <span>2nd Place Runner-Up (4.20/5) · Infriqa DBO Edition 1 · 900+ Participants</span>
+              </div>
+              <h1 className="mt-2.5 text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] text-ink md:text-[48px]">
+                PayProof AI
+              </h1>
+              <p className="prose-measure mt-3.5 text-[17px] leading-[27px] text-muted">
+                Deterministic accounts-payable verification firewall built as a solo entry (Team princejain756) by Prince Jain. An untrusted LLM extracts structured invoice claims, while a single row-locked, lease-fenced PostgreSQL 16 transaction enforces seven bank-registry and quantity checks before authorizing any payout.
+              </p>
+            </div>
+
+            <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-line bg-surface p-4 lg:col-span-5">
+              <div>
+                <dt className="text-[13px] text-faint">Competition rank</dt>
+                <dd className="numeral mt-0.5 font-mono text-[15px] font-semibold text-ink">#2 of 900+ (4.20/5)</dd>
+              </div>
+              <div>
+                <dt className="text-[13px] text-faint">Prompt tokens cut</dt>
+                <dd className="numeral mt-0.5 font-mono text-[15px] font-semibold text-ink">-96.5% / -96.7%</dd>
+              </div>
+              <div>
+                <dt className="text-[13px] text-faint">Mixed p50 latency</dt>
+                <dd className="numeral mt-0.5 font-mono text-[15px] font-semibold text-ink">321.9 ms (22.7x)</dd>
+              </div>
+              <div>
+                <dt className="text-[13px] text-faint">Security holdout</dt>
+                <dd className="numeral mt-0.5 font-mono text-[15px] font-semibold text-ink">80/80 · 0 leaks</dd>
+              </div>
+            </dl>
+          </header>
+
+          <section aria-labelledby="payproof-desk-heading">
+            <h2 id="payproof-desk-heading" className="mb-3 text-[19px] font-semibold text-ink">
+              Forensic AP verification desk
+            </h2>
+            <div className="overflow-hidden rounded-2xl border border-line bg-media">
+              <div className="aspect-video w-full">
+                <img
+                  src="/captures/payproof-live.webp"
+                  alt="PayProof AI three-way verification desk holding an invoice after detecting a 4-case short shipment, beneficiary bank-account swap, and quarantined prompt-injection override"
+                  width={1440}
+                  height={810}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+            <p className="mt-2.5 text-[14px] text-muted">
+              Live PayProof AI review desk comparing purchase order PO-7781 (48 cases), goods receipt GRN-4092 (44 cases received), vendor invoice INV-2026-8849, registered beneficiary bank account, and quarantined prompt-injection text.
+            </p>
+          </section>
+
+          <section aria-labelledby="payproof-boundary-heading" className="rounded-2xl border border-line bg-surface p-5">
+            <h2 id="payproof-boundary-heading" className="text-[16px] font-semibold text-ink">
+              Hard trust boundary: AI extracts, PostgreSQL 16 authorizes
+            </h2>
+            <p className="mt-1 text-[14px] text-muted">
+              Every invoice flows through three isolated layers so spoofed beneficiary accounts, short-shipped quantities, replay attacks, and embedded prompt injections authorize zero payout.
+            </p>
+            <div className="mt-4 grid grid-cols-1 gap-4 border-t border-line pt-4 md:grid-cols-3">
+              <div>
+                <p className="font-mono text-[13px] font-medium text-ink">1. Pre-LLM scrub &amp; pg_trgm retrieval</p>
+                <p className="mt-1 text-[14px] text-muted">
+                  64 KiB ingress cap, deterministic EDI and duplicate-replay short-circuiting, prompt-injection scrubber, and pg_trgm top-5 vendor retrieval cut prompt tokens by 90.0% beyond routing alone.
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[13px] font-medium text-ink">2. Privilege-separated roles</p>
+                <p className="mt-1 text-[14px] text-muted">
+                  Three isolated PostgreSQL 16 roles separate DDL migrations (payproof), zero-table API RPCs (payproof_api via 4 SECURITY DEFINER functions), and non-superuser worker DML (payproof_worker).
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[13px] font-medium text-ink">3. Atomic 7-check kernel</p>
+                <p className="mt-1 text-[14px] text-muted">
+                  One row-locked, lease-fenced transaction validates supplier, PO, receipt, math in integer minor units and exact Fraction quantities, bank registry hash, policy cap, and replay uniqueness (0 duplicate settlements).
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section className="prose-measure space-y-6 border-t border-line pt-8">
+            <div>
+              <h2 className="text-[24px] font-semibold tracking-[-0.025em] text-ink">Measured ablation &amp; operations telemetry</h2>
+              <p className="mt-2 text-[16px] leading-[26px] text-muted">
+                On Infriqa Managed Hosting (HEALTH 100%, RISK 0), the operated stack cut prompt tokens 96.5% against the unoptimized reference arm and 89.6% against routing-only while exporting 126 traces and 513 tagged OTLP spans at a 100% attestation match rate to Infriqa AI Operations. On the split-role production mirror across 72 scored cases (N = 18 per arm), pg_trgm retrieval reduced prompt tokens from 52,039 to 5,216 (96.7% lower than the 156,533-token reference arm) and sped mixed p50 latency 22.7x from 7,310.9 ms to 321.9 ms with 18/18 binary accuracy and zero PostgreSQL ledger discrepancies.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-[24px] font-semibold tracking-[-0.025em] text-ink">Verification gates</h2>
+              <ul className="mt-3 space-y-3 text-[16px] leading-[26px] text-muted">
+                <li>
+                  <strong className="font-medium text-ink">80/80 seeded security holdout:</strong> 56 curated adversarial cases across 13 attack families plus 24 seeded mutations across 4 families executed under non-superuser payproof_worker with zero unauthorized releases.
+                </li>
+                <li>
+                  <strong className="font-medium text-ink">Full CI and crash-recovery gates:</strong> 290 pytest tests, 8/8 Node frontend tests, 7/7 headless Chromium E2E checks across desktop and mobile viewports, SIGKILL and natural lease-expiry fencing tests, plus automated HEAD~1 git worktree rollback checks.
+                </li>
+                <li>
+                  <strong className="font-medium text-ink">Zero false authorizations across live runs:</strong> Both the Managed Hosting canary and the 72-case equal-capacity mirror ablation recorded zero false authorizations and zero duplicate DB settlements.
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-[24px] font-semibold tracking-[-0.025em] text-ink">Watch the 4:29 walkthrough</h2>
+              <div className="mt-4">
+                <YouTubeFacade demo={payproofDemo} />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-2 text-[14px]">
+              <a
+                href="https://payproof-ai-dev.infriqa.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-accent px-5 py-2 font-medium text-accent-ink"
+              >
+                <span>Open Infriqa Managed live app</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="https://payproof.prince.sh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-line bg-surface px-5 py-2 font-medium text-ink hover:border-control hover:bg-subtle"
+              >
+                <span>Split-role production mirror</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="https://github.com/princejain756/payproof-ai"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-line bg-surface px-5 py-2 font-medium text-ink hover:border-control hover:bg-subtle"
+              >
+                <span>GitHub source &amp; benchmarks</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="https://infriqa.ai/hackathon"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-line bg-surface px-5 py-2 font-medium text-ink hover:border-control hover:bg-subtle"
+              >
+                <span>Official Infriqa leaderboard</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </section>
+        </article>
+      )}
 
       {slug === "venue-os" && (
         <article className="space-y-9">
@@ -462,6 +623,16 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
         </div>
 
         <div>
+          {slug === "payproof-ai" && (
+            <a
+              href="/work/venue-os"
+              onClick={(e) => go(e, "/work/venue-os")}
+              className="inline-flex min-h-[42px] items-center gap-2 text-[14px] font-medium text-ink underline decoration-control underline-offset-4 hover:decoration-ink"
+            >
+              <span>Next: Adelev8 Venue OS</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          )}
           {slug === "venue-os" && (
             <a
               href="/work/reachline"
@@ -484,11 +655,11 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
           )}
           {slug === "open-source" && (
             <a
-              href="/work/venue-os"
-              onClick={(e) => go(e, "/work/venue-os")}
+              href="/work/payproof-ai"
+              onClick={(e) => go(e, "/work/payproof-ai")}
               className="inline-flex min-h-[42px] items-center gap-2 text-[14px] font-medium text-ink underline decoration-control underline-offset-4 hover:decoration-ink"
             >
-              <span>Next: Adelev8 Venue OS</span>
+              <span>Next: PayProof AI (Infriqa #2)</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           )}

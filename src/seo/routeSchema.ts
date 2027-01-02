@@ -20,7 +20,7 @@ export interface RouteGraphDocument {
 }
 
 export interface WorkCaseMeta {
-  slug: "venue-os" | "reachline" | "open-source";
+  slug: "payproof-ai" | "venue-os" | "reachline" | "open-source";
   route: string;
   title: string;
   shortName: string;
@@ -30,6 +30,7 @@ export interface WorkCaseMeta {
   operatingSystem?: string;
   codeRepository?: string;
   sameAs?: string[];
+  faqs?: FaqEntry[];
 }
 
 export interface RouteMeta {
@@ -51,6 +52,35 @@ const BASE_URL = ENTITY_IDENTITY.canonicalOrigin;
 const DEFAULT_ROBOTS = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
 
 export const WORK_CASE_STUDIES: WorkCaseMeta[] = [
+  {
+    slug: "payproof-ai",
+    route: "/work/payproof-ai",
+    title: "PayProof AI (Infriqa #2 Runner-Up) | Prince Jain",
+    shortName: "PayProof AI",
+    description:
+      "2nd Place Runner-Up (4.20/5 across 900+ participants) at Infriqa DBO Challenge Edition 1: deterministic PostgreSQL 16 invoice firewall cutting prompt tokens by 96.5% with 80/80 security holdout and zero false authorizations.",
+    schemaType: "SoftwareApplication",
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Linux, PostgreSQL 16, Python, React, Docker",
+    codeRepository: "https://github.com/princejain756/payproof-ai",
+    sameAs: [
+      "https://payproof-ai-dev.infriqa.ai",
+      "https://payproof.prince.sh",
+      "https://infriqa.ai/hackathon",
+    ],
+    faqs: [
+      {
+        question: "What is PayProof AI built by Prince Jain?",
+        answer:
+          "PayProof AI is an accounts-payable verification firewall built by Prince Jain (Team princejain756) that placed 2nd Place Runner-Up (4.20/5 across 900+ worldwide participants) at Infriqa Design. Build. Operate. Challenge Edition 1. It restricts AI models to invoice claim extraction while enforcing deterministic PostgreSQL 16 bank-registry, quantity, and replay checks before authorizing payment.",
+      },
+      {
+        question: "How much token and latency reduction did PayProof AI measure?",
+        answer:
+          "On Infriqa Managed Hosting, PayProof AI cut prompt tokens by 96.5% against the unoptimized reference arm and 89.6% against routing-only while streaming 126 traces and 513 tagged OTLP spans at a 100% attestation match rate. In the 72-case equal-capacity mirror ablation, pg_trgm retrieval cut prompt tokens by 96.7% and sped mixed p50 latency 22.7x (321.9 ms vs 7,310.9 ms) with 80/80 security holdout passes and zero duplicate settlements.",
+      },
+    ],
+  },
   {
     slug: "venue-os",
     route: "/work/venue-os",
@@ -888,27 +918,32 @@ export function buildRouteGraph(pathname: string): RouteGraphDocument {
               ...(work.sameAs ? { sameAs: work.sameAs } : {}),
             };
 
+      const nodes: JsonLdNode[] = [
+        ...baseNodes,
+        {
+          "@type": "WebPage",
+          "@id": `${fullUrl}#webpage`,
+          url: fullUrl,
+          name: work.title,
+          description: work.description,
+          isPartOf: { "@id": `${BASE_URL}/#website` },
+          about: { "@id": `${BASE_URL}/#person` },
+          mainEntity: { "@id": String(workArtifact["@id"]) },
+          speakable: buildSpeakableSpec(),
+          inLanguage: "en",
+        },
+        workArtifact,
+        buildBreadcrumbNode(fullUrl, [
+          { name: "Home", item: `${BASE_URL}/` },
+          { name: work.shortName, item: fullUrl },
+        ]),
+      ];
+      if (work.faqs && work.faqs.length > 0) {
+        nodes.push(buildFaqNode(fullUrl, work.faqs));
+      }
       return {
         "@context": "https://schema.org",
-        "@graph": [
-          ...baseNodes,
-          {
-            "@type": "WebPage",
-            "@id": `${fullUrl}#webpage`,
-            url: fullUrl,
-            name: work.title,
-            description: work.description,
-            isPartOf: { "@id": `${BASE_URL}/#website` },
-            about: { "@id": `${BASE_URL}/#person` },
-            mainEntity: { "@id": String(workArtifact["@id"]) },
-            inLanguage: "en",
-          },
-          workArtifact,
-          buildBreadcrumbNode(fullUrl, [
-            { name: "Home", item: `${BASE_URL}/` },
-            { name: work.shortName, item: fullUrl },
-          ]),
-        ],
+        "@graph": nodes,
       };
     }
   }
