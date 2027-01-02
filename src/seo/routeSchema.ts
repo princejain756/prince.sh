@@ -67,6 +67,7 @@ export const WORK_CASE_STUDIES: WorkCaseMeta[] = [
       "https://payproof-ai-dev.infriqa.ai",
       "https://payproof.prince.sh",
       "https://infriqa.ai/hackathon",
+      "https://doi.org/10.5281/zenodo.25903113",
     ],
     faqs: [
       {

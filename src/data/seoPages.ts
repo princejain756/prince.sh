@@ -220,6 +220,8 @@ export const ENTITY_IDENTITY = {
     "https://w.prince.sh",
     "https://doi.org/10.5281/zenodo.25742816",
     "https://zenodo.org/records/25742816",
+    "https://doi.org/10.5281/zenodo.25903113",
+    "https://zenodo.org/records/25903113",
     "https://hashnode.com/@princejainai",
     "https://peerlist.io/princejainai",
     "https://clutch.co/profile/adelev8",

@@ -197,6 +197,15 @@ export function CaseStudyPage({ slug, onNavigate }: CaseStudyPageProps) {
                 <span>Official Infriqa leaderboard</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
+              <a
+                href="https://doi.org/10.5281/zenodo.25903113"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-line bg-surface px-5 py-2 font-medium text-ink hover:border-control hover:bg-subtle"
+              >
+                <span>Zenodo DOI benchmark paper</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </section>
         </article>
