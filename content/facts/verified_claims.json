@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-02",
   "identity": {
     "name": "Prince Jain",
     "role": "Full-Stack & AI Systems Engineer",
@@ -15,10 +15,21 @@
     "npmUrl": "https://www.npmjs.com/~princejain756",
     "mediumUrl": "https://medium.com/@prince.sh",
     "devtoUrl": "https://dev.to/princejain756",
-    "youtubeUrl": "https://www.youtube.com/@princejain756",
-    "xUrl": "https://x.com/princejainai"
+    "youtubeUrl": "https://www.youtube.com/@princejainai",
+    "xUrl": "https://x.com/princejainai",
+    "peerlistUrl": "https://peerlist.io/princejainai",
+    "hashnodeUrl": "https://hashnode.com/@princejainai"
   },
   "claims": [
+    {
+      "id": "infriqa-payproof-rank2",
+      "title": "Infriqa Design. Build. Operate. Challenge Edition 1 (PayProof AI)",
+      "value": "2nd Place Runner-Up (4.20 / 5)",
+      "unit": "competition rank",
+      "boundary": "Solo entry (Team princejain756) ranked #2 out of 900+ worldwide participants (93.2K total reach) averaged across 5 judges; separates AI invoice extraction from deterministic PostgreSQL 16 verification across 7 financial and bank-registry checks while cutting prompt tokens by 96.5%.",
+      "sourceUrl": "https://infriqa.ai/hackathon",
+      "pillar": "S8"
+    },
     {
       "id": "ctxvitals-138940",
       "title": "ctxvitals 138,940-Token Context Audit",
@@ -103,18 +114,18 @@
     {
       "id": "oss-merged-prs",
       "title": "Upstream Open-Source Contributions",
-      "value": "51 merged PRs across 24 external repos",
+      "value": "55 merged PRs across 25 external repos",
       "unit": "contributions",
-      "boundary": "50 GitHub PRs across 23 external repos plus SQLAlchemy via Gerrit: BerriAI/litellm, Arize-ai/phoenix (7), apache/datafusion, apache/arrow-rs, lancedb, servo/rust-url, tokio-rs/bytes, seanmonstar/reqwest, oxc-project/oxc, petgraph, sqlalchemy, onsi/ginkgo.",
+      "boundary": "54 GitHub PRs across 24 external repos plus SQLAlchemy via Gerrit: BerriAI/litellm, Arize-ai/phoenix (7), dl1683/irys-stateful-swarms (4), apache/datafusion, apache/arrow-rs, lancedb, servo/rust-url, tokio-rs/bytes, seanmonstar/reqwest, oxc-project/oxc, petgraph, sqlalchemy, onsi/ginkgo.",
       "sourceUrl": "https://www.prince.sh/work/open-source",
       "pillar": "S8"
     },
     {
       "id": "npm-17-packages",
       "title": "Published Open-Source Developer CLIs",
-      "value": "26 packages (5,568 downloads / 30d)",
+      "value": "26 packages (6,023 downloads / 30d)",
       "unit": "npm",
-      "boundary": "Zero-dependency diagnostic and MCP/agent safety CLIs including ctxvitals, compactsim, loopbrake, canimcp, mcp-bouncer, mcp-tax, agent-trials, ruleherd, slopsieve, schemadiff, shimcheck, moltbin, ttybell, tarstop, ruleburn, and bustlog.",
+      "boundary": "Zero-dependency diagnostic and MCP/agent safety CLIs including schemadiff, slopsieve, ctxvitals, compactsim, loopbrake, canimcp, mcp-bouncer, mcp-tax, agent-trials, ruleherd, tarstop, shimcheck, moltbin, ttybell, ruleburn, and bustlog.",
       "sourceUrl": "https://www.npmjs.com/~princejain756",
       "pillar": "S1"
     },

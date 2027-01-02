@@ -212,25 +212,25 @@ export const APP_STORE_APPS: AppStoreItem[] = [
 ];
 
 export const PORTFOLIO_METRICS = {
-  mergedPrs: 51,
-  mergedPrsRepos: 24,
-  githubMergedPrs: 50,
-  githubMergedPrsRepos: 23,
-  githubContributions12m: 2658,
-  publicRepos: 191,
+  mergedPrs: 55,
+  mergedPrsRepos: 25,
+  githubMergedPrs: 54,
+  githubMergedPrsRepos: 24,
+  githubContributions12m: 2701,
+  publicRepos: 193,
   npmPackagesCount: 26,
-  npmDownloads30d: 5568,
-  npmWindow: "30d rolling (as of 2026-12-31)",
+  npmDownloads30d: 6023,
+  npmWindow: "30d rolling (as of 2027-01-02)",
   appStorePublicCount: 7,
   appStoreFeaturedCount: APP_STORE_APPS.length,
-  youtubeSubscribers: "1.2K",
-  youtubeVideos: 67,
-  youtubeViews: 10845,
-  devtoArticlesCount: 26,
+  youtubeSubscribers: "1.21K",
+  youtubeVideos: 73,
+  youtubeViews: 10871,
+  devtoArticlesCount: 28,
   agensiPackagesCount: 12,
   clientWebsitesCount: "20+",
   gscPropertiesCount: 27,
-  metricsUpdatedDate: "2026-12-31",
+  metricsUpdatedDate: "2027-01-02",
 } as const;
 
 export const SITE_META = {
@@ -818,8 +818,8 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     brandId: "mercor",
     name: "Mercor",
     handle: "AI Eval Certified",
-    stat: "3 Mercor AI Eval Certs · Contract Reviewer & Writer",
-    url: "https://work.mercor.com/learn/verify/MRC-2026-CYKLUD7L",
+    stat: "4 Mercor AI Eval Certs · Contract Reviewer & Writer",
+    url: "https://work.mercor.com/learn/verify/MRC-2027-RUN486BH",
     category: "Credentials",
   },
   {
@@ -917,7 +917,7 @@ export const PLATFORM_LINKS: PlatformLinkItem[] = [
     brandId: "devto",
     name: "Dev.to",
     handle: "princejain756",
-    stat: "24 articles published",
+    stat: `${PORTFOLIO_METRICS.devtoArticlesCount} articles published`,
     url: "https://dev.to/princejain756",
     category: "Publishing",
   },
@@ -1116,6 +1116,17 @@ export const ALL_VERIFIED_PRS: UpstreamPR[] = [
 // NPM_PACKAGES and APP_STORE_APPS are declared above PORTFOLIO_METRICS.
 
 export const VIDEO_DEMOS: VideoDemo[] = [
+  {
+    id: "asszjyEA454",
+    title: "PayProof AI: 2nd Place Runner-Up (4.20/5) at Infriqa DBO Challenge Edition 1",
+    subtitle: "2nd Place of 900+ Participants · PostgreSQL 16, Prompt-Injection Guards, Infriqa Cloud",
+    summary:
+      "Solo entry separating AI invoice extraction from deterministic PostgreSQL 16 verification across 7 financial and bank-registry checks so spoofed bank accounts or overbilling authorize zero payout while cutting prompt tokens by 96.5%.",
+    poster: "/posters/asszjyEA454.webp",
+    youtubeUrl: "https://www.youtube.com/watch?v=asszjyEA454",
+    liveUrl: "https://infriqa.ai/hackathon",
+    liveLabel: "Official Infriqa Leaderboard",
+  },
   {
     id: "Goedkk9zhSo",
     title: "REACHLINE: Configure 2026 Pitch Demo (Top 10 Showcase)",

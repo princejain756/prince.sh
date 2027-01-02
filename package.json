@@ -9,6 +9,7 @@
     "prebuild": "node scripts/sync-insights-data.mjs",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir .ssr",
     "postbuild": "node scripts/build-seo.mjs",
+    "test:entity": "node scripts/verify-entity-graph.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

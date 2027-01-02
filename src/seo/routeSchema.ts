@@ -104,7 +104,7 @@ export function resolveRouteMeta(pathname: string): RouteMeta {
   if (clean === "/") {
     const title = "Prince Jain | Websites, Mobile Apps, Marketing & AI Systems";
     const description =
-      "Prince Jain (princejain756, princejainai, princej.sh): Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru. Websites, D2C e-commerce, iOS/Android apps, Google/Meta Ads, SEO/GEO, venue POS, ERPNext, and 51 merged OSS PRs.";
+      "Prince Jain (princejain756, princejainai, princej.sh): Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru. Infriqa #2 (PayProof AI), websites, D2C e-commerce, iOS/Android apps, Google/Meta Ads, SEO/GEO, venue POS, ERPNext, and 55 merged OSS PRs.";
     const url = fullUrlFor("/");
     return {
       route: "/",
@@ -397,12 +397,16 @@ function buildPersonNode(): JsonLdNode {
   return {
     "@type": "Person",
     "@id": `${BASE_URL}/#person`,
+    identifier: "princejain756",
     name: ENTITY_IDENTITY.name,
     alternateName: ENTITY_IDENTITY.alternateName,
     url: `${BASE_URL}/`,
+    mainEntityOfPage: `${BASE_URL}/`,
     jobTitle: ENTITY_IDENTITY.jobTitle,
+    nationality: "Indian",
     worksFor: {
       "@type": "Organization",
+      "@id": "https://adelev8.com/#organization",
       name: ENTITY_IDENTITY.organizationName,
       url: ENTITY_IDENTITY.organizationUrl,
     },
@@ -430,6 +434,12 @@ function buildPersonNode(): JsonLdNode {
       availableLanguage: ENTITY_IDENTITY.knowsLanguage,
       areaServed: ["IN", "US", "GB", "SG", "AE"],
     },
+    award: ENTITY_IDENTITY.awards,
+    subjectOf: ENTITY_IDENTITY.subjectOf.map((item) => ({
+      "@type": "WebPage",
+      name: item.name,
+      url: item.url,
+    })),
     hasCredential: ENTITY_IDENTITY.credentials.map((cred) => {
       const node: JsonLdNode = {
         "@type": "EducationalOccupationalCredential",
@@ -531,6 +541,7 @@ export function buildRouteGraph(pathname: string): RouteGraphDocument {
           isPartOf: { "@id": `${BASE_URL}/#website` },
           mainEntity: { "@id": `${BASE_URL}/#person` },
           primaryImageOfPage: { "@id": `${BASE_URL}/#portrait` },
+          dateModified: PORTFOLIO_METRICS.metricsUpdatedDate,
           speakable: buildSpeakableSpec(),
           inLanguage: "en",
         },
@@ -554,6 +565,7 @@ export function buildRouteGraph(pathname: string): RouteGraphDocument {
           isPartOf: { "@id": `${BASE_URL}/#website` },
           mainEntity: { "@id": `${BASE_URL}/#person` },
           primaryImageOfPage: { "@id": `${BASE_URL}/#portrait` },
+          dateModified: PORTFOLIO_METRICS.metricsUpdatedDate,
           speakable: buildSpeakableSpec(),
           inLanguage: "en",
         },
@@ -580,6 +592,7 @@ export function buildRouteGraph(pathname: string): RouteGraphDocument {
           isPartOf: { "@id": `${BASE_URL}/#website` },
           mainEntity: { "@id": `${BASE_URL}/#person` },
           primaryImageOfPage: { "@id": `${BASE_URL}/#portrait` },
+          dateModified: PORTFOLIO_METRICS.metricsUpdatedDate,
           speakable: buildSpeakableSpec(),
           inLanguage: "en",
         },

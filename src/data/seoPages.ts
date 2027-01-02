@@ -69,7 +69,25 @@ export const ENTITY_IDENTITY = {
   alumniOf: "Jain (Deemed-to-be University)",
   knowsLanguage: ["English", "Hindi"] as string[],
   canonicalBio:
-    "Prince Jain (also known online as princejain756, princejainai, and princej.sh) is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru, India. His production work spans 20+ client websites and D2C e-commerce storefronts, 7 public Apple App Store apps, Google Ads and Meta CAPI performance marketing (10.08x-10.97x Purchase ROAS) across a 27-property Google Search Console portfolio, commercial creative direction, Adelev8 Venue OS (sub-180 ms QR turnstiles, touch kiosks, and POS), Dwar for Bangalore Palace, four ERPNext and Frappe deployments, real-time Kafka telemetry at REACHLINE, self-hosted 17-provider AI gateway infrastructure, 51 merged upstream open-source pull requests across 24 external repos, and 26 published npm developer CLIs.",
+    "Prince Jain (also known online as princejain756, princejainai, and princej.sh) is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru, India. His production work spans 20+ client websites and D2C e-commerce storefronts, 7 public Apple App Store apps, Google Ads and Meta CAPI performance marketing (10.08x-10.97x Purchase ROAS) across a 27-property Google Search Console portfolio, commercial creative direction, Adelev8 Venue OS (sub-180 ms QR turnstiles, touch kiosks, and POS), Dwar for Bangalore Palace, four ERPNext and Frappe deployments, PayProof AI (2nd Place Runner-Up at Infriqa Design. Build. Operate. Challenge Edition 1, 4.20/5 across 900+ participants), REACHLINE Kafka telemetry (Top 10 Official Showcase at Configure 2026), self-hosted 17-provider AI gateway infrastructure, 55 merged upstream open-source pull requests across 25 external repos, and 26 published npm developer CLIs.",
+  awards: [
+    "2nd Place Runner-Up (4.20/5), Infriqa Design. Build. Operate. Challenge Edition 1 (PayProof AI, solo entry, 900+ participants worldwide, Jan 2027)",
+    "Top 10 Official Showcase (4th Place), Configure 2026 Mobility Hackathon (REACHLINE, Zeliot Condense x Bosch MPS, 275+ apps, Dec 2026)",
+  ] as string[],
+  subjectOf: [
+    {
+      name: "Infriqa Design. Build. Operate. Challenge Edition 1 Official Leaderboard (#2 PayProof AI)",
+      url: "https://infriqa.ai/hackathon",
+    },
+    {
+      name: "Configure 2026 Official Showcase: REACHLINE (Zeliot Condense x Bosch MPS)",
+      url: "https://www.condense.io/showcase/reachline",
+    },
+    {
+      name: "India Artificial Intelligence Leaders 2026 Profile (Credence Wire)",
+      url: "https://credencewire.com/article/india-artificial-intelligence-leaders-2026",
+    },
+  ],
   credentials: [
     {
       name: "Microsoft Applied Skills: Build AI-powered solutions by using Microsoft Azure Database for PostgreSQL",
@@ -272,17 +290,17 @@ export const OFFICIAL_PHOTOS: OfficialPhoto[] = [
 export const ABOUT_PAGE_DATA = {
   seoTitle: "About Prince Jain | Full-Stack Engineer, Web & Growth Systems",
   description:
-    "Prince Jain (princejain756, princejainai, princej.sh) is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru. 20+ client websites, 7 App Store apps, Meta CAPI & Google Ads, 51 merged OSS PRs, and 26 npm tools.",
+    "Prince Jain (princejain756, princejainai, princej.sh) is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru. Infriqa #2 (PayProof AI), 20+ client websites, 7 App Store apps, Meta CAPI & Google Ads, 55 merged OSS PRs, and 26 npm tools.",
   h1: "About Prince Jain",
   leadParagraph:
-    "Prince Jain (online handles: princejain756, princejainai, princej.sh) is a Full-Stack & AI Systems Engineer based in Bengaluru (Bangalore), India. At Adelev8, he ships full-stack websites, D2C e-commerce storefronts, iOS and macOS mobile apps, performance marketing (Google Ads and Meta CAPI), technical SEO/GEO/AEO, brand creative production, venue ticketing with QR turnstile entry, retail ERPNext stacks, and self-hosted AI infrastructure. His public engineering record includes 51 merged upstream pull requests across 24 external repositories (50 on GitHub plus SQLAlchemy via Gerrit), 191 public repositories, 7 public Apple App Store releases, and 26 npm developer CLIs.",
+    "Prince Jain (online handles: princejain756, princejainai, princej.sh) is a Full-Stack & AI Systems Engineer based in Bengaluru (Bangalore), India. At Adelev8, he ships full-stack websites, D2C e-commerce storefronts, iOS and macOS mobile apps, performance marketing (Google Ads and Meta CAPI), technical SEO/GEO/AEO, brand creative production, venue ticketing with QR turnstile entry, retail ERPNext stacks, and self-hosted AI infrastructure. His verified engineering record includes 2nd Place Runner-Up (4.20/5) at the Infriqa Design. Build. Operate. Challenge Edition 1 (PayProof AI, 900+ participants), Top 10 Official Showcase at Configure 2026 (REACHLINE), 55 merged upstream pull requests across 25 external repositories (54 on GitHub plus SQLAlchemy via Gerrit), 193 public repositories, 7 public Apple App Store releases, and 26 npm developer CLIs.",
   highlights: [
     { label: "Location & Handles", value: "Bengaluru, India · princejain756 / princejainai / princej.sh" },
-    { label: "Upstream Open Source", value: "51 merged PRs across 24 repositories (2,658 contributions)" },
-    { label: "Developer Tooling", value: "26 npm CLIs · 5,568 downloads (30d rolling, 2026-12-31)" },
+    { label: "Competition Honors", value: "Infriqa DBO #2 (PayProof AI, 4.20/5, 900+ participants) · Configure 2026 Top 10 (REACHLINE)" },
+    { label: "Upstream Open Source", value: "55 merged PRs across 25 repositories (2,701 contributions)" },
+    { label: "Developer Tooling", value: "26 npm CLIs · 6,023 downloads (30d rolling, 2027-01-02)" },
     { label: "Web, App & Marketing", value: "20+ client sites · 7 App Store apps · 10.08x-10.97x Meta CAPI ROAS · 27 GSC properties" },
-    { label: "Verified Credentials", value: "Google Ads (204989454, 204978416) · 3 Mercor Certs · HF Agents Course" },
-    { label: "Configure 2026 & Books", value: "Top 10 Showcase (condense-io/reachline) · 191 public repos · 8 KDP titles" }
+    { label: "Verified Credentials", value: "HarvardX CS50AI · Microsoft Applied Skills (2) · Google Skillshop (3) · Mercor (4) · HF (2)" }
   ],
   timeline: [
     {
@@ -332,7 +350,7 @@ export const ABOUT_PAGE_DATA = {
       role: "Technical Creator & Host",
       org: "YouTube (@princejainai)",
       detail:
-        "Produced 67 technical demos and systems breakdowns (1.2K subscribers, 9,074 views) covering AI agent reliability, QNX 8.0 safety controllers, Kafka telemetry, and ERP lock protection."
+        "Produced 73 technical demos and systems breakdowns (1.21K subscribers, 10,871 views) covering AI agent reliability, QNX 8.0 safety controllers, Kafka telemetry, PostgreSQL invoice controls, and ERP lock protection."
     }
   ],
   faqs: [
@@ -354,7 +372,7 @@ export const ABOUT_PAGE_DATA = {
     {
       question: "Where can teams verify Prince Jain's open-source code and credentials?",
       answer:
-        "Public code and packages live at github.com/princejain756 (51 merged PRs across 24 external repos, 191 public repos), npmjs.com/~princejain756 (26 packages), and prince.sh/work/open-source. Verified certifications from Mercor (MRC-2026-CYKLUD7L, NPWMX9P2, ALGTGRXR), Google Skillshop (204989454, 204978416), and Hugging Face Agents Course (princejain756) are linked in the credentials section and JSON-LD graph."
+        "Public code and packages live at github.com/princejain756 (55 merged PRs across 25 external repos, 193 public repos), npmjs.com/~princejain756 (26 packages, 6,023 downloads/30d), and prince.sh/work/open-source. Competition results include 2nd Place Runner-Up (4.20/5) at Infriqa DBO Edition 1 (infriqa.ai/hackathon) and Top 10 Official Showcase at Configure 2026 (condense.io/showcase/reachline), alongside verified certifications from HarvardX CS50AI, Microsoft Applied Skills, Mercor, Google Skillshop, and Hugging Face."
     },
     {
       question: "How can companies hire or contact Prince Jain?",
@@ -365,6 +383,13 @@ export const ABOUT_PAGE_DATA = {
 };
 
 export const EVIDENCE_ROWS: ProofRow[] = [
+  {
+    metric: "Infriqa DBO Challenge Edition 1 (PayProof AI)",
+    measured: "2nd Place Runner-Up · 4.20 / 5",
+    boundary: "Solo entry (Team princejain756) ranked #2 out of 900+ worldwide participants (93.2K reach) across 5 judges; deterministic PostgreSQL 16 invoice and bank-registry verification cutting prompt tokens by 96.5%.",
+    sourceLabel: "Official Infriqa Leaderboard",
+    sourceUrl: "https://infriqa.ai/hackathon"
+  },
   {
     metric: "Adelev8 Venue OS QR Gate Check",
     measured: "< 180 ms",
@@ -416,15 +441,15 @@ export const EVIDENCE_ROWS: ProofRow[] = [
   },
   {
     metric: "Upstream Open-Source PRs",
-    measured: "51 merged PRs across 24 repositories",
-    boundary: "50 merged GitHub PRs across 23 external repos plus SQLAlchemy via Gerrit: litellm, Arize Phoenix, DataFusion, Arrow Rust, LanceDB, rust-url, tokio-rs/bytes, reqwest, oxc, petgraph, and Ginkgo.",
+    measured: "55 merged PRs across 25 repositories",
+    boundary: "54 merged GitHub PRs across 24 external repos plus SQLAlchemy via Gerrit: litellm, Arize Phoenix (7), irys-stateful-swarms (4), DataFusion, Arrow Rust, LanceDB, rust-url, tokio-rs/bytes, reqwest, oxc, petgraph, and Ginkgo.",
     sourceLabel: "Open Source Dossier",
     sourceUrl: "https://www.prince.sh/work/open-source"
   },
   {
     metric: "Published npm Developer CLIs",
-    measured: "26 packages · 5,568 downloads / 30d",
-    boundary: "30d rolling count as of 2026-12-31 across ctxvitals, compactsim, loopbrake, canimcp, mcp-bouncer, mcp-tax-cli, agent-trials, ruleherd, slopsieve, schemadiff, shimcheck, moltbin, ttybell, tarstop, ruleburn, bustlog, and sibling CLIs.",
+    measured: "26 packages · 6,023 downloads / 30d",
+    boundary: "30d rolling count as of 2027-01-02 across schemadiff, slopsieve, ctxvitals, compactsim, loopbrake, canimcp, mcp-bouncer, mcp-tax-cli, agent-trials, ruleherd, tarstop, shimcheck, moltbin, ttybell, ruleburn, bustlog, and sibling CLIs.",
     sourceLabel: "npm Profile",
     sourceUrl: "https://www.npmjs.com/~princejain756"
   },
@@ -1195,7 +1220,7 @@ export const HOME_FAQS: FaqEntry[] = [
   {
     question: "What AI infrastructure and backend engineering systems has Prince Jain built?",
     answer:
-      "Production work includes Adelev8 Venue OS (<180 ms QR gate anti-passback), Dwar for Bangalore Palace, four ERPNext v16 / Frappe stacks, REACHLINE Kafka telemetry (Top 10 Showcase at Configure 2026), 26 npm AI/MCP CLIs, and 51 merged upstream PRs across 24 external repositories."
+      "Production work includes Adelev8 Venue OS (<180 ms QR gate anti-passback), Dwar for Bangalore Palace, four ERPNext v16 / Frappe stacks, PayProof AI (2nd Place Runner-Up at Infriqa DBO Challenge Edition 1, 4.20/5 across 900+ participants), REACHLINE Kafka telemetry (Top 10 Official Showcase at Configure 2026), 26 npm AI/MCP CLIs, and 55 merged upstream PRs across 25 external repositories."
   },
   {
     question: "How do I contact or scope a project with Prince Jain?",
@@ -1218,7 +1243,7 @@ export const PHOTOS_PAGE_DATA = {
     },
     {
       label: "Medium Bio (1 paragraph)",
-      text: "Prince Jain (princejain756 on GitHub, npm, and YouTube; princejainai on LinkedIn and X) is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru, India. He has shipped 20+ client websites and D2C storefronts, 7 public Apple App Store apps, server-side Meta CAPI and Google Ads systems (10.08x-10.97x Purchase ROAS) across 27 Google Search Console properties, four ERPNext/Frappe deployments, Adelev8 Venue OS (sub-180 ms QR gate anti-passback), REACHLINE Kafka telemetry (Configure 2026 Top 10 Showcase), 26 published npm CLIs, and 51 merged upstream pull requests across 24 external repositories.",
+      text: "Prince Jain (princejain756 on GitHub, npm, and Dev.to; princejainai on LinkedIn, X, YouTube, Peerlist, and Hashnode; princej.sh on Instagram) is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru, India. He placed 2nd Runner-Up (4.20/5) out of 900+ participants at the Infriqa Design. Build. Operate. Challenge Edition 1 (PayProof AI), earned a Top 10 Official Showcase at Configure 2026 (REACHLINE), and has shipped 20+ client websites and D2C storefronts, 7 public Apple App Store apps, server-side Meta CAPI and Google Ads systems (10.08x-10.97x Purchase ROAS) across 27 Google Search Console properties, four ERPNext/Frappe deployments, Adelev8 Venue OS (sub-180 ms QR gate anti-passback), 26 published npm CLIs, and 55 merged upstream pull requests across 25 external repositories.",
     },
     {
       label: "Speaker / Press Bio",
@@ -1227,7 +1252,7 @@ export const PHOTOS_PAGE_DATA = {
   ],
   disambiguation: [
     { label: "Canonical Name", value: "Prince Jain" },
-    { label: "Verified Handles", value: "princejain756 (GitHub/npm), princejainai (LinkedIn/X/YouTube/Peerlist/Hashnode), princej.sh (Instagram)" },
+    { label: "Verified Handles", value: "princejain756 (GitHub/npm/Dev.to), princejainai (LinkedIn/X/YouTube/Peerlist/Hashnode), princej.sh (Instagram)" },
     { label: "Current Role", value: "Full-Stack & AI Systems Engineer" },
     { label: "Organization", value: "Adelev8 (https://adelev8.com/)" },
     { label: "Location", value: "Bengaluru (Bangalore), Karnataka, India" },

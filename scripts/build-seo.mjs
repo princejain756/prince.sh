@@ -381,6 +381,11 @@ ${solutions.map((s) => `- [${s.code}: ${s.title}](${BASE_URL}/solutions/${s.slug
 
 ${verifiedClients.map((c) => `- ${c}`).join("\n")}
 
+## Verified Honors & Competition Awards
+
+${(entity.awards || []).map((a) => `- ${a}`).join("\n")}
+${(entity.subjectOf || []).map((s) => `- **${s.name}**: ${s.url}`).join("\n")}
+
 ## Verified Credentials
 
 ${entity.credentials
@@ -436,6 +441,11 @@ ${verifiedClaims.claims
 ## Verified Client Deployments (Operational Scope Only)
 
 ${verifiedClients.map((c) => `- ${c}`).join("\n")}
+
+## Verified Honors & Competition Awards
+
+${(entity.awards || []).map((a) => `- ${a}`).join("\n")}
+${(entity.subjectOf || []).map((s) => `- **${s.name}**: ${s.url}`).join("\n")}
 
 ## Verified Credentials
 
@@ -707,6 +717,35 @@ for (const page of renderedPages) {
     assertionErrors.push("/404: must NOT contain <link rel=\"canonical\">");
   }
   validateJsonLdBlocks(notFoundHtml, "/404");
+}
+
+// Stale handle & entity-integrity guard across dist/, index.html, src/data/, and verified_claims.json
+const STALE_HANDLE_PATTERNS = [
+  /youtube\.com\/@princejain756/i,
+  /peerlist\.io\/princejain756/i,
+  /hashnode\.com\/@princejain756/i,
+  /(?:x|twitter)\.com\/princejain756/i,
+  /linkedin\.com\/in\/princejain756/i,
+];
+const entityCheckFiles = [
+  path.join(rootDir, "index.html"),
+  path.join(rootDir, "content/facts/verified_claims.json"),
+  path.join(rootDir, "src/data/seoPages.ts"),
+  path.join(rootDir, "src/data/siteData.ts"),
+  path.join(distDir, "index.html"),
+  path.join(distDir, "about.html"),
+  path.join(distDir, "photos.html"),
+  path.join(distDir, "llms.txt"),
+  path.join(distDir, "llms-full.txt"),
+];
+for (const file of entityCheckFiles) {
+  if (!fs.existsSync(file)) continue;
+  const content = fs.readFileSync(file, "utf8");
+  for (const rx of STALE_HANDLE_PATTERNS) {
+    if (rx.test(content)) {
+      assertionErrors.push(`${path.relative(rootDir, file)}: contains stale handle matching ${rx}`);
+    }
+  }
 }
 
 // Clean-text compliance gate over dist/ + src/data/ + reports/

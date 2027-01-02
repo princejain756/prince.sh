@@ -4,6 +4,7 @@ import {
   CREDENTIALS_LIST,
   KDP_BOOKS,
   LINKEDIN_POSTS,
+  PORTFOLIO_METRICS,
   SITE_META,
   type CredentialItem,
 } from "../data/siteData";
@@ -340,7 +341,7 @@ export function CredentialsAndSocialSection() {
               </span>
               <div className="min-w-0">
                 <p className="font-medium text-ink">Dev.to</p>
-                <p className="truncate font-mono text-[12px] text-faint">24 technical articles</p>
+                <p className="truncate font-mono text-[12px] text-faint">{PORTFOLIO_METRICS.devtoArticlesCount} technical articles</p>
               </div>
             </div>
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-faint" aria-hidden="true" />
