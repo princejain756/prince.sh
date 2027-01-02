@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export const BANNED_VOCAB = [
   "leverage",
@@ -449,7 +451,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const args = process.argv.slice(2);
   const checkDist = args.includes("--check-dist");
 
-  const insightsDir = path.resolve(process.cwd(), "content/insights");
+  const insightsDir = path.resolve(REPO_ROOT, "content/insights");
   const files = fs.readdirSync(insightsDir).filter((f) => f.endsWith(".json")).sort();
   const articles = files.map((f) => JSON.parse(fs.readFileSync(path.join(insightsDir, f), "utf8")));
 
@@ -470,7 +472,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
 
   if (checkDist) {
-    const distCheck = runDistComplianceCheck(process.cwd());
+    const distCheck = runDistComplianceCheck(REPO_ROOT);
     if (!distCheck.ok) {
       failed += distCheck.errors.length;
       console.error(`Dist & prose compliance check FAILED (${distCheck.errors.length} issues across ${distCheck.scannedFiles} files):`);
