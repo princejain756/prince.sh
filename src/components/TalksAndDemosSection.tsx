@@ -65,7 +65,7 @@ export function TalksAndDemosSection() {
             className="numeral inline-flex min-h-[38px] items-center gap-2 rounded-md border border-control/70 bg-surface px-3.5 py-1.5 font-mono text-[13px] text-ink transition-colors duration-150 hover:border-accent hover:bg-row-hover"
           >
             <BrandMark id="youtube" size={18} branded />
-            <span>@princejain756 · {SITE_META.youtubeSummary}</span>
+            <span>@princejainai · {SITE_META.youtubeSummary}</span>
             <ArrowUpRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
           </a>
         </div>

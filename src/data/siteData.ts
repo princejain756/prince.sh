@@ -216,7 +216,7 @@ export const PORTFOLIO_METRICS = {
   mergedPrsRepos: 25,
   githubMergedPrs: 54,
   githubMergedPrsRepos: 24,
-  githubContributions12m: 2701,
+  githubContributions12m: 2706,
   publicRepos: 193,
   npmPackagesCount: 26,
   npmDownloads30d: 6023,
@@ -548,7 +548,7 @@ export const PRESS_FEATURES: PressItem[] = [
     summary:
       "Editorial profile highlighting full-stack AI systems, quantitative infrastructure, and open-source developer tools.",
     image: "/press/credence-wire-logo.webp",
-    articleUrl: "https://credencewire.com/article/india-artificial-intelligence-leaders-2026",
+    articleUrl: "https://credencewire.com/author/prince-jain",
   },
 ];
 

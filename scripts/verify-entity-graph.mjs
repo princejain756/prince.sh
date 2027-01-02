@@ -17,11 +17,13 @@ const liveMode = process.argv.includes("--live");
 
 const STALE_PATTERNS = [
   { name: "YouTube old @princejain756", rx: /youtube\.com\/@princejain756/i },
+  { name: "YouTube bare @princejain756 card", rx: /@princejain756\s*·[^<\n]{0,60}(?:subscribers|views|videos)/i },
   { name: "Peerlist 404 princejain756", rx: /peerlist\.io\/princejain756/i },
   { name: "Hashnode old @princejain756", rx: /hashnode\.com\/@princejain756/i },
   { name: "X/Twitter old princejain756", rx: /(?:x|twitter)\.com\/princejain756/i },
   { name: "LinkedIn old princejain756", rx: /linkedin\.com\/in\/princejain756/i },
   { name: "Bio stale 'GitHub, npm, and YouTube'", rx: /princejain756 on GitHub,\s*npm,\s*and YouTube/i },
+  { name: "Broken 404 Credence Wire article URL", rx: /credencewire\.com\/article\/india-artificial-intelligence-leaders-2026/i },
 ];
 
 const REQUIRED_SAME_AS = [
@@ -62,11 +64,11 @@ function walkFiles(dir, exts) {
   return out;
 }
 
-// 1. Stale handle sweep across source + dist
+// 1. Stale handle & broken link sweep across ALL src/ + dist/ + reports/
 const filesToScan = [
   path.join(rootDir, "index.html"),
   path.join(rootDir, "content/facts/verified_claims.json"),
-  ...walkFiles(path.join(rootDir, "src/data"), [".ts"]),
+  ...walkFiles(path.join(rootDir, "src"), [".ts", ".tsx"]),
   ...walkFiles(distDir, [".html", ".txt", ".xml"]),
 ].filter((f) => fs.existsSync(f));
 
@@ -110,25 +112,53 @@ if (fs.existsSync(distIndexPath)) {
   errors.push("dist/index.html missing; run npm run build first");
 }
 
-// 3. Validate dist/llms.txt and dist/sitemap.xml
+// 3. Validate dist/llms.txt, dist/llms-full.txt, dist/work/reachline.html, and solution proof-row integrity
 for (const fname of ["llms.txt", "llms-full.txt"]) {
   const fpath = path.join(distDir, fname);
   if (fs.existsSync(fpath)) {
     const txt = fs.readFileSync(fpath, "utf8");
     check(`dist/${fname} includes @princejainai YouTube`, txt.includes("https://www.youtube.com/@princejainai"), "missing @princejainai");
     check(`dist/${fname} includes Infriqa 2nd Place (PayProof AI)`, /Infriqa.*PayProof|PayProof.*Infriqa/i.test(txt), "missing Infriqa/PayProof");
+    check(`dist/${fname} omits unsupported "4th Place"`, !txt.includes("4th Place"), 'still contains "4th Place"');
   } else {
     errors.push(`Missing dist/${fname}`);
+  }
+}
+
+const reachlineDist = path.join(distDir, "work/reachline.html");
+if (fs.existsSync(reachlineDist)) {
+  const rtxt = fs.readFileSync(reachlineDist, "utf8");
+  check('dist/work/reachline.html omits "4th Place"', !rtxt.includes("4th Place"), 'still contains "4th Place"');
+}
+
+const solutionProofAssertions = [
+  { file: "solutions/venue-ticketing-pos.html", mustHave: ["Adelev8 Venue OS QR Gate Check", "Venue OS Peak Throughput"], mustNotHave: ["Infriqa DBO Challenge"] },
+  { file: "solutions/growth-marketing-seo-geo.html", mustHave: ["Meta Ads &amp; Server-Side CAPI", "27-Property Google Search Console"], mustNotHave: ["FinBERT ONNX"] },
+  { file: "solutions/kafka-telemetry-pipelines.html", mustHave: ["REACHLINE Kafka Telemetry"], mustNotHave: ["Venue OS Peak Throughput"] },
+  { file: "solutions/mobile-app-development.html", mustHave: ["Client Websites &amp; Apple App Store Apps"], mustNotHave: ["ctxvitals Agent Context Audit"] },
+  { file: "solutions/brand-creative-social-growth.html", mustHave: ["Commercial Brand Creative"], mustNotHave: ["FinBERT ONNX"] },
+];
+for (const sa of solutionProofAssertions) {
+  const sp = path.join(distDir, sa.file);
+  if (fs.existsSync(sp)) {
+    const html = fs.readFileSync(sp, "utf8");
+    for (const m of sa.mustHave) {
+      check(`dist/${sa.file} contains "${m}"`, html.includes(m), `missing proof row "${m}"`);
+    }
+    for (const b of sa.mustNotHave) {
+      check(`dist/${sa.file} omits mismatched "${b}"`, !html.includes(b), `contains wrong proof row "${b}"`);
+    }
   }
 }
 
 // 4. Optional live cross-domain entity triangle check
 if (liveMode) {
   const targets = [
-    { name: "prince.sh", url: "https://www.prince.sh/", mustContain: ["youtube.com/@princejainai", "Infriqa"], mustNotContain: ["youtube.com/@princejain756"] },
-    { name: "adelev8.com", url: "https://adelev8.com/", mustContain: ["prince.sh", "youtube.com/@princejainai"], mustNotContain: ["youtube.com/@princejain756"] },
-    { name: "princejain756.github.io", url: "https://princejain756.github.io/", mustContain: ["prince.sh", "youtube.com/@princejainai", "PayProof"], mustNotContain: ["youtube.com/@princejain756"] },
+    { name: "prince.sh", url: "https://www.prince.sh/", mustContain: ["youtube.com/@princejainai", "@princejainai", "Infriqa"], mustNotContain: ["youtube.com/@princejain756", "@princejain756 ·", "4th Place"] },
+    { name: "adelev8.com", url: "https://adelev8.com/", mustContain: ["prince.sh", "youtube.com/@princejainai"], mustNotContain: ["youtube.com/@princejain756", "4th Place"] },
+    { name: "princejain756.github.io", url: "https://princejain756.github.io/", mustContain: ["prince.sh", "youtube.com/@princejainai", "PayProof"], mustNotContain: ["youtube.com/@princejain756", "4th Place"] },
     { name: "YouTube @princejainai", url: "https://www.youtube.com/@princejainai", mustContain: ["UCxDjZw6t1SA3e7pIdYmwGiQ"], mustNotContain: [] },
+    { name: "Credence Wire Author", url: "https://credencewire.com/author/prince-jain", mustContain: ["Prince Jain"], mustNotContain: [] },
     { name: "Hugging Face princejain756", url: "https://huggingface.co/princejain756", mustContain: ["Prince Jain"], mustNotContain: [] },
     { name: "Dev.to princejain756", url: "https://dev.to/princejain756", mustContain: ["Prince Jain", "prince.sh"], mustNotContain: [] },
     { name: "Infriqa Leaderboard", url: "https://infriqa.ai/hackathon", mustContain: ["Infriqa"], mustNotContain: [] },

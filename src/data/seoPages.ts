@@ -4,6 +4,7 @@ export interface FaqEntry {
 }
 
 export interface ProofRow {
+  id: string;
   metric: string;
   measured: string;
   boundary: string;
@@ -72,7 +73,7 @@ export const ENTITY_IDENTITY = {
     "Prince Jain (also known online as princejain756, princejainai, and princej.sh) is a Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru, India. His production work spans 20+ client websites and D2C e-commerce storefronts, 7 public Apple App Store apps, Google Ads and Meta CAPI performance marketing (10.08x-10.97x Purchase ROAS) across a 27-property Google Search Console portfolio, commercial creative direction, Adelev8 Venue OS (sub-180 ms QR turnstiles, touch kiosks, and POS), Dwar for Bangalore Palace, four ERPNext and Frappe deployments, PayProof AI (2nd Place Runner-Up at Infriqa Design. Build. Operate. Challenge Edition 1, 4.20/5 across 900+ participants), REACHLINE Kafka telemetry (Top 10 Official Showcase at Configure 2026), self-hosted 17-provider AI gateway infrastructure, 55 merged upstream open-source pull requests across 25 external repos, and 26 published npm developer CLIs.",
   awards: [
     "2nd Place Runner-Up (4.20/5), Infriqa Design. Build. Operate. Challenge Edition 1 (PayProof AI, solo entry, 900+ participants worldwide, Jan 2027)",
-    "Top 10 Official Showcase (4th Place), Configure 2026 Mobility Hackathon (REACHLINE, Zeliot Condense x Bosch MPS, 275+ apps, Dec 2026)",
+    "Top 10 Official Showcase, Configure 2026 Mobility Hackathon (REACHLINE, Zeliot Condense x Bosch MPS, 275+ apps, Dec 2026)",
   ] as string[],
   subjectOf: [
     {
@@ -84,8 +85,8 @@ export const ENTITY_IDENTITY = {
       url: "https://www.condense.io/showcase/reachline",
     },
     {
-      name: "India Artificial Intelligence Leaders 2026 Profile (Credence Wire)",
-      url: "https://credencewire.com/article/india-artificial-intelligence-leaders-2026",
+      name: "Credence Wire Author Profile: Prince Jain",
+      url: "https://credencewire.com/author/prince-jain",
     },
   ],
   credentials: [
@@ -384,6 +385,7 @@ export const ABOUT_PAGE_DATA = {
 
 export const EVIDENCE_ROWS: ProofRow[] = [
   {
+    id: "infriqa-payproof",
     metric: "Infriqa DBO Challenge Edition 1 (PayProof AI)",
     measured: "2nd Place Runner-Up · 4.20 / 5",
     boundary: "Solo entry (Team princejain756) ranked #2 out of 900+ worldwide participants (93.2K reach) across 5 judges; deterministic PostgreSQL 16 invoice and bank-registry verification cutting prompt tokens by 96.5%.",
@@ -391,6 +393,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://infriqa.ai/hackathon"
   },
   {
+    id: "venue-qr-gate",
     metric: "Adelev8 Venue OS QR Gate Check",
     measured: "< 180 ms",
     boundary: "SHA-256 QR token check and atomic PostgreSQL row lock on Pass BB-948201 at Bigg Bounce (30,000 sq ft, Bengaluru).",
@@ -398,6 +401,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://www.prince.sh/work/venue-os"
   },
   {
+    id: "venue-peak",
     metric: "Venue OS Peak Throughput",
     measured: "994 tickets / 937 gate check-ins",
     boundary: "Single-day peak alongside 10,238 settled transactions, 3,526 online bookings, and 7,116 counter POS orders tracked in separate ledgers.",
@@ -405,6 +409,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://panel.adelev8.com/ops/sandbox"
   },
   {
+    id: "reachline-kafka",
     metric: "REACHLINE Kafka Telemetry",
     measured: "214,976 msgs · 11 ms p50 / 18 ms p95",
     boundary: "Zeliot Condense x Bosch MPS Configure 2026 (Top 10 Showcase, condense-io/reachline): 5/10 Dockerized connectors, 6 topics, 411/411 Kenworth T660 CAN windows, 0 mismatches, 0 restart duplicates.",
@@ -412,6 +417,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://www.prince.sh/work/reachline"
   },
   {
+    id: "ctxvitals-audit",
     metric: "ctxvitals Agent Context Audit",
     measured: "138,940 pre-turn tokens",
     boundary: "Measured across 886 installed skills and 14 MCP servers prior to turn 1 using npx ctxvitals.",
@@ -419,6 +425,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://github.com/princejain756/ctxvitals"
   },
   {
+    id: "lekha-sync",
     metric: "Lekha Multi-Warehouse Sync",
     measured: "< 500 ms lock across 9 warehouses",
     boundary: "Node.js synchronization engine tracking 1,001 active retail SKUs at My Toy Tree.",
@@ -426,6 +433,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://lekha.adelev8.com"
   },
   {
+    id: "erpnext-stacks",
     metric: "Four ERPNext & Frappe Stacks",
     measured: "4 production instances",
     boundary: "Meghdoot Textiles, Maninfini Trends, MyToyTree (ERPNext v16 + MariaDB + POS + self-hosted mail), and Saroj Jain CRM.",
@@ -433,6 +441,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://erp.mytoytree.com"
   },
   {
+    id: "ai-gateway",
     metric: "Self-Hosted Multi-Provider AI Gateway",
     measured: "17 upstream providers · 5 Linux VPS nodes",
     boundary: "OpenAI-compatible routing with SQLite prompt cache, 60s circuit breakers, Phoenix OTLP traces, Qdrant, Meilisearch, Crawl4AI, and Kokoro TTS.",
@@ -440,6 +449,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://www.prince.sh/solutions/self-hosted-ai-gateway"
   },
   {
+    id: "oss-merged-prs",
     metric: "Upstream Open-Source PRs",
     measured: "55 merged PRs across 25 repositories",
     boundary: "54 merged GitHub PRs across 24 external repos plus SQLAlchemy via Gerrit: litellm, Arize Phoenix (7), irys-stateful-swarms (4), DataFusion, Arrow Rust, LanceDB, rust-url, tokio-rs/bytes, reqwest, oxc, petgraph, and Ginkgo.",
@@ -447,6 +457,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://www.prince.sh/work/open-source"
   },
   {
+    id: "npm-clis",
     metric: "Published npm Developer CLIs",
     measured: "26 packages · 6,023 downloads / 30d",
     boundary: "30d rolling count as of 2027-01-02 across schemadiff, slopsieve, ctxvitals, compactsim, loopbrake, canimcp, mcp-bouncer, mcp-tax-cli, agent-trials, ruleherd, tarstop, shimcheck, moltbin, ttybell, ruleburn, bustlog, and sibling CLIs.",
@@ -454,6 +465,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://www.npmjs.com/~princejain756"
   },
   {
+    id: "finbert-onnx",
     metric: "FinBERT ONNX Inference Engine",
     measured: "7.60 ms per headline",
     boundary: "Self-hosted ONNX runtime sentiment engine in Quantiti research pipeline.",
@@ -461,6 +473,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://quantiti.prince.sh"
   },
   {
+    id: "meta-capi",
     metric: "Meta Ads & Server-Side CAPI (Bigg Bounce)",
     measured: "10.08x-10.97x Purchase ROAS · 3.08%-3.77% CTR",
     boundary: "1.3M+ impressions, 31k+ link clicks, and 667+ CAPI-attributed ticket purchases tracked without third-party aggregator leakage.",
@@ -468,6 +481,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://www.prince.sh/solutions/growth-marketing-seo-geo"
   },
   {
+    id: "gsc-27-properties",
     metric: "27-Property Google Search Console Portfolio",
     measured: "31.1k clicks / 98.2k impr (31.6% CTR, pos 3.2) & 201k impr",
     boundary: "Verified across sc-domain:biggbounce.com (31.1k clicks, 98.2k impressions, 31.6% avg CTR, 3.2 avg position) and sc-domain:sarojjain.com (201k impressions).",
@@ -475,6 +489,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://www.prince.sh/solutions/growth-marketing-seo-geo"
   },
   {
+    id: "client-websites",
     metric: "Client Websites & Apple App Store Apps",
     measured: "20+ live client websites · 7 public App Store apps",
     boundary: "Production storefronts, booking portals, and B2B sites (Saroj Jain, Livetree, Fastrack Karting, BMW KUN Bengaluru, Trusser, plus the archived Bigg Bounce booking portal) plus 7 public iOS/macOS apps.",
@@ -482,6 +497,7 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://www.prince.sh/solutions/website-and-ecommerce-development"
   },
   {
+    id: "brand-creative",
     metric: "Commercial Brand Creative & Launch Films",
     measured: "700+ assets & 4K films",
     boundary: "Retail, paid-social, and automotive creative archive hosted at adelev8.com/creatives covering BMW KUN Exclusive Bengaluru, Mulveer Jewellers, Saroj Jain, and Bigg Bounce campaigns.",
@@ -489,6 +505,14 @@ export const EVIDENCE_ROWS: ProofRow[] = [
     sourceUrl: "https://adelev8.com/creatives"
   }
 ];
+
+function evidenceById(id: string): ProofRow {
+  const found = EVIDENCE_ROWS.find((row) => row.id === id);
+  if (!found) {
+    throw new Error(`Unknown EVIDENCE_ROWS id: ${id}`);
+  }
+  return found;
+}
 
 export const SOLUTIONS_DATA: SolutionSpec[] = [
   {
@@ -516,9 +540,9 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       "Allowlisting stdio binaries and egress hosts stops SSRF and accidental shell abuse, trading open-ended tool discovery for predictable production behavior."
     ],
     proofRows: [
-      EVIDENCE_ROWS[3],
-      EVIDENCE_ROWS[8],
-      EVIDENCE_ROWS[7]
+      evidenceById("ctxvitals-audit"),
+      evidenceById("npm-clis"),
+      evidenceById("oss-merged-prs")
     ],
     faqs: [
       {
@@ -571,8 +595,8 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       "Pre-first-token failover protects uptime during provider 429s or 5xx spikes, whereas mid-stream failures require client retry policies."
     ],
     proofRows: [
-      EVIDENCE_ROWS[6],
-      EVIDENCE_ROWS[7]
+      evidenceById("ai-gateway"),
+      evidenceById("oss-merged-prs")
     ],
     faqs: [
       {
@@ -625,8 +649,8 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       "Operating a direct booking funnel saves 8% to 12% in aggregator commissions, shifting acquisition to owned search and Meta CAPI funnels."
     ],
     proofRows: [
-      EVIDENCE_ROWS[0],
-      EVIDENCE_ROWS[1]
+      evidenceById("venue-qr-gate"),
+      evidenceById("venue-peak")
     ],
     faqs: [
       {
@@ -679,8 +703,8 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       "Rehearsing migrations against anonymized production MariaDB snapshots prevents ledger drift during cutover."
     ],
     proofRows: [
-      EVIDENCE_ROWS[4],
-      EVIDENCE_ROWS[5]
+      evidenceById("lekha-sync"),
+      evidenceById("erpnext-stacks")
     ],
     faqs: [
       {
@@ -733,8 +757,8 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       "Choosing Apache Arrow and DataFusion over JVM batch jobs slashes memory footprint for analytical window queries."
     ],
     proofRows: [
-      EVIDENCE_ROWS[2],
-      EVIDENCE_ROWS[7]
+      evidenceById("reachline-kafka"),
+      evidenceById("oss-merged-prs")
     ],
     faqs: [
       {
@@ -787,9 +811,9 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       "Requiring confirmation + 409 ETag locks on write actions adds one round-trip while eliminating silent data corruption."
     ],
     proofRows: [
-      EVIDENCE_ROWS[6],
-      EVIDENCE_ROWS[5],
-      EVIDENCE_ROWS[7]
+      evidenceById("ai-gateway"),
+      evidenceById("erpnext-stacks"),
+      evidenceById("oss-merged-prs")
     ],
     faqs: [
       {
@@ -842,8 +866,8 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       "Separating payment transaction logs from booking records keeps refunds and partial settlements auditable."
     ],
     proofRows: [
-      EVIDENCE_ROWS[1],
-      EVIDENCE_ROWS[0]
+      evidenceById("venue-peak"),
+      evidenceById("venue-qr-gate")
     ],
     faqs: [
       {
@@ -882,7 +906,7 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
     primaryKeyword: "hire fractional AI systems engineer",
     category: "Engineering Advisory",
     tldr:
-      "Teams engage Prince Jain as a fractional or contract Full-Stack & AI Systems Engineer to ship production systems directly rather than produce slide decks. Based in Bengaluru and working across global timezones, he brings verified production delivery across Venue OS, ERPNext, Kafka telemetry, self-hosted AI gateways, and 50 merged upstream OSS PRs across 24 repos.",
+      "Teams engage Prince Jain as a fractional or contract Full-Stack & AI Systems Engineer to ship production systems directly rather than produce slide decks. Based in Bengaluru and working across global timezones, he brings verified production delivery across PayProof AI (Infriqa #2 Runner-Up, 4.20/5), Venue OS, ERPNext, Kafka telemetry, self-hosted AI gateways, and 55 merged upstream OSS PRs across 25 repos.",
     deliverables: [
       "Hands-on system architecture and production code in TypeScript, Python, Rust, and SQL",
       "Production hardening of LLM agents, MCP servers, RAG pipelines, and observability",
@@ -896,9 +920,10 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       "Direct IC execution means the same engineer designing the architecture writes, profiles, and deploys the pull requests."
     ],
     proofRows: [
-      EVIDENCE_ROWS[7],
-      EVIDENCE_ROWS[2],
-      EVIDENCE_ROWS[0]
+      evidenceById("infriqa-payproof"),
+      evidenceById("oss-merged-prs"),
+      evidenceById("reachline-kafka"),
+      evidenceById("venue-qr-gate")
     ],
     faqs: [
       {
@@ -951,9 +976,9 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       "Prerendering core commercial and product routes eliminates client-side hydration stalls for crawlers and mobile shoppers on 4G connections."
     ],
     proofRows: [
-      EVIDENCE_ROWS[12],
-      EVIDENCE_ROWS[1],
-      EVIDENCE_ROWS[4]
+      evidenceById("client-websites"),
+      evidenceById("venue-peak"),
+      evidenceById("lekha-sync")
     ],
     faqs: [
       {
@@ -1006,9 +1031,9 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       "Technical SEO and GEO/AEO compounding takes weeks of indexation discipline rather than instant paid clicks, so pairing both channels protects unit economics."
     ],
     proofRows: [
-      EVIDENCE_ROWS[10],
-      EVIDENCE_ROWS[11],
-      EVIDENCE_ROWS[12]
+      evidenceById("meta-capi"),
+      evidenceById("gsc-27-properties"),
+      evidenceById("client-websites")
     ],
     faqs: [
       {
@@ -1061,8 +1086,8 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       "Designing App Store privacy labels and billing flows from week one avoids late-stage review rejections."
     ],
     proofRows: [
-      EVIDENCE_ROWS[12],
-      EVIDENCE_ROWS[4]
+      evidenceById("client-websites"),
+      evidenceById("lekha-sync")
     ],
     faqs: [
       {
@@ -1115,8 +1140,8 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       "Tying brand assets to a single design system keeps retail packaging, web storefronts, and paid ads visually coherent."
     ],
     proofRows: [
-      EVIDENCE_ROWS[13],
-      EVIDENCE_ROWS[10]
+      evidenceById("brand-creative"),
+      evidenceById("meta-capi")
     ],
     faqs: [
       {
@@ -1169,9 +1194,9 @@ export const SOLUTIONS_DATA: SolutionSpec[] = [
       "Weekly shipping focuses on the highest-impact bottleneck across engineering, SEO, or paid acquisition rather than vanity decks."
     ],
     proofRows: [
-      EVIDENCE_ROWS[12],
-      EVIDENCE_ROWS[10],
-      EVIDENCE_ROWS[11]
+      evidenceById("client-websites"),
+      evidenceById("meta-capi"),
+      evidenceById("gsc-27-properties")
     ],
     faqs: [
       {

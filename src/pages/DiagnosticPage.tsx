@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
-import { SITE_META } from "../data/siteData";
+import { PORTFOLIO_METRICS, SITE_META } from "../data/siteData";
 
 interface DiagnosticPageProps {
   onNavigate: (path: string) => void;
@@ -122,8 +122,8 @@ export function DiagnosticPage({ onNavigate }: DiagnosticPageProps) {
             </p>
           </div>
           <div className="rounded-xl border border-line bg-surface p-4">
-            <p className="numeral font-mono text-[26px] font-bold text-ink">50 PRs</p>
-            <p className="mt-1 text-[13px] font-semibold text-ink">Merged Upstream Across 24 Repos</p>
+            <p className="numeral font-mono text-[26px] font-bold text-ink">{PORTFOLIO_METRICS.mergedPrs} PRs</p>
+            <p className="mt-1 text-[13px] font-semibold text-ink">Merged Upstream Across {PORTFOLIO_METRICS.mergedPrsRepos} Repos</p>
             <p className="mt-1 text-[12.5px] leading-[19px] text-muted">
               Production fixes shipped in LiteLLM, Arize Phoenix, Apache DataFusion, reqwest, and Agno.
             </p>
@@ -260,7 +260,7 @@ export function DiagnosticPage({ onNavigate }: DiagnosticPageProps) {
         </h2>
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="rounded-2xl border border-line bg-surface p-5">
-            <h3 className="text-[16px] font-semibold text-ink">50 Merged Upstream OSS PRs (24 External Repos)</h3>
+            <h3 className="text-[16px] font-semibold text-ink">{PORTFOLIO_METRICS.mergedPrs} Merged Upstream OSS PRs ({PORTFOLIO_METRICS.mergedPrsRepos} External Repos)</h3>
             <p className="mt-1.5 text-[13.5px] text-muted">
               Inspectable code accepted by production maintainers across Python, Rust, TypeScript, Go, and Java:
             </p>

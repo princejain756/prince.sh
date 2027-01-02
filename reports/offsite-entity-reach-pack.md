@@ -39,7 +39,7 @@ Status: Ready for review. No external profile edits, third-party posts, director
 | npm Registry | `https://www.npmjs.com/~princejain756` | `~princejain756` | Author URL in packages points to `https://www.prince.sh/` |
 | Medium | `https://medium.com/@prince.sh` | `@prince.sh` | Primary writing channel (108 stories); external newsletter mirror excluded |
 | Dev.to | `https://dev.to/princejain756` | `princejain756` | Website field `https://www.prince.sh/`, canonical URLs on cross-posts |
-| YouTube | `https://www.youtube.com/@princejain756` | `@princejain756` | Channel link #1 points to `https://www.prince.sh/` |
+| YouTube | `https://www.youtube.com/@princejainai` | `@princejainai` | Channel link #1 points to `https://www.prince.sh/` |
 | X (Twitter) | `https://x.com/princejainai` | `@princejainai` | Bio URL points to `https://www.prince.sh/` |
 | Instagram | `https://www.instagram.com/princej.sh/` | `@princej.sh` | Bio link points to `https://www.prince.sh/` |
 | Agensi Storefront | `https://www.agensi.io/creators/prince-jain` | `creators/prince-jain` | Creator bio links back to `https://www.prince.sh/solutions/mcp-reliability-audit` |
@@ -104,9 +104,9 @@ Every block below uses verified figures from `PORTFOLIO_METRICS` and `verified_c
 - **Location**: `Bengaluru, India`
 - **Website**: `https://www.prince.sh/`
 
-### YouTube (`https://www.youtube.com/@princejain756`)
+### YouTube (`https://www.youtube.com/@princejainai`)
 
-- **Channel Handle**: `@princejain756`
+- **Channel Handle**: `@princejainai`
 - **Channel Description**:
   `Technical demos, systems breakdowns, and production build notes by Prince Jain, Full-Stack & AI Systems Engineer at Adelev8 in Bengaluru, India.`
 

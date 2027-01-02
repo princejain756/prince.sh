@@ -52,8 +52,11 @@ async function checkUrl(url, expectedStatus, options = {}) {
 }
 
 const checks = await Promise.all([
-  checkUrl(`${BASE_URL}/`, 200, { mustContain: ["Prince Jain", "https://www.prince.sh/"] }),
-  checkUrl(`${BASE_URL}/about`, 200, { mustContain: ["About Prince Jain", "50 merged PRs"] }),
+  checkUrl(`${BASE_URL}/`, 200, {
+    mustContain: ["Prince Jain", "https://www.prince.sh/", "@princejainai", "Infriqa"],
+    mustNotContain: ["@princejain756 ·", "youtube.com/@princejain756"],
+  }),
+  checkUrl(`${BASE_URL}/about`, 200, { mustContain: ["About Prince Jain", "55 merged PRs"] }),
   checkUrl(`${BASE_URL}/evidence`, 200),
   checkUrl(`${BASE_URL}/contact`, 200, { mustContain: ["Contact &amp; Hire Prince Jain", "mail@prince.sh"] }),
   checkUrl(`${BASE_URL}/solutions`, 200, {
@@ -75,7 +78,7 @@ const checks = await Promise.all([
     mustNotContain: ["4th Place"],
   }),
   checkUrl(`${BASE_URL}/work/open-source`, 200, {
-    mustContain: ["50"],
+    mustContain: ["55"],
   }),
   checkUrl(`${BASE_URL}/insights`, 200),
   checkUrl(`${BASE_URL}/insights/ctxvitals-138940-token-context-audit`, 200),

@@ -719,19 +719,22 @@ for (const page of renderedPages) {
   validateJsonLdBlocks(notFoundHtml, "/404");
 }
 
-// Stale handle & entity-integrity guard across dist/, index.html, src/data/, and verified_claims.json
+// Stale handle & entity-integrity guard across dist/, index.html, src/, and verified_claims.json
 const STALE_HANDLE_PATTERNS = [
   /youtube\.com\/@princejain756/i,
+  /@princejain756\s*·[^<\n]{0,60}(?:subscribers|views|videos)/i,
   /peerlist\.io\/princejain756/i,
   /hashnode\.com\/@princejain756/i,
   /(?:x|twitter)\.com\/princejain756/i,
   /linkedin\.com\/in\/princejain756/i,
+  /credencewire\.com\/article\/india-artificial-intelligence-leaders-2026/i,
 ];
 const entityCheckFiles = [
   path.join(rootDir, "index.html"),
   path.join(rootDir, "content/facts/verified_claims.json"),
   path.join(rootDir, "src/data/seoPages.ts"),
   path.join(rootDir, "src/data/siteData.ts"),
+  path.join(rootDir, "src/components/TalksAndDemosSection.tsx"),
   path.join(distDir, "index.html"),
   path.join(distDir, "about.html"),
   path.join(distDir, "photos.html"),
